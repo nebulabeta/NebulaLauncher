@@ -66,11 +66,11 @@ fct=[("Le moteur en un clic","Pas de moteur sur ton PC ? Le bouton Installer té
 ("DLSS, FSR et XeSS selon ta carte","Seules les options lues par le moteur apparaissent. La prise en charge des cartes Radeon et Intel reste expérimentale."),
 ("Des mises à jour contrôlées","Nebula demande ton accord, vérifie l'empreinte du fichier, puis s'installe. Tes réglages restent en place.")]
 # Nouveautés : à refaire à chaque version (le message Discord renvoie ici, il ne change pas).
-NOUV="Nebula 1.50.0 et Nebula Engine Beta 1.12"
-nouv=[("Plus de FPS","+5 à +10 images par seconde lors de notre essai en jeu sur une RTX 4060, sans images générées. Le gain dépend de ton PC et de l'endroit."),
-("Plus fluide, moins de mémoire","Quand la mémoire de ta carte est pleine, le moteur s'allège par étapes au lieu de geler. Les cartes de 8 Go y gagnent le plus."),
-("Une image plus propre","Traces, reflets, ombres et photos du téléphone corrigés, avec des corrections d'affichage pour les cartes AMD."),
-("Plus stable, et le retour en un clic","Douze causes de plantage de plus sont évitées. Un souci ? Un bouton sur l'accueil remet la version d'avant.")]
+NOUV="Nebula 1.51.0 et Nebula Engine Beta 1.12.1"
+nouv=[("Un launcher en verre liquide","Des panneaux transparents, des bords qui s'éclairent sous la souris et des vagues lentes derrière les pages. L'animation de départ se passe d'un clic."),
+("Moins de plantages","29 endroits de plus où le jeu pouvait planter sont protégés, et 20 autres réparations sont ajoutées."),
+("Une image plus propre","Corrections pour des peaux noires, des pièces trop sombres et des textures qui restaient floues."),
+("Une mémoire vidéo plus juste","L'accueil estime la mémoire de ta carte d'après ta dernière vraie partie. Un souci ? Un bouton remet le moteur d'avant.")]
 page("index.html","Nebula Launcher, le launcher qui règle ton jeu pour ton PC","Télécharge Nebula Launcher pour Windows : profils graphiques adaptés à ta carte, sauvegardes, mods et code source public.",f'''
 <section class="hero"><div class="ciel"></div><div class="zone">
   <div>
@@ -78,7 +78,7 @@ page("index.html","Nebula Launcher, le launcher qui règle ton jeu pour ton PC",
     <h1>Ton jeu, réglé pour ton PC.</h1>
     <p class="suite">Nebula reconnaît ta carte graphique, prépare les bons réglages et garde une copie de tes fichiers avant d'y toucher.</p>
     <div data-bouton>{SECOURS}</div>
-    <p class="infos"><span>Version <span data-version>1.50.0</span></span><span>Un seul fichier</span><a data-depot="" data-ouvert hidden>Code source public</a></p>
+    <p class="infos"><span>Version <span data-version>1.51.0</span></span><span>Un seul fichier</span><a data-depot="" data-ouvert hidden>Code source public</a></p>
   </div>
   <div class="scene"><div class="objet"><div class="flotte">
     <div class="lueur"></div><div class="ombres"></div>
@@ -126,7 +126,7 @@ page("index.html","Nebula Launcher, le launcher qui règle ton jeu pour ton PC",
 
 <section class="fin"><div class="zone"><img src="assets/embleme.webp" width="512" height="512" loading="lazy" alt=""><div><h2>Installe Nebula, puis joue.</h2><div data-bouton>{SECOURS}</div></div></div></section>
 ''',f'''
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nebula Launcher","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","softwareVersion":"1.50.0","url":"{URL}","image":"{URL}assets/partage.jpg"}}</script>''')
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nebula Launcher","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","softwareVersion":"1.51.0","url":"{URL}","image":"{URL}assets/partage.jpg"}}</script>''')
 postes=[("Moteur graphique","Rendu, traduction de shaders, mémoire vidéo et fluidité.","Rust, Direct3D 12, HLSL"),
 ("Menu Zenix","Nouvelles pages, stabilité et outils pour le mode histoire.","C++, Windows"),
 ("Launcher","Interface, détection du matériel, installation et mises à jour.","PowerShell, WPF, C#"),
