@@ -302,16 +302,17 @@ fn flags(stages: &[(Stage, &Bindings)], inputs: bool) -> D3D12_ROOT_SIGNATURE_FL
 }
 
 fn static_samplers(b: &Bindings, seen: D3D12_SHADER_VISIBILITY) -> impl Iterator<Item = D3D12_STATIC_SAMPLER_DESC> + '_ {
-    static_samplers_with(b, seen, samplers::programs_finer())
+    static_samplers_with(b, seen, samplers::programs_finer(), samplers::programs_sharper())
 }
 
-fn static_samplers_with(b: &Bindings, seen: D3D12_SHADER_VISIBILITY, wide: bool) -> impl Iterator<Item = D3D12_STATIC_SAMPLER_DESC> + '_ {
+fn static_samplers_with(b: &Bindings, seen: D3D12_SHADER_VISIBILITY, wide: bool, sharper: Option<f32>) -> impl Iterator<Item = D3D12_STATIC_SAMPLER_DESC> + '_ {
+    let sharper = sharper.filter(|_| seen == D3D12_SHADER_VISIBILITY_PIXEL);
     b.static_samplers.iter().zip(0..).map(move |(s, register)| D3D12_STATIC_SAMPLER_DESC {
         Filter: D3D12_FILTER(s.filter as i32),
         AddressU: D3D12_TEXTURE_ADDRESS_MODE(s.address[0] as i32),
         AddressV: D3D12_TEXTURE_ADDRESS_MODE(s.address[1] as i32),
         AddressW: D3D12_TEXTURE_ADDRESS_MODE(s.address[2] as i32),
-        MipLODBias: s.lod_bias,
+        MipLODBias: sampler_places::level(s, wide, sharper),
         MaxAnisotropy: sampler_places::texels(s, wide),
         ComparisonFunc: D3D12_COMPARISON_FUNC(s.comparison as i32),
         BorderColor: D3D12_STATIC_BORDER_COLOR(s.border as i32),
@@ -670,9 +671,13 @@ pub(crate) mod tests {
         let ground = [0x55, 1, 1, 1, 0, 4, 1, 0, 0, 12f32.to_bits()];
         data.static_samplers = vec![plain, ground];
         let b = data.read().unwrap();
-        let texels = |wide| static_samplers_with(&b, D3D12_SHADER_VISIBILITY_PIXEL, wide).map(|s| (s.Filter.0, s.MaxAnisotropy, s.MipLODBias, s.ShaderRegister)).collect::<Vec<_>>();
+        let texels = |wide| static_samplers_with(&b, D3D12_SHADER_VISIBILITY_PIXEL, wide, None).map(|s| (s.Filter.0, s.MaxAnisotropy, s.MipLODBias, s.ShaderRegister)).collect::<Vec<_>>();
         assert_eq!(texels(false), [(0x15, 1, 0.0, 0), (0x55, 4, 0.0, 1)]);
         assert_eq!(texels(true), [(0x15, 1, 0.0, 0), (0x55, 16, 0.0, 1)]);
+        // With a level added: the ground's alone, and only what a pixel program reads.
+        let levels = |seen| static_samplers_with(&b, seen, true, Some(-0.5)).map(|s| s.MipLODBias).collect::<Vec<_>>();
+        assert_eq!(levels(D3D12_SHADER_VISIBILITY_PIXEL), [0.0, -0.5]);
+        assert_eq!(levels(D3D12_SHADER_VISIBILITY_ALL), [0.0, 0.0]);
         // What D3D12 reads back out of the finished bytes.
         let made = build(&[(Stage::Pixel, &b)], false).unwrap();
         let mut reader: Option<ID3D12VersionedRootSignatureDeserializer> = None;

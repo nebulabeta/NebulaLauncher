@@ -62,6 +62,20 @@ const WIDE: [Words; 4] = [
     [0x55, 3, 3, 3, 0, 16, 1, 0, 0, TWELVE],
     [0x55, 1, 1, 1, 0xbfc0_0000, 16, 1, 0, 0, TWELVE],
 ];
+/// What can be added to the level those of [`WIDE`] read that have nothing added yet ([`super::samplers::programs_sharper`]): the part of the output that
+/// is drawn at the upscalers' quality, balanced and performance, as a level.
+pub(super) const SHARPER: [f32; 3] = [-0.5, -0.75, -1.0];
+
+/// [`WIDE`] with each of [`SHARPER`]. They take their places last of all, asked for or not. New ones come behind them.
+fn sharper_ones() -> impl Iterator<Item = Words> {
+    SHARPER.iter().flat_map(|&bias| WIDE.iter().filter(|w| w[4] == 0).map(move |&w| biased(w, bias)))
+}
+
+fn biased(mut w: Words, bias: f32) -> Words {
+    w[4] = bias.to_bits();
+    w
+}
+
 /// 12.0
 const TWELVE: u32 = 0x4140_0000;
 /// What each of them reads between the two texels 0 and 1 of the first row, at the upper edge, of a texture whose second row is 1 and 1. (One texel: 1.
@@ -155,6 +169,15 @@ pub(super) fn texels(s: &StaticSampler, wide: bool) -> u32 {
     if wide && s.max_anisotropy > 1 && WIDE.contains(&finer) { 16 } else { s.max_anisotropy }
 }
 
+/// What is added to the level a pixel program's own sampler reads: `wanted`, where it is one of the ground and other surfaces that gets 16 [`texels`] and
+/// has nothing added by the game.
+pub(super) fn level(s: &StaticSampler, wide: bool, wanted: Option<f32>) -> f32 {
+    let Some(bias) = wanted.filter(|b| wide && s.lod_bias == 0.0 && SHARPER.contains(b)) else { return s.lod_bias };
+    let mut finer = words(s);
+    finer[5] = 16;
+    if s.max_anisotropy > 1 && WIDE.contains(&finer) { bias } else { s.lod_bias }
+}
+
 /// Whether each of these has its place in every run, also with more [`texels`]. What has another one is of no use on disk.
 pub(super) fn lasting(samplers: &[StaticSampler]) -> bool {
     samplers.iter().all(|s| ORDER.contains(&words(s)))
@@ -223,7 +246,7 @@ fn signature(device: &ID3D12Device, samplers: &[Words], number: u32) -> Result<I
 
 /// Every sampler of the list takes its place, for a device nothing was made with yet. They have it for as long as what comes back is there.
 pub(super) fn take(device: &ID3D12Device) -> Result<Vec<ID3D12RootSignature>, String> {
-    ORDER.iter().chain(&WIDE).map(|&w| signature(device, &[w], 0)).collect()
+    ORDER.iter().chain(&WIDE).copied().chain(sharper_ones()).map(|w| signature(device, &[w], 0)).collect()
 }
 
 const WHAT: &str = "a pipeline that reads through samplers";
@@ -497,6 +520,18 @@ mod tests {
         assert_eq!(raised.len(), 5);
         for (i, w) in WIDE.iter().enumerate() {
             assert!(raised.contains(w) && !ORDER.contains(w) && !WIDE[..i].contains(w), "{i}");
+        }
+        // With a level added each is one that has its place too, and no two are the same.
+        let last: Vec<_> = sharper_ones().collect();
+        assert_eq!(last.len(), 9);
+        assert!(last.iter().enumerate().all(|(i, w)| !ORDER.contains(w) && !WIDE.contains(w) && !last[..i].contains(w)));
+        for w in &ORDER {
+            let s = of(w);
+            assert_eq!([level(&s, false, Some(-0.5)), level(&s, true, None), level(&s, true, Some(-0.6))], [s.lod_bias; 3]);
+            for bias in SHARPER {
+                let now = Words::from([w[0], w[1], w[2], w[3], level(&s, true, Some(bias)).to_bits(), 16, w[6], w[7], w[8], w[9]]);
+                assert_eq!(last.contains(&now), w[0] == 0x55 && w[4] == 0, "{w:x?}");
+            }
         }
         // One that is in no list keeps what it has: with more it would still have no place.
         let other = StaticSampler { max_lod: 11.0, ..of(&WIDE[0]) };

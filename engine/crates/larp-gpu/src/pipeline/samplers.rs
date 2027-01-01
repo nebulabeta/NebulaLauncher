@@ -62,6 +62,27 @@ const TITLE: [Words; 27] = [
     [0x0, 0x3, 0x3, 0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x41400000],
 ];
 
+/// The biases offered for [`world_bias`]: `log2(render/output)` at the upscalers' quality,
+/// balanced and performance sizes, rounded.
+const SHARPER: [f32; 3] = [-0.5, -0.75, -1.0];
+
+/// What the title's plain anisotropic samplers become with each of [`SHARPER`]. They take
+/// their places behind [`TITLE`] in every run, asked for or not: a blob made with them is
+/// found again in the next run, and the places above stay what they were. Append only.
+fn sharper_ones() -> Vec<Words> {
+    let mut made: Vec<Words> = Vec::new();
+    for bias in SHARPER {
+        for w in TITLE.iter().filter(|w| w[0] == 0x55 && w[4] == 0) {
+            let mut w = *w;
+            (w[4], w[5]) = (bias.to_bits(), 16);
+            if !made.contains(&w) {
+                made.push(w);
+            }
+        }
+    }
+    made
+}
+
 /// Part of the name of every blob with static samplers ([`places`]). Bumped
 /// when a release must pass over earlier blobs with static samplers on native
 /// Windows NVIDIA without touching serialized root signatures or the driver's
@@ -87,8 +108,9 @@ pub(crate) fn prime(device: &ID3D12Device) {
     if crate::host::on_wine() || !nvidia(device) {
         return;
     }
-    let mut roots = Vec::with_capacity(TITLE.len());
-    for w in &TITLE {
+    let samplers = [TITLE.as_slice(), &sharper_ones()].concat();
+    let mut roots = Vec::with_capacity(samplers.len());
+    for w in &samplers {
         match root_with(device, w) {
             Ok(root) => roots.push(root),
             Err(e) => {
@@ -99,7 +121,7 @@ pub(crate) fn prime(device: &ID3D12Device) {
         }
     }
     tracing::info!(samplers = roots.len(), "static samplers: made first, in a fixed order (NVIDIA)");
-    let _ = MADE.set(Mutex::new(Made { samplers: TITLE.to_vec(), _roots: roots }));
+    let _ = MADE.set(Mutex::new(Made { samplers, _roots: roots }));
 }
 
 /// `LARP_STATIC_SAMPLER_BIAS=<levels>`: the title's own static anisotropic samplers of the
@@ -204,9 +226,18 @@ fn places_in(
             made.push(w);
             made.len() - 1
         });
-        places.push((place as u32, (TITLE.get(place) != Some(&w)).then(&run)));
+        places.push((place as u32, (!in_every_run(place, &w)).then(&run)));
     }
     encode(&places)
+}
+
+/// Whether `w` has this place in every run: [`prime`] gave it ([`TITLE`], then
+/// [`sharper_ones`]). Any other is this run's own.
+fn in_every_run(place: usize, w: &Words) -> bool {
+    match place.checked_sub(TITLE.len()) {
+        None => TITLE.get(place) == Some(w),
+        Some(behind) => sharper_ones().get(behind) == Some(w),
+    }
 }
 
 fn encode(places: &[(u32, Option<u128>)]) -> Vec<u8> {
@@ -319,6 +350,21 @@ mod tests {
             }
         }
         assert_eq!(TITLE.iter().filter(|w| plain_anisotropic(&sampler(w))).count(), 4);
+    }
+
+    #[test]
+    fn the_sharper_ones_have_places_of_their_own_behind_the_titles() {
+        let ours = sharper_ones();
+        assert_eq!(ours.len(), 3 * SHARPER.len());
+        assert!(ours.iter().all(|w| !TITLE.contains(w)));
+        let mut made = [TITLE.as_slice(), &ours].concat();
+        for bias in SHARPER {
+            for w in TITLE.iter().filter(|w| plain_anisotropic(&sampler(w))) {
+                // None is this run's own: what is compiled with it is kept.
+                let s = sharper(sampler(w), bias);
+                places_in(&mut made, &[s], || unreachable!(), |_| unreachable!());
+            }
+        }
     }
 
     #[test]

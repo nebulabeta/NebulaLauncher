@@ -1004,11 +1004,12 @@ fn should_make_tiles_ahead(kind: Kind, pool: &Pool, len: u64, opened: bool) -> b
 
 fn request_tiles(kind: Kind) {
     let Some((i, ..)) = tile_chunk(kind) else { return };
-    // A small card has better uses for a heap nothing is in.
-    if crate::cardmem::tight_budget() || TILES_ASKED[i].swap(true, Ordering::Relaxed) {
+    let small = crate::cardmem::tight_budget();
+    if small && !small_cards_ahead() || TILES_ASKED[i].swap(true, Ordering::Relaxed) {
         return;
     }
-    if kind == Kind::CardTilesFixed {
+    // (on a small card once there is room for one: [`tiles_ahead`])
+    if kind == Kind::CardTilesFixed && !small {
         WHOLE_KEPT.store(WHOLE_STAY, Ordering::Relaxed);
     }
     let work: fn() = match i {
@@ -1020,6 +1021,25 @@ fn request_tiles(kind: Kind) {
     if !ahead(work) {
         TILES_ASKED[i].store(false, Ordering::Relaxed);
     }
+}
+
+/// `LARP_SMALL_CARD_AHEAD` (on by default, `0|off|false|no` turns it off): a
+/// card with a budget under 10 GB has its heaps of tiles made ahead too, while
+/// it has room to spare ([`small_card_room`]). It never had: whoever found no
+/// room made the heap, and on an 8 GB card at 85 % of its target frames of 66
+/// to 90 ms had 39 to 66 ms of heaps being made beside them.
+fn small_cards_ahead() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| crate::optimization("LARP_SMALL_CARD_AHEAD"))
+}
+
+/// Whether a small card can spare `heap` bytes that nothing needs yet: with
+/// them [`CARD_PREFILL_SMALL_HEADROOM`] stays under its target, and it is not
+/// short of memory (`held`, [`card_held`]).
+fn small_card_room(figures: Option<crate::cardmem::Figures>, heap: u64, held: bool) -> bool {
+    !held && figures.is_some_and(|f| {
+        f.budget != 0 && f.target().saturating_sub(f.used) >= CARD_PREFILL_SMALL_HEADROOM.saturating_add(heap)
+    })
 }
 
 /// How many heaps to make at once for the first piece ever asked of a kind
@@ -1042,9 +1062,20 @@ fn tiles_ahead(kind: Kind) {
     let Some((i, chunk, ahead)) = tile_chunk(kind) else { return };
     if let Some(host) = crate::host::host() {
         let early = mapped_early(kind);
+        let small = crate::cardmem::tight_budget();
         for _ in 0..early.unwrap_or(ahead as usize) {
             if kind.mapped() && !mapped_room(crate::cardmem::sweep_figures(), heap_size_of(kind), card_held()) {
                 break;
+            }
+            if small {
+                if !small_card_room(crate::cardmem::sweep_figures(), heap_size_of(kind), card_held()) {
+                    // What is empty goes back as before, one stays.
+                    WHOLE_KEPT.store(1, Ordering::Relaxed);
+                    break;
+                }
+                if kind == Kind::CardTilesFixed {
+                    WHOLE_KEPT.store(WHOLE_STAY, Ordering::Relaxed);
+                }
             }
             let _growth = GROWTH[kind as usize].0.lock().unwrap_or_else(|e| e.into_inner());
             let short = early.is_some() || {
@@ -2713,6 +2744,23 @@ mod tests {
         assert!(!room(f.budget, false));
         assert!(!mapped_room(Some(Figures { budget: 0, ..f }), MAPPED_HEAP, false));
         assert!(!mapped_room(None, MAPPED_HEAP, false));
+    }
+
+    #[test]
+    fn a_small_card_has_tiles_made_ahead_only_with_room_to_spare() {
+        use crate::cardmem::Figures;
+        // As the card of 8 GB that had none made ahead: 7168 MB, 85 % of its target in use.
+        let f = Figures { budget: 7 << 30, system: 7 << 30, used: 0 };
+        let room = |used, held| small_card_room(Some(Figures { used, ..f }), FIXED_TILE_HEAP, held);
+        assert!(room(f.target() / 100 * 85, false));
+        assert!(!room(f.target() / 100 * 85, true));
+        let most = f.target() - CARD_PREFILL_SMALL_HEADROOM - FIXED_TILE_HEAP;
+        assert!(room(most, false) && !room(most + 1, false));
+        assert!(!room(f.budget, false));
+        assert!(!small_card_room(Some(Figures { budget: 0, ..f }), FIXED_TILE_HEAP, false));
+        assert!(!small_card_room(None, FIXED_TILE_HEAP, false));
+        // What it may keep empty of them is less than that room.
+        assert!(WHOLE_STAY as u64 * FIXED_TILE_HEAP < CARD_PREFILL_SMALL_HEADROOM);
     }
 
     #[test]

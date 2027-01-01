@@ -102,7 +102,7 @@ of cores, small cards.
 | `LARP_RENODX`, `LARP_HDR_JOIN` and the 22 `LARP_HDR_*` of the grading | HDR10 with a grading of its own (tone curve, shadows, highlights, hue) | not needed | no effect in classic either: `hdr_join.rs` `HOST_WIRED` is false, and nothing hands the grading to a program. HDR itself and its four rows are the same | `larp-gpu/tonemap.rs`, `render/hdr.rs` |
 | `LARP_VIGNETTE_RUNTIME` | the darker edges can be switched in play | same | natively always (`vignette`, `dark_edges`: "now"; classic: next start) | `engine/effects.rs` |
 | `LARP_GI_ULTRA_RANGE` | how far Ultra global illumination reaches | not taken | a number to try out; the three ranges themselves are there | `engine/small.rs` |
-| `LARP_STATIC_SAMPLER_BIAS` | sharper mips for the samplers inside the G-buffer programs | not taken | unset by default | `larp-gpu/pipeline/samplers.rs` |
+| `LARP_STATIC_SAMPLER_BIAS` | sharper mips for the samplers inside the G-buffer programs | the same | -0.5, -0.75 or -1, in pixel programs; unset by default | `render/sampler_places.rs` |
 | `LARP_SHARPEN_RCAS_TILE`, `LARP_NR_ENCODE_ONE_TAP` | the same picture with fewer samples | same | the first is off by default, the second on | `render/sharpen.rs`, `neural.rs` |
 | `LARP_SAMPLER_ONE_TAP` | a certain sampler reads one texel instead of an anisotropic mean | not taken | off by default "until its pictures are compared" | `larp-gpu/sampler.rs` |
 | `LARP_NR_ROOM_FIRST` | DLSS 5 stops first when a new size needs its memory | own way | the model goes when the card is over its room, comes back when there is enough | `render/neural.rs` |

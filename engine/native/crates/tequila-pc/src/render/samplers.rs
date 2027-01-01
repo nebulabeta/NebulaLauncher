@@ -79,6 +79,21 @@ pub(super) fn programs_finer() -> bool {
     })
 }
 
+/// `LARP_STATIC_SAMPLER_BIAS`, as in the classic version: what is added to the level those samplers read in pixel programs, one of
+/// [`super::sampler_places::SHARPER`]. Nothing by default: with it the preparation is another one.
+pub(super) fn programs_sharper() -> Option<f32> {
+    static ADDED: OnceLock<Option<f32>> = OnceLock::new();
+    *ADDED.get_or_init(|| {
+        let bias = sharper(std::env::var("LARP_STATIC_SAMPLER_BIAS").ok().as_deref()).filter(|_| programs_finer())?;
+        tracing::info!(bias, "PC renderer: added to the level of the anisotropic samplers in programs (LARP_STATIC_SAMPLER_BIAS)");
+        Some(bias)
+    })
+}
+
+fn sharper(said: Option<&str>) -> Option<f32> {
+    said?.trim().parse().ok().filter(|b| super::sampler_places::SHARPER.contains(b))
+}
+
 fn in_programs(texels: u32, wanted: bool) -> bool {
     wanted && texels == 16
 }
@@ -205,6 +220,7 @@ mod tests {
         let defaults = filtering(|_| None);
         assert_eq!(of([1, 1, 2], 0, 0, defaults), (D3D12_FILTER_ANISOTROPIC, 16));
         assert_eq!(filtering(|k| (k == "LARP_ANISO_ALL").then(|| "0".into())), (16, false));
+        assert_eq!([None, Some("-0.5"), Some(" -1 "), Some("-0.6"), Some("auto")].map(sharper), [None, Some(-0.5), Some(-1.0), None, None]);
         assert_eq!(filtering(|k| (k == "LARP_ANISO_16").then(|| "off".into())), (0, true));
         assert_eq!(filtering(|k| (k == "LARP_ANISO").then(|| "0".into())), (0, true));
         assert_eq!(of([3, 3, 2], 0, 0, (16, false)), (D3D12_FILTER_ANISOTROPIC, 16));

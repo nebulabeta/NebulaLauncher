@@ -124,6 +124,12 @@ $translationRows = @'
 ["Netteté après upscaling", "Post-upscaling sharpness", "Nitidez tras escalado", "Резкость после масштабирования"],
 ["Filtre de netteté DLSS", "DLSS sharpening filter", "Filtro de nitidez DLSS", "Фильтр резкости DLSS"],
 ["Netteté des textures sous DLSS / FSR", "Texture sharpness under DLSS / FSR", "Nitidez de texturas con DLSS / FSR", "Резкость текстур с DLSS / FSR"],
+["Sol et objets plus nets sous DLSS / FSR", "Sharper ground and objects under DLSS / FSR", "Suelo y objetos más nítidos con DLSS / FSR", "Чётче земля и объекты с DLSS / FSR"],
+["Sous DLSS ou FSR, certaines textures du sol et des objets restent plus douces que les autres : ce réglage les affine aussi. Choisis le niveau de ton mode DLSS / FSR. Attention : tous les shaders sont préparés une nouvelle fois à chaque changement de ce réglage. Peut ajouter un léger scintillement.", "Under DLSS or FSR, some ground and object textures stay softer than the rest: this setting sharpens them too. Pick the level of your DLSS / FSR mode. Careful: every shader is prepared again each time this setting changes. May add slight shimmering.", "Con DLSS o FSR, algunas texturas del suelo y de objetos quedan más suaves que el resto: este ajuste también las afina. Elige el nivel de tu modo DLSS / FSR. Atención: todos los shaders se preparan de nuevo cada vez que cambia este ajuste. Puede añadir un ligero parpadeo.", "С DLSS или FSR некоторые текстуры земли и объектов мягче остальных: эта настройка делает чётче и их. Выберите уровень вашего режима DLSS / FSR. Внимание: при каждом изменении все шейдеры готовятся заново. Возможно лёгкое мерцание."],
+["Pour Quality", "For Quality", "Para Quality", "Для Quality"],
+["Pour Balanced", "For Balanced", "Para Balanced", "Для Balanced"],
+["Pour Performance", "For Performance", "Para Performance", "Для Performance"],
+["Désactivé (par défaut)", "Off (default)", "Desactivado (por defecto)", "Выключено (по умолчанию)"],
 ["Filtrage des textures", "Texture filtering", "Filtrado de texturas", "Фильтрация текстур"],
 ["Ray Reconstruction (DLSS-RR)", "Ray Reconstruction (DLSS-RR)", "Ray Reconstruction (DLSS-RR)", "Реконструкция лучей (DLSS-RR)"],
 ["Résolution du rendu neuronal", "Neural rendering resolution", "Resolución de renderizado neuronal", "Разрешение нейронного рендеринга"],
@@ -344,7 +350,7 @@ $translationRows = @'
 ["Le plus beau", "Best looking", "Lo más bonito", "Самое красивое"],
 ["D'après ta partie du", "Based on your session of", "Según tu partida del", "По вашей игре от"],
 ["Plus précis après ta prochaine partie", "More precise after your next session", "Más preciso tras tu próxima partida", "Точнее после следующей игры"],
-["Moins de plantages et une image plus propre. Tes mods, tes réglages et tes shaders sont gardés. Tu pourras revenir à ta version d'avant depuis l'accueil.", "Fewer crashes and a cleaner picture. Your mods, settings and shaders are kept. You can go back to your earlier version from the home page.", "Menos cierres y una imagen más limpia. Se conservan tus mods, ajustes y shaders. Puedes volver a tu versión anterior desde el inicio.", "Меньше вылетов и чище картинка. Моды, настройки и шейдеры сохраняются. К прежней версии можно вернуться с главной страницы."],
+["Moins de plantages et une image plus propre. Tes mods, tes réglages et tes shaders sont gardés. L'ancienne version est supprimée pour ne pas prendre de place.", "Fewer crashes and a cleaner picture. Your mods, settings and shaders are kept. The old version is removed so it takes no space.", "Menos cierres y una imagen más limpia. Se conservan tus mods, ajustes y shaders. La versión anterior se elimina para no ocupar espacio.", "Меньше вылетов и чище картинка. Моды, настройки и шейдеры сохраняются. Старая версия удаляется, чтобы не занимать место."],
 ["Mémoire vidéo estimée", "Video memory", "Memoria de vídeo estimada", "Видеопамять (оценка)"],
 ["Autre idée", "Another idea", "Otra idea", "Другой вариант"],
 ["Remettre comme avant", "Put it back", "Volver a lo anterior", "Вернуть как было"],
@@ -359,9 +365,7 @@ $translationRows = @'
 ["Mettre à jour", "Update", "Actualizar", "Обновить"],
 ["Tout est préparé une fois, puis le jeu charge deux gros fichiers au lieu de traduire des milliers de shaders pendant que tu joues.", "Everything is prepared once, then the game loads two big files instead of translating thousands of shaders while you play.", "Todo se prepara una vez; después el juego carga dos archivos grandes en vez de traducir miles de shaders mientras juegas.", "Всё готовится один раз, затем игра загружает два больших файла вместо перевода тысяч шейдеров во время игры."],
 ["Traduit les shaders pendant le jeu. Démarre tout de suite, sans préparation. Le plus éprouvé.", "Translates shaders while you play. Starts right away, no preparation. The most proven.", "Traduce los shaders mientras juegas. Empieza al momento, sin preparación. El más probado.", "Переводит шейдеры во время игры. Запускается сразу, без подготовки. Самый проверенный."],
-["Avec 8 Go de mémoire vidéo : en natif avec la 1.10, une RTX 4060 donne environ 25 à 35 images par seconde en jeu en 1440p, DLSS qualité, sans images générées. Essaie les deux moteurs et garde le plus fluide.", "With 8 GB of video memory: in native with 1.10, an RTX 4060 gives about 25 to 35 frames per second in game at 1440p, DLSS quality, without generated frames. Try both engines and keep the smoother one.", "Con 8 GB de memoria de vídeo: en nativo con la 1.10, una RTX 4060 da unos 25 a 35 fotogramas por segundo en el juego a 1440p, DLSS calidad, sin fotogramas generados. Prueba los dos motores y quédate con el más fluido.", "С 8 ГБ видеопамяти: в нативном режиме 1.10 RTX 4060 даёт примерно 25–35 кадров в секунду в игре в 1440p, DLSS «качество», без генерации кадров. Попробуйте оба движка и оставьте более плавный."],
-["Ta version d'avant est gardée sur ce PC. Tes mods, tes réglages et tes shaders ne changent pas.", "Your previous version is kept on this PC. Your mods, settings and shaders do not change.", "Tu versión anterior se guarda en este PC. Tus mods, ajustes y shaders no cambian.", "Прежняя версия сохранена на этом ПК. Моды, настройки и шейдеры не меняются."],
-["Revenir à la version", "Go back to version", "Volver a la versión", "Вернуться к версии"]
+["Avec 8 Go de mémoire vidéo : en natif avec la 1.10, une RTX 4060 donne environ 25 à 35 images par seconde en jeu en 1440p, DLSS qualité, sans images générées. Essaie les deux moteurs et garde le plus fluide.", "With 8 GB of video memory: in native with 1.10, an RTX 4060 gives about 25 to 35 frames per second in game at 1440p, DLSS quality, without generated frames. Try both engines and keep the smoother one.", "Con 8 GB de memoria de vídeo: en nativo con la 1.10, una RTX 4060 da unos 25 a 35 fotogramas por segundo en el juego a 1440p, DLSS calidad, sin fotogramas generados. Prueba los dos motores y quédate con el más fluido.", "С 8 ГБ видеопамяти: в нативном режиме 1.10 RTX 4060 даёт примерно 25–35 кадров в секунду в игре в 1440p, DLSS «качество», без генерации кадров. Попробуйте оба движка и оставьте более плавный."]
 ]
 '@ | ConvertFrom-Json
 foreach ($row in $translationRows) {
@@ -1786,7 +1790,7 @@ $script:VodkaUntestedInfo = @{
 $script:VodkaObsoleteKeys = @('ray_tracing','graphics','fullscreen','memory_saver','prompts')
 # Render scale of each upscaler mode in the engine 0.7.6 (rounded to 16-pixel tiles by the engine).
 # Nebula launch options shown as lists (stored in runtime-config.json, not in settings.ini).
-$script:LaunchComboKeys = @('console','resolution','subrenderWorkers','dlssPreset','shaderPrepMode','perfOverlayMode','rt','gamePriority','mipBias','vramReserveMb','dsInput','mfgMultiplier','nrLook','anisotropy','weatherMode')
+$script:LaunchComboKeys = @('console','resolution','subrenderWorkers','dlssPreset','shaderPrepMode','perfOverlayMode','rt','gamePriority','mipBias','vramReserveMb','dsInput','mfgMultiplier','nrLook','anisotropy','weatherMode','groundSharp')
 # The four compute shaders the engine 0.7.6 binds directly. Each needs its four binding files beside its .dxil:
 # the 0.7.1 updater skipped them, and the engine then falls back to translated shaders (release notes v0.7.2).
 $script:VodkaBoundShaders = @('2dc364df5d3278b8','34fb51b8a0312e82','940c2635dc1312f4','f0c91b4d2578f5bf')
@@ -1983,7 +1987,7 @@ function Read-VodkaConfig {
     if ([string]::IsNullOrWhiteSpace($dataDir)) { $dataDir = Join-Path $script:AppDataPath 'game-data'; $script:Config.paths | Add-Member -NotePropertyName dataDir -NotePropertyValue $dataDir -Force }
     if ([string]::IsNullOrWhiteSpace([string]$script:Config.paths.cacheDir)) { $script:Config.paths | Add-Member -NotePropertyName cacheDir -NotePropertyValue (Join-Path $script:AppDataPath 'cache') -Force }
     if ([string]::IsNullOrWhiteSpace([string]$script:Config.paths.bindings)) { $script:Config.paths | Add-Member -NotePropertyName bindings -NotePropertyValue (Join-Path $dataDir 'bindings.ini') -Force }
-    $launchDefaults = [ordered]@{ fastSim=$false; fpsCounter=$true; mfgMultiplier='auto'; nrLook='nvidia'; weatherMode='fix'; anisotropy='auto'; console='series-s'; resolution='default'; subrenderWorkers=5; asyncCompute=$false; lazyPipelines=$false; shaderPrepMode='balanced'; vsync=$false; allowTearing=$true; perfOverlay=$true; perfOverlayMode='medium'; autoMinimize=$true; ultrawide=$false; weatherFix=$false; skipIntro=$false; useMfgUnlocker=$false; dlssPreset='default'; rt='hardware'; engineRender='classic'; gamePriority='normal'; mipBias='default'; vramReserveMb=0; dsInput='auto'; recordPriority=$false; textureAtCache=$false; adaptiveMipLimits=$false; dstoragePriorityMatch=$false; instanceListGuard=$false; reflectionStripeFix=$false; gpuTimes=$false; parachuteGuard=$false; gpuCrashDiagnostics=$false; batchDetile=$false; scopedBarriers=$false; rainFix=$false; heapDirect=$false; framePacing=$false }
+    $launchDefaults = [ordered]@{ fastSim=$false; fpsCounter=$true; mfgMultiplier='auto'; nrLook='nvidia'; weatherMode='fix'; anisotropy='auto'; groundSharp='off'; console='series-s'; resolution='default'; subrenderWorkers=5; asyncCompute=$false; lazyPipelines=$false; shaderPrepMode='balanced'; vsync=$false; allowTearing=$true; perfOverlay=$true; perfOverlayMode='medium'; autoMinimize=$true; ultrawide=$false; weatherFix=$false; skipIntro=$false; useMfgUnlocker=$false; dlssPreset='default'; rt='hardware'; engineRender='classic'; gamePriority='normal'; mipBias='default'; vramReserveMb=0; dsInput='auto'; recordPriority=$false; textureAtCache=$false; adaptiveMipLimits=$false; dstoragePriorityMatch=$false; instanceListGuard=$false; reflectionStripeFix=$false; gpuTimes=$false; parachuteGuard=$false; gpuCrashDiagnostics=$false; batchDetile=$false; scopedBarriers=$false; rainFix=$false; heapDirect=$false; framePacing=$false }
     foreach ($entry in $launchDefaults.GetEnumerator()) { if ($null -eq $script:Config.launch.PSObject.Properties[$entry.Key]) { $script:Config.launch | Add-Member -NotePropertyName $entry.Key -NotePropertyValue $entry.Value -Force } }
     if ([string]$script:Config.launch.dlssPreset -match '^[a-z]$') { $script:Config.launch.dlssPreset = ([string]$script:Config.launch.dlssPreset).ToUpperInvariant() }
 
@@ -2106,16 +2110,16 @@ function Install-NebulaRuntime {
 
 $script:MainEngineName = 'Nebula Engine Beta'
 # The published files, newest first, then 1.6 as it was kept on the PC it was made on.
-$script:MainEngineSha256 = @('33FE6C8C79E485EE2AEB2F36D90B5F55536B8AB82670CBF9FD1C2EA8F2F04912','025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418','BC6A1EF4DF0B099673E4683B208D48AFC19A3EE66DABDEB30F84B590F5B8324F','E08295CBC80A6913F8FCCE16B29310F526BA649689117C47A632EB216ABC2FC2','FF16F5D776DB65216634837E4393EEFA12C3D86DF9FC68DD63CF70262306EE77','AC65C032B3CDCBACDEE3A2CC38632054971EA16501BEACB39AE9A61A7FF4D906','5D1829B78103368620951353CF8C721659E41FDB1BFCDC1EE57ED80F43D05336','7BF80FA8B26AED747DE53B834D39E600C574E2CC0083E78A8EE581520E033A9F','B5E183CCB8464AD5032122DAA4F764005FCBEED386E035A13481F93A88EE6839','81AF61EE80D43798DD71E540EB0EBEAF0E0C36CFEB88FEB4B1CFBC1E0FE854F2','B34C854436EF6C2704803A214B2587AB05BC8B6ED0FAC2EF4A004B9D8B4A3775')
+$script:MainEngineSha256 = @('075297CEACA3887FD29547346E7EEF73371656B7BABC44CA26C8944906568AA7','025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418','BC6A1EF4DF0B099673E4683B208D48AFC19A3EE66DABDEB30F84B590F5B8324F','E08295CBC80A6913F8FCCE16B29310F526BA649689117C47A632EB216ABC2FC2','FF16F5D776DB65216634837E4393EEFA12C3D86DF9FC68DD63CF70262306EE77','AC65C032B3CDCBACDEE3A2CC38632054971EA16501BEACB39AE9A61A7FF4D906','5D1829B78103368620951353CF8C721659E41FDB1BFCDC1EE57ED80F43D05336','7BF80FA8B26AED747DE53B834D39E600C574E2CC0083E78A8EE581520E033A9F','B5E183CCB8464AD5032122DAA4F764005FCBEED386E035A13481F93A88EE6839','81AF61EE80D43798DD71E540EB0EBEAF0E0C36CFEB88FEB4B1CFBC1E0FE854F2','B34C854436EF6C2704803A214B2587AB05BC8B6ED0FAC2EF4A004B9D8B4A3775')
 # What the « Installer le moteur » button gets: Nebula's own build with its licences and source changes, and the
 # shader files of Tequila 0.8.1 (the engine it is made from) at their author's. Both are pinned by SHA-256.
 $script:EnginePackage = [pscustomobject]@{
     Version='2.1.0'; Folder='nebula-engine-2.1.0'
     Url='https://github.com/nebulabeta/NebulaLauncher/releases/download/moteur-2.1.0/NebulaEngineBeta-2.1.0.zip'
-    Sha='FC90FCBCC8EA5C013F3D55D4261ACECC3750EF765E6A274757AEC8533CC136F9'
+    Sha='7847F4F3F720D1BD53846B0A7C0C4CF4B28E02DF04410E7D963762D9C4340375'
     BaseUrl='https://github.com/recompdev/tequila/releases/download/v0.8.1/tequila-win64.zip'
     BaseSha='402421577603B721CE4E5A10E9F198088F7848BDD01B7F2A6C56E83843F5DB10'
-    Card='{"name":"Nebula Engine Beta","version":"2.1.0","private":true,"note":"Version Beta, installée par Nebula.","sha256":"33FE6C8C79E485EE2AEB2F36D90B5F55536B8AB82670CBF9FD1C2EA8F2F04912","env":[{"name":"LARP_RT_COMPACT_PREBUILT","value":"0","rtx":[20,30,40]},{"name":"LARP_PRELUDE_UPLOADS","value":"0"}]}'
+    Card='{"name":"Nebula Engine Beta","version":"2.1.0","private":true,"note":"Version Beta, installée par Nebula.","sha256":"075297CEACA3887FD29547346E7EEF73371656B7BABC44CA26C8944906568AA7","env":[{"name":"LARP_RT_COMPACT_PREBUILT","value":"0","rtx":[20,30,40]},{"name":"LARP_PRELUDE_UPLOADS","value":"0"}]}'
 }
 # 1.9.0 made every player's pipelines again at its first start: it was withdrawn, and its players are offered the version above.
 $script:WithdrawnEngine = '1.9.0'
@@ -2215,10 +2219,10 @@ $script:EngineInstallWork = {
         if (-not [IO.File]::Exists($build)) { [IO.File]::WriteAllText($build,(@(('Nebula Engine ' + $Package.Version),'Source: https://github.com/nebulabeta/NebulaLauncher',('Tag: moteur-' + $Package.Version),'Based on: Tequila 1.1.0 by recompdev (GPL-3.0-or-later)',('SHA-256: ' + ($Package.Card | ConvertFrom-Json).sha256)) -join "`r`n") + "`r`n",(New-Object Text.UTF8Encoding $false)) }
         if ($UpdateCore) {
             # The same engine, one version up: its shader files, components, mods and caches do not change. The file it
-            # replaces is kept beside it, and comes back if anything goes wrong.
+            # replaces waits in the temporary folder: it comes back if anything goes wrong, and goes once the new one is in place.
             $fresh = Join-Path $own $program; $ownExe = Join-Path $UpdateOwn 'NebulaEngine.exe'; if (-not [IO.File]::Exists($ownExe)) { $ownExe = Join-Path $UpdateOwn 'vodka.exe' }; $exeName = [IO.Path]::GetFileName($ownExe); $about = [IO.File]::ReadAllText((Join-Path $UpdateOwn 'engine.json')) | ConvertFrom-Json; $new = $Package.Card | ConvertFrom-Json
             if ((Get-FileHash -LiteralPath $fresh -Algorithm SHA256).Hash -ne $new.sha256) { throw 'le nouveau moteur n''est pas celui attendu' }
-            $keep = Join-Path $UpdateOwn ('precedent-' + ([string]$about.version -replace '[^0-9A-Za-z.]','')); [void][IO.Directory]::CreateDirectory($keep)
+            $keep = Join-Path $part 'avant'; [void][IO.Directory]::CreateDirectory($keep)
             foreach ($f in $exeName,'engine.json') { [IO.File]::Copy((Join-Path $UpdateOwn $f),(Join-Path $keep $f),$true) }
             # Shader files that changed with this version (few: the package carries only those).
             $freshShaders = Join-Path $own 'shader-replace'; $ownShaders = Join-Path $UpdateOwn 'shader-replace'; $keepShaders = Join-Path $keep 'shader-replace'; $shaderNames = @()
@@ -2279,49 +2283,27 @@ function Get-EngineUpdate {
     return $script:EngineUpdateCache.Engine
 }
 
-# The version an update replaced, kept beside the engine: offered back while the newest one is in use.
-function Get-PreviousEngine {
-    $active = @(Get-EngineChoices | Where-Object Active)[0]
-    if ($null -eq $active -or $active.Name -ne $script:MainEngineName -or $active.Version -ne $script:EnginePackage.Version) { return $null }
-    $found = foreach ($dir in Get-ChildItem -LiteralPath $active.Folder -Directory -Filter 'precedent-*' -ErrorAction SilentlyContinue) {
-        try {
-            $about = [IO.File]::ReadAllText((Join-Path $dir.FullName 'engine.json')) | ConvertFrom-Json -ErrorAction Stop; $v = [version]$about.version
-            if ($v -ge [version]$active.Version -or $about.version -eq $script:WithdrawnEngine) { continue }
-            if ((Get-FileHash -LiteralPath (Get-EngineFile $dir.FullName) -Algorithm SHA256 -ErrorAction Stop).Hash -ine [string]$about.sha256) { continue }
-            [pscustomobject]@{ Version=[string]$about.version; Order=$v; Folder=$dir.FullName; Own=$active.Folder }
-        } catch { Write-NebulaLog ('Version précédente illisible : ' + $dir.Name) }
-    }
-    return @($found | Sort-Object Order -Descending)[0]
-}
-function Restore-PreviousEngine {
-    if (@(Get-GameProcess).Count -gt 0) { Message 'Ferme le jeu avant de changer de moteur.' 'Moteur' 'Warning'; return $false }
-    $old = Get-PreviousEngine; if ($null -eq $old) { Message 'Ce moteur est introuvable ou son fichier a changé.' 'Moteur' 'Error'; return $false }
-    $new = Join-Path $old.Own ('retour-' + [guid]::NewGuid().ToString('N').Substring(0,8)); $ownExe = Get-EngineFile $old.Own; $exeName = Split-Path -Leaf $ownExe; $targets = @($ownExe,$script:CorePath)
-    $shaders = Join-Path $old.Own 'shader-replace'; $oldShaders = Join-Path $old.Folder 'shader-replace'; $names = @()
-    if (Test-Path -LiteralPath $oldShaders -PathType Container) { $names = @(Get-ChildItem -LiteralPath $oldShaders -File | ForEach-Object Name) }
+# What updates of Nebula left behind: the launcher, engines and Zenix files they replaced. Nothing else is touched: no
+# save, setting, mod in use or shader cache. An earlier engine goes only once the newest one is in place, whole.
+function Remove-OldVersions([string]$Launcher=[Diagnostics.Process]::GetCurrentProcess().MainModule.FileName) {
+    $freed = [long]0; $files = @(); $folders = @()
+    if ((Split-Path -Leaf $Launcher) -like '*Nebula*.exe') { $files += $Launcher + '.previous' }
     try {
-        # What is in place now comes back if anything goes wrong.
-        [void][IO.Directory]::CreateDirectory((Join-Path $new 'shader-replace'))
-        foreach ($f in $exeName,'engine.json') { [IO.File]::Copy((Join-Path $old.Own $f),(Join-Path $new $f),$true) }
-        foreach ($f in $names) { if ([IO.File]::Exists((Join-Path $shaders $f))) { [IO.File]::Copy((Join-Path $shaders $f),(Join-Path $new ('shader-replace\' + $f)),$true) } }
-        try {
-            foreach ($f in $names) { [IO.File]::Copy((Join-Path $oldShaders $f),(Join-Path $shaders $f),$true) }
-            foreach ($exe in $targets) { [IO.File]::Copy((Get-EngineFile $old.Folder),($exe + '.next'),$true); [IO.File]::Replace(($exe + '.next'),$exe,[NullString]::Value) }
-            [IO.File]::Copy((Join-Path $old.Folder 'engine.json'),(Join-Path $old.Own 'engine.json'),$true)
-        } catch {
-            foreach ($exe in $targets) { try { [IO.File]::Copy((Join-Path $new $exeName),$exe,$true) } catch { } }
-            try { [IO.File]::Copy((Join-Path $new 'engine.json'),(Join-Path $old.Own 'engine.json'),$true) } catch { }
-            foreach ($f in $names) { try { [IO.File]::Copy((Join-Path $new ('shader-replace\' + $f)),(Join-Path $shaders $f),$true) } catch { } }
-            throw
+        $active = @(Get-EngineChoices | Where-Object Active)[0]
+        if ($null -ne $active -and $active.Name -eq $script:MainEngineName -and $active.Version -eq $script:EnginePackage.Version -and [IO.Directory]::GetDirectories($active.Folder,'precedent-*').Count -gt 0 -and (Get-FileSha256 $script:CorePath) -eq $script:MainEngineSha256[0]) {
+            foreach ($d in Get-ChildItem -LiteralPath $active.Folder -Directory -Filter 'precedent-*' -ErrorAction SilentlyContinue) {
+                if ($d.Name -match '^precedent-[0-9.]+$' -and (Test-Path -LiteralPath (Join-Path $d.FullName 'engine.json') -PathType Leaf)) { $folders += $d.FullName }
+            }
         }
-    } catch { Message ('Le moteur n''a pas été changé : ' + $_.Exception.Message) 'Moteur' 'Error'; return $false }
-    finally { try { if ([IO.Directory]::Exists($new)) { [IO.Directory]::Delete($new,$true) } } catch { } }
-    # BUILD.txt names the file it was written for, which is no longer the one in place.
-    foreach ($folder in $old.Own,$script:CoreRoot) { try { [IO.File]::Delete((Join-Path $folder 'BUILD.txt')) } catch { } }
-    Write-NebulaLog ('Retour au moteur ' + $old.Version)
-    $script:EngineUpdateLater = $true; $script:RuntimeStatusCache = @{}; $script:EngineUpdateCache = $null; $script:EngineTextCache = $null
-    if (Use-EngineFile $script:CorePath) { Message ('Nebula Engine Beta ' + $old.Version + ' est de retour. Tes mods, tes réglages et tes shaders sont gardés.') 'Moteur' 'Information' }
-    return $true
+        foreach ($d in Get-ChildItem -LiteralPath (Join-Path $script:CoreRoot 'Nebula-Zenix-backups') -Directory -ErrorAction SilentlyContinue) {
+            # Copies of a player's own translations stay (data\locales): they weigh nothing and cannot be downloaded again.
+            if ($d.Name -match '^\d{8}-\d{6}$') { foreach ($f in 'Zenix.asi','ViceHook.dll') { $files += Join-Path $d.FullName $f } }
+        }
+    } catch { }
+    foreach ($f in $files) { try { if ([IO.File]::Exists($f)) { $n = ([IO.FileInfo]$f).Length; [IO.File]::Delete($f); $freed += $n } } catch { } }
+    foreach ($d in $folders) { try { $n = [long](Get-ChildItem -LiteralPath $d -Recurse -File -Force | Measure-Object Length -Sum).Sum; [IO.Directory]::Delete($d,$true); $freed += $n } catch { } }
+    if ($freed -gt 0) { Write-NebulaLog ('Anciennes versions supprimées : ' + [Math]::Round($freed / 1MB) + ' Mo libérés') }
+    return $freed
 }
 
 function Start-EngineInstall([switch]$Update) {
@@ -2353,6 +2335,7 @@ function Update-EngineInstall {
     if ($state.Exe -and -not $state.Error) {
         $script:RuntimeStatusCache = @{}; $script:EngineUpdateCache = $null; $script:EngineTextCache = $null
         if (Use-EngineFile $state.Exe) {
+            $null = Remove-OldVersions
             $more = $(if (@($state.Missed).Count -gt 0) { [Environment]::NewLine + 'Non installé : ' + (@($state.Missed) -join ', ') + '. Tu peux réessayer depuis la page Outils.' } else { '' })
             Message ($(if ($script:EngineJobUpdates) { 'Nebula Engine Beta est à jour (version ' + $script:EnginePackage.Version + '). Tes mods, tes réglages et tes shaders sont gardés.' } else { 'Nebula Engine Beta est installé. Tu peux jouer.' }) + $more) 'Moteur' 'Information'
         }
@@ -2391,7 +2374,7 @@ function New-EngineMissingCard {
         [System.Windows.Controls.DockPanel]::SetDock($row,'Right'); [void]$dock.Children.Add($row)
     }
     [void]$words.Children.Add((Txt $(if ($busy) { $(if ($script:EngineJobUpdates) { 'Mise à jour de Nebula Engine Beta' } else { 'Installation de Nebula Engine Beta' }) } elseif ($script:EngineInstallError) { $(if ($newer) { 'Le moteur n''a pas pu être mis à jour.' } else { 'Le moteur n''a pas pu être installé.' }) } elseif ($back) { 'Reviens au moteur 1.8.0.' } elseif ($newer) { 'Nebula Engine Beta ' + $script:EnginePackage.Version + ' est disponible.' } else { 'Installe le moteur pour jouer.' }) 17 '#FFFFFF' 'SemiBold'))
-    $say=$(if ($busy) { 'Préparation...' } elseif ($script:EngineInstallError) { 'Rien n''a été changé. Vérifie ta connexion, puis réessaie. Détail : ' + $script:EngineInstallError } elseif ($back) { 'Le moteur 1.9.0 est retiré : il refaisait tous les shaders au premier lancement. Tes mods, tes réglages et les shaders de ta 1.8 sont gardés.' } elseif ($newer) { 'Moins de plantages et une image plus propre. Tes mods, tes réglages et tes shaders sont gardés. Tu pourras revenir à ta version d''avant depuis l''accueil.' } else { 'Nebula Engine Beta n''est pas encore sur ce PC. Nebula télécharge tout, vérifie chaque fichier et le range. Le jeu n''est pas fourni.' })
+    $say=$(if ($busy) { 'Préparation...' } elseif ($script:EngineInstallError) { 'Rien n''a été changé. Vérifie ta connexion, puis réessaie. Détail : ' + $script:EngineInstallError } elseif ($back) { 'Le moteur 1.9.0 est retiré : il refaisait tous les shaders au premier lancement. Tes mods, tes réglages et les shaders de ta 1.8 sont gardés.' } elseif ($newer) { 'Moins de plantages et une image plus propre. Tes mods, tes réglages et tes shaders sont gardés. L''ancienne version est supprimée pour ne pas prendre de place.' } else { 'Nebula Engine Beta n''est pas encore sur ce PC. Nebula télécharge tout, vérifie chaque fichier et le range. Le jeu n''est pas fourni.' })
     $line=Txt $say 13 '#D8E0E9'; $line.TextWrapping='Wrap'; $line.Margin=[System.Windows.Thickness]::new(0,4,0,0); [void]$words.Children.Add($line)
     if ($busy) {
         $bar=New-Object System.Windows.Controls.ProgressBar; $bar.Height=6; $bar.Maximum=100; $bar.BorderThickness=[System.Windows.Thickness]::new(0); $bar.Margin=[System.Windows.Thickness]::new(0,10,0,2)
@@ -5229,7 +5212,7 @@ function Reset-GraphicsControls {
         traffic_density='1.0'; frame_rate='default'; hdr='default'; motion_blur='default'; depth_of_field='default'
         vignette='default'; aim_vignette='default'; dark_edges='default'; heat_haze='default'
         first_person_fov='default'; panel_scale='default'; global_illumination_quality='default'; lighting_quality='default'
-        mipBias='default'; vramReserveMb='0'; dsInput='auto'; neural_rendering='default'; neural_rendering_scale='default'; anisotropy='auto'; nrLook='nvidia'
+        mipBias='default'; vramReserveMb='0'; dsInput='auto'; neural_rendering='default'; neural_rendering_scale='default'; anisotropy='auto'; groundSharp='off'; nrLook='nvidia'
     }
     foreach ($key in $defaults.Keys) {
         if ($script:Controls.ContainsKey($key) -and $script:Controls[$key] -is [System.Windows.Controls.ComboBox]) {
@@ -5628,8 +5611,6 @@ function New-HomeSettings {
         if ($say) { $say='Au dernier lancement, le natif n''a pas démarré et le classique a pris sa place : ' + $say }
         elseif ($native -and [int]$script:HardwareProfile.VramGb -gt 0 -and [int]$script:HardwareProfile.VramGb -le 10 -and -not (Test-EngineFeature 'nebula-1.10')) { $say='Sur 8 Go, le natif est trop lent : environ 8 images/s mesurées. Prends le classique.' }
         if ($say) { $t=Txt $say 12 '#FFD18D'; $t.VerticalAlignment='Center'; $t.MaxWidth=560; $t.Margin=[System.Windows.Thickness]::new(8,0,0,0); [void]$r.Row.Children.Add($t) }
-        $before=$null; try { $before=Get-PreviousEngine } catch { }
-        if ($null -ne $before) { $undo=Button ((Get-UiTranslation 'Revenir à la version') + ' ' + $before.Version) { [void](Restore-PreviousEngine) }; $undo.MinHeight=30; $undo.Padding=[System.Windows.Thickness]::new(14,4,14,5); $undo.Margin=[System.Windows.Thickness]::new(12,0,0,0); $undo.ToolTip=(Get-UiTranslation 'Ta version d''avant est gardée sur ce PC. Tes mods, tes réglages et tes shaders ne changent pas.'); [void]$r.Row.Children.Add($undo) }
         [void]$rows.Children.Add($r.Grid)
     }
     $goal=(Read-TuneNote).goal; $r=New-HomeRow 'Réglage auto'
@@ -6902,6 +6883,7 @@ function Page-Graphics {
     [void]$l.Children.Add((ComboRow 'upscaler_sharpening' 'Netteté après upscaling' 'AMD RCAS/CAS sous DLSS, RCAS sous FSR. 0.3 retire le léger voile du DLSS sans halos.' @(@('Défaut','default'),@('Off','off'),@('0.1','0.1'),@('0.2','0.2'),@('0.3','0.3'),@('0.4','0.4'),@('0.5','0.5'),@('0.6','0.6'),@('0.8','0.8'),@('1.0','1'))))
     [void]$l.Children.Add((ComboRow 'upscaler_sharpener' 'Filtre de netteté DLSS' 'RCAS : anti-halo et débruitage (conseillé). CAS : micro-contraste plus marqué. NIS : filtre de NVIDIA.' @(@('Défaut (RCAS)','default'),@('RCAS','rcas'),@('CAS','cas'),@('NIS (NVIDIA)','nis'))))
     [void]$l.Children.Add((ComboRow 'mipBias' 'Netteté des textures sous DLSS / FSR' 'LARP_MIP_BIAS de Nebula Engine. Auto applique la formule NVIDIA log2(rendu/sortie) − 1 : les textures restent aussi fines qu''en natif malgré le rendu interne réduit. Auto doux : log2(rendu/sortie). Sans upscaler, aucun effet. Peut ajouter un léger scintillement sur les grilles fines.' @(@('Défaut Nebula Engine','default'),@('Auto — formule NVIDIA (plus net)','auto'),@('Auto doux','auto-soft'),@('Désactivé (0)','0'))))
+    if (Test-EngineFeature 'LARP_SMALL_CARD_AHEAD') { [void]$l.Children.Add((ComboRow 'groundSharp' 'Sol et objets plus nets sous DLSS / FSR' 'Sous DLSS ou FSR, certaines textures du sol et des objets restent plus douces que les autres : ce réglage les affine aussi. Choisis le niveau de ton mode DLSS / FSR. Attention : tous les shaders sont préparés une nouvelle fois à chaque changement de ce réglage. Peut ajouter un léger scintillement.' @(@('Désactivé (par défaut)','off'),@('Pour Quality','-0.5'),@('Pour Balanced','-0.75'),@('Pour Performance','-1')))) }
     $afHint = 'Rend nets les sols, routes et murs vus de biais (au loin) : le moteur passe à 16× les filtres de textures répétées du jeu. Les ombres, filtres « pixel » et shaders de remplacement gardent les leurs. Coût en FPS très faible sur les cartes récentes. À la première partie en 16×, les pipelines concernés sont recompilés une fois (quelques saccades), puis gardés en cache. Repris d''une proposition open source (#4136) non encore intégrée au moteur d''origine.'
     if (-not (Test-EngineFeature 'LARP_ANISOTROPY')) { $afHint = 'Le moteur utilisé ne lit pas encore ce réglage (il faut le moteur Nebula avec filtrage 16×) : enregistré mais sans effet pour l''instant. ' + $afHint }
     if (-not (Test-EngineFeature 'anisotropic_filtering')) { [void]$l.Children.Add((ComboRow 'anisotropy' 'Filtrage des textures' $afHint @(@('16× anisotrope (par défaut)','auto'),@('Filtres d''origine du jeu','off')))) }
@@ -7225,6 +7207,7 @@ function Save-CurrentSettings {
         $script:Config.launch.rt=(Get-ComboValue $script:Controls.rt)
         $script:Config.launch.gamePriority=(Get-ComboValue $script:Controls.gamePriority)
         $script:Config.launch.mipBias=(Get-ComboValue $script:Controls.mipBias)
+        if($script:Controls.ContainsKey('groundSharp')){ $script:Config.launch.groundSharp=(Get-ComboValue $script:Controls.groundSharp) }
         $script:Config.launch.vramReserveMb=[int](Get-ComboValue $script:Controls.vramReserveMb)
         if($script:Controls.ContainsKey('dsInput')){ $script:Config.launch.dsInput=(Get-ComboValue $script:Controls.dsInput) }
         foreach($key in $script:LaunchToggleKeys){ if($script:Controls.ContainsKey($key)){ $script:Config.launch.$key=[bool]$script:Controls[$key].IsChecked } }
@@ -7480,6 +7463,9 @@ function Get-VodkaSharedEnvironment {
         LARP_MODS_DIR=$(if(-not [string]::IsNullOrWhiteSpace($modsDir)){$modsDir}else{$null})
         LARP_NO_MODS=$(if(-not $script:LocalSettings.modsEnabled){'1'}else{$null})
         LARP_MIP_BIAS=$(if(-not [string]::IsNullOrWhiteSpace([string]$launch.mipBias) -and [string]$launch.mipBias -ne 'default'){[string]$launch.mipBias}else{$null})
+        # The title's own samplers in the programs of the ground and some objects, which no other setting reaches. Engine 2.1 and later: before,
+        # the shaders made with it were not found again at the next start.
+        LARP_STATIC_SAMPLER_BIAS=$(if([string]$launch.groundSharp -in @('-0.5','-0.75','-1') -and (Test-EngineFeature 'LARP_SMALL_CARD_AHEAD')){[string]$launch.groundSharp}else{$null})
         # « 1 » writes a text for each draw and turns off barrier folding and late list closes; « hw » keeps the crash report without that.
         LARP_D3D12_DRED=$(if($launch.gpuCrashDiagnostics){'hw'}else{$null})
         LARP_DLSS_INT8=$(if(-not [string]::IsNullOrWhiteSpace([string]$launch.dlssInt8) -and [string]$launch.dlssInt8 -ne 'off'){[string]$launch.dlssInt8}else{$null})
@@ -8058,7 +8044,7 @@ function Install-ZenixStandalone {
         if((-not $keepAsi -and (Get-FileSha256 $destAsi) -ine $asiExpected) -or (Get-FileSha256 $destHook) -ine $hookExpected) {
             Message 'La vérification après copie a échoué. Les sauvegardes sont conservées.' 'Installation Zenix' 'Error'; return
         }
-        Update-ZenixStatus
+        Update-ZenixStatus; $null = Remove-OldVersions
         Message 'Zenix autonome est installé dans le dossier mods du jeu. En jeu : F4 au clavier ou R1 + flèche gauche sur la manette; Insert ouvre le panneau de performances Zenix et F10 le panneau graphique Nebula. Au premier lancement Zenix, ViceHook.ini sera sauvegardé et son rechargement clavier Insert désactivé; le combo manette reste actif. Aucun réglage graphique ni fichier Menyoo n''a été modifié.' 'Zenix installé' 'Information'
     } finally {
         if(Test-Path -LiteralPath $staging){Remove-Item -LiteralPath $staging -Recurse -Force -ErrorAction SilentlyContinue}
@@ -8557,6 +8543,9 @@ try {
             [NebulaIntro]::Finish()
         }
     }
+    # What earlier updates left behind goes a moment after the window is there, so that opening does not wait for it.
+    $script:OldVersionsTimer=New-Object System.Windows.Threading.DispatcherTimer; $script:OldVersionsTimer.Interval=[TimeSpan]::FromSeconds(5)
+    $script:OldVersionsTimer.Add_Tick({ $script:OldVersionsTimer.Stop(); if ($null -eq $script:EngineJob) { $null = Remove-OldVersions } }); $script:OldVersionsTimer.Start()
     [void]$script:Window.ShowDialog()
     Stop-HwMonitor
 } catch {

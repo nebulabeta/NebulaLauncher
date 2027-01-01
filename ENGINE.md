@@ -3,9 +3,9 @@
 `engine/` is the full source tree of release `moteur-2.1.0`: Tequila 1.1.0 (https://github.com/recompdev/tequila, commit `156812b6f3e60a0e2d64b6d2520353837cd9ad59`) with our changes applied, January 2027. GPL-3.0-or-later, no warranty.
 
 ## Check it
-- The folder's Git tree is `8e756bcbf28877f491a37083e05c2d2945c8f0a0` (`git rev-parse <commit>:engine`).
+- The folder's Git tree is `35ec102300a53432bcf35852b7ae973d12ac40ed` (`git rev-parse <commit>:engine`).
 - Tequila 1.1.0 plus `nebula-engine-2.1.0.patch`, from the release archive, gives the same tree.
-- To see only our changes, compare `engine/` with Tequila `v1.1.0`: 396 files.
+- To see only our changes, compare `engine/` with Tequila `v1.1.0`: 402 files.
 
 ## Build
 Needs Rust, Visual Studio (C++) and Microsoft's DXC compiler (variable `DXC`). From `engine/`, in cmd:

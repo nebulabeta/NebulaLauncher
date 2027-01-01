@@ -9,6 +9,8 @@ Based on Nebula Engine 2.0. The shader translator and the replacement shaders di
 - **`async_compute_enabled = on` in `settings.ini` is kept,** with the game's own five recording threads. It was turned off without a word on processors with 16 threads and more.
 - **Two more ways the game ends itself are answered, in both versions:** a model with a part of its description gone (the guard of 1.12 looked at the table alone), and an interior that is no longer there.
 - **Cards under 10 GB:** pictures the game has not drawn to for a minute leave the card from three quarters of its memory on, not nine tenths.
+- **Cards under 10 GB, classic version:** heaps for ray tracing's structures are made ahead there too, while 256 MB stay under the card's target with them. Until now whoever found no room made the heap. In a recorded session on an 8 GB card, four long frames had 39 to 66 ms of heaps being made beside them; whether this ends them was not measured. (`LARP_SMALL_CARD_AHEAD=0`: as before)
+- **`LARP_STATIC_SAMPLER_BIAS` can be used, in both versions:** with -0.5, -0.75 or -1 what is compiled for it is found again at the next start. It sharpens the ground and some objects under DLSS and FSR, whose programs bring samplers of their own that no other setting reaches. Off by default, as every shader is prepared again when it changes.
 - **The counter says "native" only where the picture is drawn at the size of the output.** It said so of the game's own upscaler too.
 - **The program carries its name:** new installs hold `NebulaEngine.exe` in place of `vodka.exe`, with an icon, a version and the licence in the file's properties. Updates keep the file name there was, which the driver's profile for this program is tied to.
 

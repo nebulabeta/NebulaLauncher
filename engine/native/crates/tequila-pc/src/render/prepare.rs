@@ -760,8 +760,9 @@ fn goes_by(head: &[u8], seconds: &str, list_bias: bool) -> Vec<u8> {
     let (ours, renewed) = (super::pack::ours().to_le_bytes(), super::renewed::named().to_le_bytes());
     // (Pipelines with other samplers have other names. Without the choice nothing is added: that preparation is whole already.)
     let aniso: &[u8] = if super::samplers::programs_finer() { b"static aniso 16" } else { b"" };
+    let sharper = super::samplers::programs_sharper().map(|b| format!("static level {b}")).unwrap_or_default();
     let bias: &[u8] = if list_bias { b"list bias 1" } else { b"" };
-    [head, OFTEN, created::MET, &ours, &renewed, seconds.as_bytes(), theirs::named().as_bytes(), aniso, bias].concat()
+    [head, OFTEN, created::MET, &ours, &renewed, seconds.as_bytes(), theirs::named().as_bytes(), aniso, sharper.as_bytes(), bias].concat()
 }
 
 /// What was met on other drives ([`created::met`]) and this pack has the programs of.
