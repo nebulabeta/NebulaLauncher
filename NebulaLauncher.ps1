@@ -124,6 +124,10 @@ $translationRows = @'
 ["Netteté après upscaling", "Post-upscaling sharpness", "Nitidez tras escalado", "Резкость после масштабирования"],
 ["Filtre de netteté DLSS", "DLSS sharpening filter", "Filtro de nitidez DLSS", "Фильтр резкости DLSS"],
 ["Netteté des textures sous DLSS / FSR", "Texture sharpness under DLSS / FSR", "Nitidez de texturas con DLSS / FSR", "Резкость текстур с DLSS / FSR"],
+["Calculs des shaders (classique)", "Shader maths (classic)", "Cálculos de shaders (clásico)", "Вычисления шейдеров (классический)"],
+["Rapides (par défaut)", "Fast (default)", "Rápidos (por defecto)", "Быстрые (по умолчанию)"],
+["Exacts + shaders d'origine du jeu", "Exact + the game's own shaders", "Exactos + shaders originales del juego", "Точные + собственные шейдеры игры"],
+["Exacts, comme la console", "Exact, like the console", "Exactos, como la consola", "Точные, как на консоли"],
 ["Sol et objets plus nets sous DLSS / FSR", "Sharper ground and objects under DLSS / FSR", "Suelo y objetos más nítidos con DLSS / FSR", "Чётче земля и объекты с DLSS / FSR"],
 ["Sous DLSS ou FSR, certaines textures du sol et des objets restent plus douces que les autres : ce réglage les affine aussi. Choisis le niveau de ton mode DLSS / FSR. Attention : tous les shaders sont préparés une nouvelle fois à chaque changement de ce réglage. Peut ajouter un léger scintillement.", "Under DLSS or FSR, some ground and object textures stay softer than the rest: this setting sharpens them too. Pick the level of your DLSS / FSR mode. Careful: every shader is prepared again each time this setting changes. May add slight shimmering.", "Con DLSS o FSR, algunas texturas del suelo y de objetos quedan más suaves que el resto: este ajuste también las afina. Elige el nivel de tu modo DLSS / FSR. Atención: todos los shaders se preparan de nuevo cada vez que cambia este ajuste. Puede añadir un ligero parpadeo.", "С DLSS или FSR некоторые текстуры земли и объектов мягче остальных: эта настройка делает чётче и их. Выберите уровень вашего режима DLSS / FSR. Внимание: при каждом изменении все шейдеры готовятся заново. Возможно лёгкое мерцание."],
 ["Pour Quality", "For Quality", "Para Quality", "Для Quality"],
@@ -683,6 +687,27 @@ Ray tracing réglé pour les RTX 20, 30 et 40, mémoire des shaders surveillée.
 Le socle	The foundation
 Moins de saccades et de mémoire vidéo, 50 shaders écrits à la main.	Less stutter and video memory, 50 hand-written shaders.
 Le cœur graphique	The graphics core
+Exacts : les calculs d'image suivent ceux de la console au plus près, sans les raccourcis prévus pour NVIDIA et Intel. Les Radeon sont déjà en exact, sauf certaines RX 9000. Coûte des images par seconde : environ 11 % mesurés sur RTX 4060 avec un ancien moteur. Attention : tous les shaders sont préparés une nouvelle fois à chaque changement de ce réglage. « Shaders d'origine » n'utilise en plus aucun shader réécrit par le moteur : encore plus lent. Nouveau, pas encore essayé en jeu avec ce moteur.	Exact: picture maths follow the console's as closely as possible, without the shortcuts made for NVIDIA and Intel. Radeon cards are already exact, except some RX 9000. Costs frames per second: about 11% measured on an RTX 4060 with an older engine. Careful: every shader is prepared again each time this setting changes. “The game's own shaders” also uses none of the shaders rewritten by the engine: slower still. New, not yet tried in the game with this engine.
+Shaders prêts avant de jouer	Shaders ready before you play
+Ceux que tu as déjà utilisés sont préparés pendant le chargement.	The ones you already used are prepared during loading.
+Arbres et objets	Trees and objects
+En natif, ce qui s'efface au loin reste dessiné pendant que sa forme suivante se prépare.	In native, what fades in the distance stays drawn while its next form is prepared.
+Toutes les cartes dès 4 Go	Every card from 4 GB
+Les textures et les réserves s'adaptent à la mémoire de ta carte.	Textures and reserves adapt to your card's memory.
+Place gardée sur la carte	Room kept on the card
+Sur une carte de 8 Go ou moins, le jeu demande à Windows de garder sa mémoire.	On a card of 8 GB or less, the game asks Windows to keep its memory.
+PC avec peu de RAM	PCs with little RAM
+En classique, sous 24 Go, seuls les shaders vraiment utilisés restent en mémoire.	In classic, below 24 GB, only the shaders really used stay in memory.
+Shader refusé, shader redemandé	Refused shader, asked again
+Quand le pilote refuse un shader, le moteur le redemande au lieu de l'abandonner.	When the driver refuses a shader, the engine asks again instead of giving up.
+Objets cassés	Broken objects
+Un morceau d'objet qui n'existe plus est ignoré au lieu de fermer le jeu.	A piece of an object that is gone is skipped instead of closing the game.
+Un script qui cherche un objet disparu reçoit « non » quand c'est sans risque, au lieu de planter.	A script looking for an object that is gone gets "no" when that is safe, instead of crashing.
+Plus de place pour les mods	More room for mods
+Les réserves du jeu sont agrandies pour les véhicules ajoutés.	The game's pools are larger for added vehicles.
+DLSS, FSR et XeSS	DLSS, FSR and XeSS
+Choisis l'agrandissement d'image qui va avec ta carte, ou garde celui du jeu.	Pick the upscaler that suits your card, or keep the game's own.
+Et aussi	And also
 Il dessine l'image du jeu avec ta carte graphique.	It draws the game's picture with your graphics card.
 Licences et crédits	Licences and credits
 Une donnée 3D disparue est ignorée au lieu de fermer le jeu.	Lost 3D data is skipped instead of closing the game.
@@ -1790,7 +1815,7 @@ $script:VodkaUntestedInfo = @{
 $script:VodkaObsoleteKeys = @('ray_tracing','graphics','fullscreen','memory_saver','prompts')
 # Render scale of each upscaler mode in the engine 0.7.6 (rounded to 16-pixel tiles by the engine).
 # Nebula launch options shown as lists (stored in runtime-config.json, not in settings.ini).
-$script:LaunchComboKeys = @('console','resolution','subrenderWorkers','dlssPreset','shaderPrepMode','perfOverlayMode','rt','gamePriority','mipBias','vramReserveMb','dsInput','mfgMultiplier','nrLook','anisotropy','weatherMode','groundSharp')
+$script:LaunchComboKeys = @('console','resolution','subrenderWorkers','dlssPreset','shaderPrepMode','perfOverlayMode','rt','gamePriority','mipBias','vramReserveMb','dsInput','mfgMultiplier','nrLook','anisotropy','weatherMode','groundSharp','shaderMath')
 # The four compute shaders the engine 0.7.6 binds directly. Each needs its four binding files beside its .dxil:
 # the 0.7.1 updater skipped them, and the engine then falls back to translated shaders (release notes v0.7.2).
 $script:VodkaBoundShaders = @('2dc364df5d3278b8','34fb51b8a0312e82','940c2635dc1312f4','f0c91b4d2578f5bf')
@@ -1987,7 +2012,7 @@ function Read-VodkaConfig {
     if ([string]::IsNullOrWhiteSpace($dataDir)) { $dataDir = Join-Path $script:AppDataPath 'game-data'; $script:Config.paths | Add-Member -NotePropertyName dataDir -NotePropertyValue $dataDir -Force }
     if ([string]::IsNullOrWhiteSpace([string]$script:Config.paths.cacheDir)) { $script:Config.paths | Add-Member -NotePropertyName cacheDir -NotePropertyValue (Join-Path $script:AppDataPath 'cache') -Force }
     if ([string]::IsNullOrWhiteSpace([string]$script:Config.paths.bindings)) { $script:Config.paths | Add-Member -NotePropertyName bindings -NotePropertyValue (Join-Path $dataDir 'bindings.ini') -Force }
-    $launchDefaults = [ordered]@{ fastSim=$false; fpsCounter=$true; mfgMultiplier='auto'; nrLook='nvidia'; weatherMode='fix'; anisotropy='auto'; groundSharp='off'; console='series-s'; resolution='default'; subrenderWorkers=5; asyncCompute=$false; lazyPipelines=$false; shaderPrepMode='balanced'; vsync=$false; allowTearing=$true; perfOverlay=$true; perfOverlayMode='medium'; autoMinimize=$true; ultrawide=$false; weatherFix=$false; skipIntro=$false; useMfgUnlocker=$false; dlssPreset='default'; rt='hardware'; engineRender='classic'; gamePriority='normal'; mipBias='default'; vramReserveMb=0; dsInput='auto'; recordPriority=$false; textureAtCache=$false; adaptiveMipLimits=$false; dstoragePriorityMatch=$false; instanceListGuard=$false; reflectionStripeFix=$false; gpuTimes=$false; parachuteGuard=$false; gpuCrashDiagnostics=$false; batchDetile=$false; scopedBarriers=$false; rainFix=$false; heapDirect=$false; framePacing=$false }
+    $launchDefaults = [ordered]@{ fastSim=$false; fpsCounter=$true; mfgMultiplier='auto'; nrLook='nvidia'; weatherMode='fix'; anisotropy='auto'; groundSharp='off'; shaderMath='fast'; console='series-s'; resolution='default'; subrenderWorkers=5; asyncCompute=$false; lazyPipelines=$false; shaderPrepMode='balanced'; vsync=$false; allowTearing=$true; perfOverlay=$true; perfOverlayMode='medium'; autoMinimize=$true; ultrawide=$false; weatherFix=$false; skipIntro=$false; useMfgUnlocker=$false; dlssPreset='default'; rt='hardware'; engineRender='classic'; gamePriority='normal'; mipBias='default'; vramReserveMb=0; dsInput='auto'; recordPriority=$false; textureAtCache=$false; adaptiveMipLimits=$false; dstoragePriorityMatch=$false; instanceListGuard=$false; reflectionStripeFix=$false; gpuTimes=$false; parachuteGuard=$false; gpuCrashDiagnostics=$false; batchDetile=$false; scopedBarriers=$false; rainFix=$false; heapDirect=$false; framePacing=$false }
     foreach ($entry in $launchDefaults.GetEnumerator()) { if ($null -eq $script:Config.launch.PSObject.Properties[$entry.Key]) { $script:Config.launch | Add-Member -NotePropertyName $entry.Key -NotePropertyValue $entry.Value -Force } }
     if ([string]$script:Config.launch.dlssPreset -match '^[a-z]$') { $script:Config.launch.dlssPreset = ([string]$script:Config.launch.dlssPreset).ToUpperInvariant() }
 
@@ -2110,16 +2135,16 @@ function Install-NebulaRuntime {
 
 $script:MainEngineName = 'Nebula Engine Beta'
 # The published files, newest first, then 1.6 as it was kept on the PC it was made on.
-$script:MainEngineSha256 = @('075297CEACA3887FD29547346E7EEF73371656B7BABC44CA26C8944906568AA7','025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418','BC6A1EF4DF0B099673E4683B208D48AFC19A3EE66DABDEB30F84B590F5B8324F','E08295CBC80A6913F8FCCE16B29310F526BA649689117C47A632EB216ABC2FC2','FF16F5D776DB65216634837E4393EEFA12C3D86DF9FC68DD63CF70262306EE77','AC65C032B3CDCBACDEE3A2CC38632054971EA16501BEACB39AE9A61A7FF4D906','5D1829B78103368620951353CF8C721659E41FDB1BFCDC1EE57ED80F43D05336','7BF80FA8B26AED747DE53B834D39E600C574E2CC0083E78A8EE581520E033A9F','B5E183CCB8464AD5032122DAA4F764005FCBEED386E035A13481F93A88EE6839','81AF61EE80D43798DD71E540EB0EBEAF0E0C36CFEB88FEB4B1CFBC1E0FE854F2','B34C854436EF6C2704803A214B2587AB05BC8B6ED0FAC2EF4A004B9D8B4A3775')
+$script:MainEngineSha256 = @('F62F82A540DBC843389232F7241EA1BE6F758AC507CBD88D2F4F330803822575','075297CEACA3887FD29547346E7EEF73371656B7BABC44CA26C8944906568AA7','025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418','BC6A1EF4DF0B099673E4683B208D48AFC19A3EE66DABDEB30F84B590F5B8324F','E08295CBC80A6913F8FCCE16B29310F526BA649689117C47A632EB216ABC2FC2','FF16F5D776DB65216634837E4393EEFA12C3D86DF9FC68DD63CF70262306EE77','AC65C032B3CDCBACDEE3A2CC38632054971EA16501BEACB39AE9A61A7FF4D906','5D1829B78103368620951353CF8C721659E41FDB1BFCDC1EE57ED80F43D05336','7BF80FA8B26AED747DE53B834D39E600C574E2CC0083E78A8EE581520E033A9F','B5E183CCB8464AD5032122DAA4F764005FCBEED386E035A13481F93A88EE6839','81AF61EE80D43798DD71E540EB0EBEAF0E0C36CFEB88FEB4B1CFBC1E0FE854F2','B34C854436EF6C2704803A214B2587AB05BC8B6ED0FAC2EF4A004B9D8B4A3775')
 # What the « Installer le moteur » button gets: Nebula's own build with its licences and source changes, and the
 # shader files of Tequila 0.8.1 (the engine it is made from) at their author's. Both are pinned by SHA-256.
 $script:EnginePackage = [pscustomobject]@{
-    Version='2.1.0'; Folder='nebula-engine-2.1.0'
-    Url='https://github.com/nebulabeta/NebulaLauncher/releases/download/moteur-2.1.0/NebulaEngineBeta-2.1.0.zip'
-    Sha='7847F4F3F720D1BD53846B0A7C0C4CF4B28E02DF04410E7D963762D9C4340375'
+    Version='2.2.0'; Folder='nebula-engine-2.2.0'
+    Url='https://github.com/nebulabeta/NebulaLauncher/releases/download/moteur-2.2.0/NebulaEngineBeta-2.2.0.zip'
+    Sha='06EB414FA61CA0B33F6D56DFCB6922EB2F17065CED27D44244A8C985702AD74E'
     BaseUrl='https://github.com/recompdev/tequila/releases/download/v0.8.1/tequila-win64.zip'
     BaseSha='402421577603B721CE4E5A10E9F198088F7848BDD01B7F2A6C56E83843F5DB10'
-    Card='{"name":"Nebula Engine Beta","version":"2.1.0","private":true,"note":"Version Beta, installée par Nebula.","sha256":"075297CEACA3887FD29547346E7EEF73371656B7BABC44CA26C8944906568AA7","env":[{"name":"LARP_RT_COMPACT_PREBUILT","value":"0","rtx":[20,30,40]},{"name":"LARP_PRELUDE_UPLOADS","value":"0"}]}'
+    Card='{"name":"Nebula Engine Beta","version":"2.2.0","private":true,"note":"Version Beta, installée par Nebula.","sha256":"F62F82A540DBC843389232F7241EA1BE6F758AC507CBD88D2F4F330803822575","env":[{"name":"LARP_RT_COMPACT_PREBUILT","value":"0","rtx":[20,30,40]},{"name":"LARP_PRELUDE_UPLOADS","value":"0"}]}'
 }
 # 1.9.0 made every player's pipelines again at its first start: it was withdrawn, and its players are offered the version above.
 $script:WithdrawnEngine = '1.9.0'
@@ -5212,7 +5237,7 @@ function Reset-GraphicsControls {
         traffic_density='1.0'; frame_rate='default'; hdr='default'; motion_blur='default'; depth_of_field='default'
         vignette='default'; aim_vignette='default'; dark_edges='default'; heat_haze='default'
         first_person_fov='default'; panel_scale='default'; global_illumination_quality='default'; lighting_quality='default'
-        mipBias='default'; vramReserveMb='0'; dsInput='auto'; neural_rendering='default'; neural_rendering_scale='default'; anisotropy='auto'; groundSharp='off'; nrLook='nvidia'
+        mipBias='default'; vramReserveMb='0'; dsInput='auto'; neural_rendering='default'; neural_rendering_scale='default'; anisotropy='auto'; groundSharp='off'; shaderMath='fast'; nrLook='nvidia'
     }
     foreach ($key in $defaults.Keys) {
         if ($script:Controls.ContainsKey($key) -and $script:Controls[$key] -is [System.Windows.Controls.ComboBox]) {
@@ -5770,6 +5795,32 @@ function New-EngineOrbit {
     }
     $view=New-Object System.Windows.Controls.Viewbox; $view.StretchDirection='DownOnly'; $view.Child=$canvas; $view.Margin=[System.Windows.Thickness]::new(0,18,14,10); return $view
 }
+# What else it does, two to a row under the picture. Only what is in the engine of this version.
+function New-EngineMore {
+    $grid=New-Object System.Windows.Controls.Primitives.UniformGrid; $grid.Columns=2; $grid.Margin=[System.Windows.Thickness]::new(0,10,0,10)
+    $more = @(
+        @('#38BDF8','Shaders prêts avant de jouer','Ceux que tu as déjà utilisés sont préparés pendant le chargement.'),
+        @('#34D399','Arbres et objets','En natif, ce qui s''efface au loin reste dessiné pendant que sa forme suivante se prépare.'),
+        @('#FBBF24','Toutes les cartes dès 4 Go','Les textures et les réserves s''adaptent à la mémoire de ta carte.'),
+        @('#C4B0FF','Place gardée sur la carte','Sur une carte de 8 Go ou moins, le jeu demande à Windows de garder sa mémoire.'),
+        @('#A879FF','PC avec peu de RAM','En classique, sous 24 Go, seuls les shaders vraiment utilisés restent en mémoire.'),
+        @('#F472B6','Shader refusé, shader redemandé','Quand le pilote refuse un shader, le moteur le redemande au lieu de l''abandonner.'),
+        @('#FBBF24','Objets cassés','Un morceau d''objet qui n''existe plus est ignoré au lieu de fermer le jeu.'),
+        @('#38BDF8','Missions','Un script qui cherche un objet disparu reçoit « non » quand c''est sans risque, au lieu de planter.'),
+        @('#34D399','Plus de place pour les mods','Les réserves du jeu sont agrandies pour les véhicules ajoutés.'),
+        @('#F472B6','DLSS, FSR et XeSS','Choisis l''agrandissement d''image qui va avec ta carte, ou garde celui du jeu.')
+    )
+    foreach ($m in $more) {
+        $card=New-Object System.Windows.Controls.Border; $card.Margin=[System.Windows.Thickness]::new(0,0,14,12); $card.Padding=[System.Windows.Thickness]::new(18,14,18,14); $card.CornerRadius=[System.Windows.CornerRadius]::new(14); $card.Background=New-CardFill $m[0] 40 10
+        $row=New-Object System.Windows.Controls.DockPanel
+        $dot=New-Object System.Windows.Shapes.Ellipse; $dot.Width=10; $dot.Height=10; $dot.Fill=[System.Windows.Media.SolidColorBrush]::new((Get-UiColor $m[0])); $dot.VerticalAlignment='Top'; $dot.Margin=[System.Windows.Thickness]::new(0,7,14,0)
+        [System.Windows.Controls.DockPanel]::SetDock($dot,'Left'); [void]$row.Children.Add($dot)
+        $words=New-Object System.Windows.Controls.StackPanel; $d=Txt $m[2] 12.5 '#A0ADBF'; $d.TextWrapping='Wrap'
+        [void]$words.Children.Add((Txt $m[1] 15 '#F5F4FA' 'SemiBold')); [void]$words.Children.Add($d); [void]$row.Children.Add($words)
+        $card.Child=$row; [void]$grid.Children.Add($card)
+    }
+    return $grid
+}
 # Where the engine's own program is: what testers' tools ask for, in place of the launcher.
 function New-EngineFileRow {
     $box=New-Object System.Windows.Controls.StackPanel; $box.Margin=[System.Windows.Thickness]::new(0,6,0,6)
@@ -5794,6 +5845,10 @@ function Page-Engines {
     $picker = New-EnginePicker; if ($null -ne $picker) { [void]$script:Stack.Children.Add($picker) }
     $inside = Txt ('Ce que contient ' + $script:EngineName) 15 '#E5EDF5' 'SemiBold'; $inside.Margin = [System.Windows.Thickness]::new(0,26,0,0); [void]$script:Stack.Children.Add($inside)
     [void]$script:Stack.Children.Add((New-EngineOrbit))
+    $running=[version]'0.0'; [void][version]::TryParse((([string]$script:VodkaVersion) -replace '[^0-9.].*$',''),[ref]$running)
+    if ([string]$script:EngineName -in @('Nebula Engine',$script:MainEngineName) -and $running -ge [version]'2.2') {
+        $also=Txt 'Et aussi' 15 '#E5EDF5' 'SemiBold'; $also.Margin=[System.Windows.Thickness]::new(0,8,0,0); [void]$script:Stack.Children.Add($also); [void]$script:Stack.Children.Add((New-EngineMore))
+    }
     [void]$script:Stack.Children.Add((New-EngineFileRow))
 }
 
@@ -6884,6 +6939,7 @@ function Page-Graphics {
     [void]$l.Children.Add((ComboRow 'upscaler_sharpener' 'Filtre de netteté DLSS' 'RCAS : anti-halo et débruitage (conseillé). CAS : micro-contraste plus marqué. NIS : filtre de NVIDIA.' @(@('Défaut (RCAS)','default'),@('RCAS','rcas'),@('CAS','cas'),@('NIS (NVIDIA)','nis'))))
     [void]$l.Children.Add((ComboRow 'mipBias' 'Netteté des textures sous DLSS / FSR' 'LARP_MIP_BIAS de Nebula Engine. Auto applique la formule NVIDIA log2(rendu/sortie) − 1 : les textures restent aussi fines qu''en natif malgré le rendu interne réduit. Auto doux : log2(rendu/sortie). Sans upscaler, aucun effet. Peut ajouter un léger scintillement sur les grilles fines.' @(@('Défaut Nebula Engine','default'),@('Auto — formule NVIDIA (plus net)','auto'),@('Auto doux','auto-soft'),@('Désactivé (0)','0'))))
     if (Test-EngineFeature 'LARP_SMALL_CARD_AHEAD') { [void]$l.Children.Add((ComboRow 'groundSharp' 'Sol et objets plus nets sous DLSS / FSR' 'Sous DLSS ou FSR, certaines textures du sol et des objets restent plus douces que les autres : ce réglage les affine aussi. Choisis le niveau de ton mode DLSS / FSR. Attention : tous les shaders sont préparés une nouvelle fois à chaque changement de ce réglage. Peut ajouter un léger scintillement.' @(@('Désactivé (par défaut)','off'),@('Pour Quality','-0.5'),@('Pour Balanced','-0.75'),@('Pour Performance','-1')))) }
+    if (Test-EngineFeature 'LARP_SMALL_CARD_AHEAD') { [void]$l.Children.Add((ComboRow 'shaderMath' 'Calculs des shaders (classique)' 'Exacts : les calculs d''image suivent ceux de la console au plus près, sans les raccourcis prévus pour NVIDIA et Intel. Les Radeon sont déjà en exact, sauf certaines RX 9000. Coûte des images par seconde : environ 11 % mesurés sur RTX 4060 avec un ancien moteur. Attention : tous les shaders sont préparés une nouvelle fois à chaque changement de ce réglage. « Shaders d''origine » n''utilise en plus aucun shader réécrit par le moteur : encore plus lent. Nouveau, pas encore essayé en jeu avec ce moteur.' @(@('Rapides (par défaut)','fast'),@('Exacts, comme la console','exact'),@('Exacts + shaders d''origine du jeu','pure')))) }
     $afHint = 'Rend nets les sols, routes et murs vus de biais (au loin) : le moteur passe à 16× les filtres de textures répétées du jeu. Les ombres, filtres « pixel » et shaders de remplacement gardent les leurs. Coût en FPS très faible sur les cartes récentes. À la première partie en 16×, les pipelines concernés sont recompilés une fois (quelques saccades), puis gardés en cache. Repris d''une proposition open source (#4136) non encore intégrée au moteur d''origine.'
     if (-not (Test-EngineFeature 'LARP_ANISOTROPY')) { $afHint = 'Le moteur utilisé ne lit pas encore ce réglage (il faut le moteur Nebula avec filtrage 16×) : enregistré mais sans effet pour l''instant. ' + $afHint }
     if (-not (Test-EngineFeature 'anisotropic_filtering')) { [void]$l.Children.Add((ComboRow 'anisotropy' 'Filtrage des textures' $afHint @(@('16× anisotrope (par défaut)','auto'),@('Filtres d''origine du jeu','off')))) }
@@ -7207,6 +7263,7 @@ function Save-CurrentSettings {
         $script:Config.launch.rt=(Get-ComboValue $script:Controls.rt)
         $script:Config.launch.gamePriority=(Get-ComboValue $script:Controls.gamePriority)
         $script:Config.launch.mipBias=(Get-ComboValue $script:Controls.mipBias)
+        if($script:Controls.ContainsKey('shaderMath')){ $script:Config.launch.shaderMath=(Get-ComboValue $script:Controls.shaderMath) }
         if($script:Controls.ContainsKey('groundSharp')){ $script:Config.launch.groundSharp=(Get-ComboValue $script:Controls.groundSharp) }
         $script:Config.launch.vramReserveMb=[int](Get-ComboValue $script:Controls.vramReserveMb)
         if($script:Controls.ContainsKey('dsInput')){ $script:Config.launch.dsInput=(Get-ComboValue $script:Controls.dsInput) }
@@ -7438,7 +7495,7 @@ function Get-VodkaSharedEnvironment {
         LARP_LOG='info'; NO_COLOR='1'
         LARP_GAME_DIR=[string]$script:Config.paths.gameDir
         LARP_CACHE_DIR=[string]$engineFolders.Cache
-        LARP_SHADER_REPLACE=[string]$engineFolders.Shaders
+        LARP_SHADER_REPLACE=$(if([string]$launch.shaderMath -eq 'pure' -and (Test-EngineFeature 'LARP_SMALL_CARD_AHEAD')){'0'}else{[string]$engineFolders.Shaders})
         LARP_DATA_DIR=[string]$script:Config.paths.dataDir
         LARP_DLSS_PATH=(Join-Path $script:CoreRoot 'dlss')
         LARP_FSR_PATH=(Join-Path $script:CoreRoot 'fsr')
@@ -7465,6 +7522,8 @@ function Get-VodkaSharedEnvironment {
         LARP_MIP_BIAS=$(if(-not [string]::IsNullOrWhiteSpace([string]$launch.mipBias) -and [string]$launch.mipBias -ne 'default'){[string]$launch.mipBias}else{$null})
         # The title's own samplers in the programs of the ground and some objects, which no other setting reaches. Engine 2.1 and later: before,
         # the shaders made with it were not found again at the next start.
+        # All passes but the fast maths (256, 512, 16384), as Radeon cards have it. Sent only when asked: it names other shaders.
+        LARP_SHADER_OPT=$(if([string]$launch.shaderMath -in @('exact','pure') -and (Test-EngineFeature 'LARP_SMALL_CARD_AHEAD')){'0xFFFFBCFF'}else{$null})
         LARP_STATIC_SAMPLER_BIAS=$(if([string]$launch.groundSharp -in @('-0.5','-0.75','-1') -and (Test-EngineFeature 'LARP_SMALL_CARD_AHEAD')){[string]$launch.groundSharp}else{$null})
         # « 1 » writes a text for each draw and turns off barrier folding and late list closes; « hw » keeps the crash report without that.
         LARP_D3D12_DRED=$(if($launch.gpuCrashDiagnostics){'hw'}else{$null})

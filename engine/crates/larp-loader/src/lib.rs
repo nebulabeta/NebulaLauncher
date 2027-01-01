@@ -27,6 +27,7 @@ mod crash;
 mod frame_batch_take;
 mod parachute_guard;
 mod script_guard;
+mod script_null;
 mod detour;
 pub mod ps5_rumble;
 pub mod vehicle_notch;
@@ -51,6 +52,7 @@ pub use crash::{
 pub use frame_batch_take::{enable_frame_batch_take, frame_batch_waits};
 pub use parachute_guard::{enable_parachute_guard, enable_script_list_guard};
 pub use script_guard::enable_script_guard;
+pub use script_null::answer_gone_objects;
 pub use after::call_after;
 pub use detour::{DetourError, call_site, call_stub, detour, jmp_site, near_data, patch, replace};
 pub use prepare::{PrepareError, PreparedImage, prepare};

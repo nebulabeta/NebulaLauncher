@@ -246,7 +246,7 @@ pub unsafe fn pengvin_jobs(base: usize) -> Result<(), String> {
 pub unsafe fn shared(base: usize) {
     if enabled("LARP_TITLE_FIXES") {
         title_fixes::frames_by(crate::render::frames_so_far);
-        title_fixes::install(crate::title::BUILD, base, &["job_room", "in_place", "step_locks"]);
+        title_fixes::install(crate::title::BUILD, base, &["job_room", "in_place", "step_locks", "wheel_contacts"]);
     }
     // SAFETY: by contract; the loader compares what is there.
     let loader = title_sooner::Loader {

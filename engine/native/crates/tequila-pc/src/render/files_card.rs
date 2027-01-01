@@ -1732,6 +1732,8 @@ impl Card {
             return (None, Pressure::Normal);
         }
         let (room, used) = (limit::of(info.Budget), info.CurrentUsage);
+        // (After another program took some of the card, it is not filled up again at once.)
+        let room = limit::steady(room);
         let fg = card::fg_reserve();
         let (pressure, short) = Pressure::sample(room, used, self.short.load(Relaxed), fg);
         self.budget_bytes.store(room, Relaxed);

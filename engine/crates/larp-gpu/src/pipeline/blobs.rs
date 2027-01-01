@@ -932,8 +932,91 @@ impl Attempt<'_> {
         desc: larp_shader::emit::host::PipelineDesc<'_>,
     ) -> windows::core::Result<ID3D12PipelineState> {
         let mode = if self.cached.is_some() { "load" } else { "make" };
-        // SAFETY: the caller supplies a live descriptor for this attempt.
-        unsafe { super::host::compiler_guard::create(desc, self.name, mode) }
+        // (A disk read ahead of its time is done again by itself.)
+        let waits: &[Duration] = if CACHE_ONLY.get().is_some() { &[] } else { &ASK_AGAIN };
+        // SAFETY: the caller supplies a live descriptor for this attempt, and it is alive for all of them.
+        ask_again(waits, || unsafe { super::host::compiler_guard::create(same(&desc), self.name, mode) })
+    }
+}
+
+/// The same descriptor once more, for another attempt.
+fn same<'a>(desc: &larp_shader::emit::host::PipelineDesc<'a>) -> larp_shader::emit::host::PipelineDesc<'a> {
+    use larp_shader::emit::host::PipelineDesc::*;
+    match *desc {
+        Compute(device, d) => Compute(device, d),
+        Graphics(device, d) => Graphics(device, d),
+        Stream(device, d) => Stream(device, d),
+    }
+}
+
+/// So long after a refusal for want of memory the host is asked again, each time behind the one before.
+const ASK_AGAIN: [Duration; 3] = [Duration::from_millis(250), Duration::from_secs(1), Duration::from_secs(4)];
+
+/// Until when refusals are believed at once ([`ask_again`]), by the milliseconds since the first: memory did not come back for one pipeline
+/// a moment ago, and a title thread must not stand for each of many in turn.
+static BELIEVED_UNTIL: AtomicU64 = AtomicU64::new(0);
+const BELIEVED_FOR: Duration = Duration::from_secs(10);
+
+/// `create`, and again after each of `waits` where the host was out of memory. A pipeline that is refused is never made again in this run
+/// (`super::make::Pending::make`), and what draws with it is missing until the game ends: a character without skin, or white. One refused
+/// with its blob lost the blob as well. The native version asks again since 2.0 (`pipelines.rs`, `AGAIN`).
+fn ask_again<T>(waits: &[Duration], create: impl Fn() -> windows::core::Result<T>) -> windows::core::Result<T> {
+    static BEGAN: std::sync::OnceLock<Instant> = std::sync::OnceLock::new();
+    ask_again_by(&BELIEVED_UNTIL, *BEGAN.get_or_init(Instant::now), waits, create)
+}
+
+fn ask_again_by<T>(believed: &AtomicU64, epoch: Instant, waits: &[Duration], create: impl Fn() -> windows::core::Result<T>) -> windows::core::Result<T> {
+    let clock = || epoch.elapsed().as_millis() as u64;
+    let short = |e: &windows::core::Error| e.code() == windows::Win32::Foundation::E_OUTOFMEMORY;
+    let mut made = create();
+    for (n, wait) in waits.iter().enumerate() {
+        match &made {
+            Err(e) if short(e) && clock() >= believed.load(Relaxed) => {
+                tracing::warn!(error = %e, again_in_ms = wait.as_millis() as u64, "host pipeline: no memory for it now, asked for again");
+                std::thread::sleep(*wait);
+                made = create();
+                if n + 1 == waits.len() && made.as_ref().is_err_and(short) {
+                    believed.store(clock() + BELIEVED_FOR.as_millis() as u64, Relaxed);
+                }
+            }
+            _ => break,
+        }
+    }
+    made
+}
+
+#[cfg(test)]
+mod ask_again_tests {
+    use super::*;
+    use windows::Win32::Foundation::{E_INVALIDARG, E_OUTOFMEMORY};
+
+    /// How often `create` was called, and whether it came, when it is refused `times` times with `code`.
+    fn asks(believed: &AtomicU64, times: u32, code: windows::core::HRESULT) -> (u32, bool) {
+        let n = std::cell::Cell::new(0);
+        let waits = [Duration::from_millis(1); 3];
+        let made = ask_again_by(believed, Instant::now(), &waits, || {
+            n.set(n.get() + 1);
+            if n.get() <= times { Err(windows::core::Error::from(code)) } else { Ok(()) }
+        });
+        (n.get(), made.is_ok())
+    }
+
+    #[test]
+    fn what_found_no_memory_is_asked_for_again_and_what_is_wrong_is_not() {
+        let never = AtomicU64::new(0);
+        assert_eq!(asks(&never, 0, E_OUTOFMEMORY), (1, true));
+        assert_eq!(asks(&never, 1, E_OUTOFMEMORY), (2, true));
+        assert_eq!(asks(&never, 3, E_OUTOFMEMORY), (4, true));
+        assert_eq!(asks(&never, 1, E_INVALIDARG), (1, false));
+        assert_eq!(never.load(Relaxed), 0);
+    }
+
+    #[test]
+    fn where_memory_does_not_come_back_the_next_ones_do_not_wait_for_it() {
+        let believed = AtomicU64::new(0);
+        assert_eq!(asks(&believed, u32::MAX, E_OUTOFMEMORY), (4, false));
+        assert!(believed.load(Relaxed) >= 10_000);
+        assert_eq!(asks(&believed, u32::MAX, E_OUTOFMEMORY), (1, false));
     }
 }
 

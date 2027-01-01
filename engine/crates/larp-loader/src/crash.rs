@@ -598,6 +598,10 @@ pub(crate) unsafe extern "system" fn handler(info: *mut EXCEPTION_POINTERS) -> i
         return -1; // EXCEPTION_CONTINUE_EXECUTION
     }
     // SAFETY: the faulting thread's context for this exception.
+    if crate::script_null::recover(fault, unsafe { &mut *(*info).ContextRecord }) {
+        return -1; // EXCEPTION_CONTINUE_EXECUTION
+    }
+    // SAFETY: the faulting thread's context for this exception.
     if crate::script_guard::recover(fault, unsafe { &mut *(*info).ContextRecord }) {
         return -1; // EXCEPTION_CONTINUE_EXECUTION
     }
@@ -709,7 +713,7 @@ pub unsafe fn report_unhandled(info: *const EXCEPTION_POINTERS) {
 
 /// Diagnostic pointers may be stale. Let Windows check the source range and
 /// discard partial reads instead of faulting again inside the crash reporter.
-fn diagnostic_read(address: usize, bytes: &mut [u8]) -> bool {
+pub(crate) fn diagnostic_read(address: usize, bytes: &mut [u8]) -> bool {
     use windows_sys::Win32::System::Diagnostics::Debug::ReadProcessMemory;
     use windows_sys::Win32::System::Threading::GetCurrentProcess;
 

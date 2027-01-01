@@ -141,6 +141,8 @@ pub struct Made {
     /// How often the driver refused it since it was there last, and when it may be asked again, by [`clock`] ([`AGAIN`]).
     tries: AtomicU8,
     again: AtomicU64,
+    /// The frame in which draws of the world stood for it, and one more ([`Self::stands_in`]). 0: none did.
+    stood: AtomicU64,
 }
 
 /// What the driver is at for longer than this no draw waits for any more: every frame would, for as long as draws wait.
@@ -149,6 +151,8 @@ const STUCK: Duration = Duration::from_secs(30);
 /// So long after a refusal that may pass (the PC was out of memory for a moment, say) the driver is asked again, the second time after the second of
 /// these, and so on. After the last the pipeline has failed for good. What such a pipeline draws is missing meanwhile: a skin is black. (origin: NOTICE.md)
 const AGAIN: [Duration; 5] = [Duration::from_millis(250), Duration::from_secs(1), Duration::from_secs(4), Duration::from_secs(15), Duration::from_secs(60)];
+/// So many of them a draw waits for that the engine makes only once ([`Made::comes_after_all`]).
+const OUTWAITED: u8 = 3;
 /// What the driver refuses after more than this is not asked for again: the longest that players' draws waited for took 3.3 s, and a compiler that was at
 /// work for so long may have been what took the PC's memory ([`super::filling`]).
 const AT_WORK_ON_IT: Duration = Duration::from_secs(10);
@@ -495,6 +499,16 @@ impl Made {
         self.state().is_some()
     }
 
+    /// Whether a draw that comes again with each frame stands for it in this one: in the first that misses it, and in no other. Every frame would
+    /// else wait for the same slow one, until it is there, and show nothing of it all the same.
+    pub(super) fn stands_in(&self, frame: u64) -> bool {
+        let frame = frame.wrapping_add(1).max(1);
+        match self.stood.compare_exchange(0, frame, Ordering::Relaxed, Ordering::Relaxed) {
+            Ok(_) => true,
+            Err(first) => first == frame,
+        }
+    }
+
     /// For whoever began to make it.
     fn finish(&self, result: Result<ID3D12PipelineState, String>) {
         let mut done = lock(&self.done);
@@ -532,6 +546,26 @@ impl Made {
     /// every frame.
     pub(super) fn is_put_off(&self) -> bool {
         self.tries.load(Ordering::Acquire) > 0
+    }
+
+    /// For a draw the engine makes only once ([`super::no_drop_once`]): left out, a character's skin stays black until it is loaded again. So it
+    /// outwaits the first refusals, about five seconds of [`AGAIN`] in all and no more than `most`. `ask` asks for it again. After them nobody waits for
+    /// it any more, as for the others.
+    pub(super) fn comes_after_all(&self, most: Duration, ask: &mut dyn FnMut()) -> bool {
+        let began = Instant::now();
+        while self.failed().is_none() && !self.is_stuck() && self.tries.load(Ordering::Acquire) <= OUTWAITED {
+            let left = most.saturating_sub(began.elapsed());
+            if left.is_zero() {
+                break;
+            }
+            ask();
+            if self.comes(left.min(Duration::from_millis(100))) {
+                return true;
+            }
+            // (Put off it is "done", and nobody says when its time comes.)
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        self.state().is_some()
     }
 
     /// For one thread alone: whether it is to make it now. (It stands in two queues when it was asked for ahead of its time first.)
@@ -609,7 +643,7 @@ impl Made {
             last: AtomicU32::new(0),
             since: AtomicU64::new(0),
             tries: AtomicU8::new(0),
-            again: AtomicU64::new(0),
+            again: AtomicU64::new(0), stood: AtomicU64::new(0),
         }
     }
 }
@@ -3329,6 +3363,19 @@ pub(crate) mod tests {
                 std::thread::sleep(Duration::from_millis(2));
             }
             let s = pipelines.stats();
+            if comes {
+                // The same for a draw that is made once: it waits till then by itself.
+                let again = Pipelines::new(&device, pack.clone(), 1).unwrap();
+                let once = again.get(&of, false);
+                assert!(once.comes_after_all(long, &mut || drop(again.get(&of, false))) && once.state().is_some());
+            } else {
+                let again = Pipelines::new(&device, pack.clone(), 1).unwrap();
+                let (once, began) = (again.get(&of, false), Instant::now());
+                assert!(!once.comes_after_all(long, &mut || drop(again.get(&of, false))));
+                assert!((Duration::from_secs(5)..Duration::from_secs(12)).contains(&began.elapsed()), "{:?}", began.elapsed());
+                let began = Instant::now();
+                assert!(!once.comes_after_all(long, &mut || ()) && began.elapsed() < Duration::from_secs(1), "the next one does not wait");
+            }
             if comes {
                 assert!(made.state().is_some() && made.failed().is_none() && !made.is_put_off(), "one that goes later is waited for as any other");
                 assert_eq!((s.made, s.failed, s.waiting), (1, 2, 0));

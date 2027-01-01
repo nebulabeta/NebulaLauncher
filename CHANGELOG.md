@@ -1,5 +1,23 @@
 # Notes de version
 
+## 1.54.0 — Nebula Engine 2.2 : arbres, shaders et plantages
+
+- **Arbres, passants et objets qui disparaissent puis reviennent (natif) :** pendant un fondu, le natif ne dessinait plus rien tant que le pilote n'avait pas fini de préparer le shader de ce fondu. L'objet est maintenant dessiné normalement en attendant, comme en classique. Problème signalé sur une RTX 3050 par nechaz, merci !
+- **Arbres proches (classique) :** ils passent de l'image plate au modèle 3D sur 10 mètres au lieu de 5, comme en natif. Au volant, le changement se voit moins.
+- **Shaders prêts dès le chargement (classique) :** sur les cartes de 8 Go, une partie des shaders déjà vus était laissée de côté, puis refaite en pleine partie. Dans une partie enregistrée sur RTX 4060, il y en avait environ 280. Avec 16 Go de RAM ou plus, tous ceux que tu as déjà utilisés sont maintenant préparés pendant le chargement. Un shader jamais vu peut encore causer un court arrêt, mais rien ne manque à l'image.
+- **PC avec peu de RAM (classique) :** sous 24 Go, et une fois que le moteur connaît assez ta partie, les shaders préparés d'avance mais jamais utilisés ne restent plus en mémoire. Chaque shader gardé coûte environ 0,46 Mo de RAM (mesuré hors du jeu).
+- **Objets cassés (classique et natif) :** à une soixantaine d'endroits, le jeu pouvait planter en cherchant un morceau d'objet qui n'existe plus. Il l'ignore maintenant. Repris du projet Mandy (GPL-3.0).
+- **Scripts de mission (classique et natif) :** un script qui appelle un objet disparu reçoit « non », quand cette réponse est sans risque, au lieu de fermer le jeu.
+- **Peau, vêtements et shaders refusés :** quand la mémoire manque un instant, le pilote refuse parfois un shader. Avant, ce qu'il dessinait pouvait manquer longtemps. Le moteur le redemande maintenant, en classique et en natif.
+- **Attentes inutiles (natif) :** un shader lent ne ralentit plus chaque image jusqu'à ce qu'il soit prêt.
+- **Natif et cartes de 8 Go :** quand un autre programme (vidéo, navigateur, overlay) prend de la mémoire de la carte, le natif garde une marge pendant deux minutes au lieu de la remplir aussitôt. Les petites réserves de mémoire du décor ne sont plus réduites. Le natif a déjà tourné 45 minutes sans plantage sur une RTX 4060 8 Go, avec une version plus ancienne. Repris en partie du projet Mandy (GPL-3.0).
+- **Deux plantages de moins :** la liste des objets du monde a deux fois plus de place (classique et natif), et les roues d'un véhicule ne sont plus libérées deux fois (classique ; le natif l'avait déjà). Repris du projet Mandy.
+- **Calculs des shaders, au choix (classique) :** dans les réglages avancés, « Exacts » suit la console de plus près, au prix d'images par seconde. Un troisième choix reprend aussi les shaders d'origine du jeu. Coupé par défaut, pas encore essayé en jeu. Changer ce réglage refait tous les shaders.
+- **Page Moteurs :** dix points de plus sur ce que fait le moteur, sous le dessin.
+- **AMD, NVIDIA et Intel :** ces corrections valent pour toutes les cartes.
+- **Tes shaders sont gardés** quand tu viens de la 2.0 ou de la 2.1.
+- **À savoir :** essais automatiques seulement, cette version n'a pas encore été jouée. Aucun gain de FPS ni baisse de VRAM n'est annoncé. Les personnages sans couleur et un plantage au chargement d'une sauvegarde, vus sur la même RTX 3050, sont encore en cours d'étude.
+
 ## 1.53.1 — Le choix de la langue au premier lancement
 
 - **Première ouverture :** Nebula demande ta langue avant tout le reste : français, anglais, espagnol ou russe. Celle de ton PC est proposée en premier.

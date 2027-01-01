@@ -398,6 +398,9 @@ fn preload_allowed_for(p: &Pending, tier: u8) -> bool {
     let Some(floor) = preload_floor_for(mode, tier) else {
         return false;
     };
+    if mode == PreloadNoDepthMode::Auto && matches!(tier, TIER_NO_DEPTH_SHADOW | TIER_NO_DEPTH_OTHER) && !room_for_unseen() {
+        return false;
+    }
     // The 4 GiB unseen sample cannot authorize a 6 GiB screen pass.
     // Sample each eligible pass, and reserve only after checking both limits.
     let screen = tier == TIER_NO_DEPTH_OTHER && mode == PreloadNoDepthMode::Auto;
@@ -413,6 +416,34 @@ fn preload_allowed_for(p: &Pending, tier: u8) -> bool {
         PRELOAD_RAM_SKIPPED.fetch_add(1, Ordering::Relaxed);
     }
     allowed && (!screen || reserve_screen_pass(&SCREEN_ADMITTED))
+}
+
+/// Below this much RAM (in GiB) a PC keeps what earlier runs drew with and not what none did ([`room_for_unseen`]).
+const UNSEEN_RAM_GIB: u64 = 24;
+/// So many drawn pipelines are a history: what none of those runs drew is then seldom met.
+const HISTORY: usize = 1500;
+
+/// Whether shadow casters and screen passes that no run ever drew with are kept made. They are some 12,000, about half a megabyte of
+/// ordinary memory each (measured on an RTX 4060; nothing on the card), and a game of 7 minutes met some twenty of them. A PC
+/// with 12 or 16 GB has better use for that memory. They are compiled all the same, and come from disk when they are met.
+fn room_for_unseen() -> bool {
+    static ROOM: OnceLock<bool> = OnceLock::new();
+    *ROOM.get_or_init(|| {
+        let (ram, known) = (total_ram_gib(), prior_draws().len());
+        let room = unseen_fit(ram, known);
+        tracing::info!(room, ram_gib = ?ram, drawn_before = known, "pipelines: whether shadow casters and screen passes never drawn with stay made");
+        room
+    })
+}
+
+fn unseen_fit(ram_gib: Option<u64>, drawn_before: usize) -> bool {
+    drawn_before < HISTORY || ram_gib.is_none_or(|gib| gib >= UNSEEN_RAM_GIB)
+}
+
+#[test]
+fn small_pcs_with_a_history_keep_only_what_was_drawn() {
+    assert!(unseen_fit(Some(12), 0) && unseen_fit(Some(31), 9000) && unseen_fit(None, 9000));
+    assert!(!unseen_fit(Some(11), HISTORY) && !unseen_fit(Some(15), 9000));
 }
 
 fn reserve_screen_pass(count: &AtomicUsize) -> bool {
@@ -512,6 +543,8 @@ pub(crate) struct Pending {
     /// never budget-drop it again (`ready` waits in full), so a one-time draw
     /// unknown to [`Pending::lasting`] is lost at most for its grace (#335).
     dropped_once: AtomicBool,
+    /// The title frame in which draws stood for it patiently ([`wait_patiently`]). `u64::MAX`: none did.
+    stood_in: AtomicU64,
     /// Its shaders draw the title's shadows, by name
     /// (`crate::cullfirst::shadow_container`), read at the first miss
     /// ([`Pending::shadow`]): [`UNKNOWN`], [`NO`] or [`YES`].
@@ -607,6 +640,7 @@ impl Pending {
             base: None,
             quad: OnceLock::new(),
             dropped_once: AtomicBool::new(false),
+            stood_in: AtomicU64::new(u64::MAX),
             shadow: AtomicU8::new(UNKNOWN),
             cold: AtomicU8::new(COLD_UNTRACKED),
             last_us: AtomicU64::new(0),
@@ -640,6 +674,7 @@ impl Pending {
             base: Some(base.clone()),
             quad: OnceLock::new(),
             dropped_once: AtomicBool::new(false),
+            stood_in: AtomicU64::new(u64::MAX),
             shadow: AtomicU8::new(UNKNOWN),
             cold: AtomicU8::new(COLD_UNTRACKED),
             last_us: AtomicU64::new(0),
@@ -997,6 +1032,9 @@ impl Pending {
         self.lasting()
             || self.culls()
             || self.graphics_state().is_some_and(GraphicsState::fills_screen)
+            // Nebula 2.2: nor what nobody knows to be drawn again with the next frame, as in the native version.
+            || self.graphics_state().is_some_and(|g| !g.comes_again())
+            || self.shaders.iter().any(|s| s.stage == "pixel" && drawn_once_into_the_picture(&s.hash))
             || (crate::cullfirst::shadow_wait()
                 && (self.graphics_state().is_some_and(GraphicsState::is_depth_only) || self.shadow()))
     }
@@ -1411,6 +1449,9 @@ fn wait_until_ready(p: &Arc<Pending>, frame: u64) {
             wait(p, frame);
         }
     } else if optional_quad && !quad_variant_waits() {
+        if stand() == Stand::Patient && in_play_now() {
+            wait_patiently(p, frame);
+        }
         // Already requested. A quad never consumes the base effect budget.
         if p.made.get().is_none() {
             QUAD_FALLBACKS.fetch_add(1, Ordering::Relaxed);
@@ -1420,6 +1461,9 @@ fn wait_until_ready(p: &Arc<Pending>, frame: u64) {
         // smoke, decal or light waits at most the frame's small budget and
         // is left out while the workers make its pipeline, for its grace;
         // past it the next ask waits in full (`dropped_once`).
+        if stand() == Stand::Patient {
+            wait_patiently(p, frame);
+        }
         if p.is_async_geometry() {
             // Cars, people, the ground: a hole in the world is seen more than
             // a few milliseconds (Nebula 1.2).
@@ -1455,22 +1499,121 @@ fn wait_until_ready(p: &Arc<Pending>, frame: u64) {
     }
 }
 
-/// Whether every draw waits until its pipeline is made, world geometry, shadows, effects and quad mask variants alike: as on
-/// the console, nothing is left out of a picture. On by default since Nebula Engine 2.1; `LARP_WAIT_PIPELINES=0` has the
-/// small budgets a frame again (`crate::viking_drop`), which lose an effect or a car for up to a second instead of standing still.
-fn wait_all_graphics() -> bool {
-    static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| wait_all_asked(std::env::var("LARP_WAIT_PIPELINES").ok().as_deref()))
+/// How long draws of the world stand for pipelines that are being made (`LARP_WAIT_PIPELINES`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Stand {
+    /// Unset or `1`: until each is made, however long that takes, as on the console: nothing is ever missing from the picture.
+    /// So that play meets few, what earlier runs drew with is there before it (`super::created::drawn`).
+    All,
+    /// `patient`: [`PATIENCE`] for each pipeline once, which most are made in. Then it is left to the workers, as with `0`.
+    Patient,
+    /// `0`: the small budgets a frame alone (`crate::viking_drop`), as before 2.1.
+    Brief,
 }
 
-fn wait_all_asked(asked: Option<&str>) -> bool {
-    !asked.is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "0" | "off" | "false"))
+/// Pixel programs that draw into targets like the picture's, and of which nobody saw that they come again with each frame: a portrait's eyes,
+/// hair and glasses, and the sky in the cube that reflections read. The native version's list (`no_drop_once.rs`, `ONCE`).
+fn drawn_once_into_the_picture(hash: &str) -> bool {
+    const ONCE: [u64; 28] = [
+        // `PS_StudioPedTextured_Eight`: eyes, hair and glasses of a portrait.
+        0x0429_7025_d4d1_c7d2,
+        0x0b9a_d6a0_7878_9b24,
+        0x1144_bd85_b1f7_8e34,
+        0x1c84_5098_7aed_28b6,
+        0x22c4_b783_40fa_88a9,
+        0x2624_06e2_8964_8ab3,
+        0x2d39_d042_e9ec_c70b,
+        0x41d8_54e1_f62a_9f0d,
+        0x48dc_b306_9bb2_10f3,
+        0x7acd_6341_e708_697d,
+        0x8375_dadb_5040_7c89,
+        0x8eba_26d4_abcc_f2ce,
+        0x9ad9_5969_0b63_ad02,
+        0xa188_c075_47fd_55ee,
+        0xa8e5_2249_9f27_7924,
+        0xb052_0949_34bf_e924,
+        0xb462_78f4_cb06_2906,
+        0xb8ae_dbc6_a86e_4ce3,
+        0xc097_2624_5601_78bc,
+        0xdd28_5116_21aa_ada8,
+        0xddf7_cf09_5c49_366e,
+        0xed87_48e4_50d5_57e0,
+        0xf27e_a913_3bda_91a1,
+        0xf6de_be38_acf4_52d0,
+        // The sky in a cube that reflections read: `ps_sky_`, `ps_stars_`, `ps_moon_cube_reflection`, `ps_sun_cube_reflection_scattering`.
+        0xeab0_2da2_8f1c_99d9,
+        0x6937_95a7_3217_af97,
+        0x7cbe_3422_3b09_04e4,
+        0xabb9_2437_6e6c_f494,
+    ];
+    hash.get(..16).and_then(|h| u64::from_str_radix(h, 16).ok()).is_some_and(|h| ONCE.contains(&h))
 }
 
 #[test]
-fn every_draw_waits_unless_told_otherwise() {
-    assert!(wait_all_asked(None) && wait_all_asked(Some("1")) && wait_all_asked(Some("")));
-    assert!(!wait_all_asked(Some("0")) && !wait_all_asked(Some(" OFF ")));
+fn what_is_drawn_once_blocks_and_the_pictures_materials_do_not() {
+    assert!(drawn_once_into_the_picture("04297025d4d1c7d2"));
+    assert!(!drawn_once_into_the_picture("0123456789abcdef") && !drawn_once_into_the_picture("x"));
+}
+
+fn stand_asked(asked: Option<&str>) -> Stand {
+    match asked.map(|v| v.trim().to_ascii_lowercase()).as_deref() {
+        Some("0" | "off" | "false") => Stand::Brief,
+        Some("patient") => Stand::Patient,
+        _ => Stand::All,
+    }
+}
+
+fn stand() -> Stand {
+    static STAND: OnceLock<Stand> = OnceLock::new();
+    *STAND.get_or_init(|| {
+        let stand = stand_asked(std::env::var("LARP_WAIT_PIPELINES").ok().as_deref());
+        tracing::info!(?stand, patience_ms = PATIENCE.as_millis() as u64, "pipelines: how long the world's draws stand for one being made (LARP_WAIT_PIPELINES)");
+        stand
+    })
+}
+
+fn wait_all_graphics() -> bool {
+    stand() == Stand::All
+}
+
+/// What all draws of a frame together stand for pipelines met for the first time, at most. One loaded from its blob takes a few
+/// milliseconds and a small compile some tens, so that nothing is missing from the picture for those; what takes longer is
+/// missing for that long instead of the game standing still.
+const PATIENCE: Duration = Duration::from_millis(40);
+static PATIENCE_SPENT: FrameBudget = FrameBudget::new();
+
+/// The one patient wait for `p` ([`Stand::Patient`]). Draws of the same frame on other threads share it; from the next frame on
+/// it is as with [`Stand::Brief`].
+fn wait_patiently(p: &Arc<Pending>, frame: u64) {
+    let first = p.stood_in.compare_exchange(u64::MAX, frame, Ordering::Relaxed, Ordering::Relaxed);
+    if first.is_ok() || first == Err(frame) {
+        // Made before those nobody stands for.
+        bump(p);
+        wait_budgeted_in(&PATIENCE_SPENT, p, frame, PATIENCE);
+    }
+}
+
+#[test]
+fn draws_wait_in_full_unless_told_otherwise() {
+    assert_eq!([None, Some(""), Some("1"), Some(" ON ")].map(stand_asked), [Stand::All; 4]);
+    assert_eq!(stand_asked(Some(" Patient ")), Stand::Patient);
+    assert_eq!([Some("0"), Some(" OFF ")].map(stand_asked), [Stand::Brief; 2]);
+}
+
+#[test]
+fn a_draw_is_patient_with_a_pipeline_in_one_frame_alone() {
+    let p = Arc::new(Pending::new(Vec::new(), None));
+    p.queue_state.store(REQUESTED, Ordering::Relaxed);
+    let frame = (1 << 41) + 1;
+    let took = |frame| {
+        let began = Instant::now();
+        wait_patiently(&p, frame);
+        began.elapsed()
+    };
+    // (Nobody makes it.)
+    assert!(took(frame) >= PATIENCE);
+    assert!(took(frame) < PATIENCE, "the frame's patience is over");
+    assert!(took(frame + 1) < PATIENCE, "and so is the pipeline's");
 }
 
 /// Draws left out within their pipeline's grace (`crate::viking_drop`),
@@ -4414,7 +4557,7 @@ fn memory_status() -> Option<MemoryStatusEx> {
 }
 
 /// Installed physical RAM in GiB (rounded down), or `None` if unavailable.
-fn total_ram_gib() -> Option<u64> {
+pub(super) fn total_ram_gib() -> Option<u64> {
     memory_status().filter(|m| m.ull_total_phys > 0).map(|m| m.ull_total_phys >> 30)
 }
 

@@ -67,17 +67,18 @@ const DRAWN_FILE: &str = "drawn-pipelines.txt";
 /// (`<key> <run>`, [`RunLine`]), appended once per key and run by [`save`].
 /// [`DRAWN_FILE`] only ever grows: every pipeline any run drew (cutscenes,
 /// interiors, the wardrobe of a month ago) was preloaded at every start and
-/// its host pipeline held for the whole run, the driver's code of each in
-/// the card's memory in no pool. On a card of at most [`DRAWN_TRIM_CARD`]
-/// [`drawn`] keeps those drawn in the last [`DRAWN_KEEP_RUNS`] runs; the rest
-/// are made and let go at the start as any listed pipeline, and made again
-/// from their blob on disk at their first draw.
+/// its host pipeline held for the whole run. Each is about half a megabyte of
+/// ordinary memory and nothing on the card (measured on an RTX 4060), so only a
+/// PC with little RAM keeps to those of the last [`DRAWN_KEEP_RUNS`] runs
+/// ([`drawn`]); the rest are made again from their blob on disk at their first
+/// draw. (Until 2.2 every card of 12 GB or less did. In one game of 7 minutes
+/// some 280 of them were met, and the game stood still for 5 s in its first minute.)
 const DRAWN_RUNS_FILE: &str = "drawn-runs.txt";
-/// Runs a drawn pipeline stays in a tight card's startup preload after the
+/// Runs a drawn pipeline stays in a small PC's startup preload after the
 /// last run that drew it (`LARP_DRAWN_KEEP_RUNS`: a count, or `0` for all).
 const DRAWN_KEEP_RUNS: u32 = 8;
-/// Cards whose budget is at most this trim the drawn preload ([`drawn`]).
-const DRAWN_TRIM_CARD: u64 = 12 << 30;
+/// With this much RAM (in GiB) and more every drawn pipeline is preloaded ([`keep_runs`]).
+const DRAWN_ALL_RAM_GIB: u64 = 14;
 /// Entries of [`DRAWN_RUNS_FILE`] older than this many runs are left out
 /// when it is rewritten ([`runs_and_this_run`]): they are trimmed either way.
 const DRAWN_RUNS_FORGET: u32 = 64;
@@ -1000,16 +1001,14 @@ pub(crate) fn quads() -> HashSet<String> {
     read_keys(&dir.join(QUADS_FILE))
 }
 
-/// The keys of the graphics pipelines actually drawn in earlier runs: on a
-/// card of at most [`DRAWN_TRIM_CARD`], those drawn in the last
-/// [`DRAWN_KEEP_RUNS`] runs ([`DRAWN_RUNS_FILE`]). With no figures (offline
-/// preparation, or no card yet) every one.
+/// The keys of the graphics pipelines actually drawn in earlier runs; on a PC
+/// with little RAM those of the last runs ([`keep_runs`], [`DRAWN_RUNS_FILE`]).
 pub(crate) fn drawn() -> HashSet<String> {
     let Some(dir) = super::blobs::dir() else { return HashSet::new() };
     import_drawn_from_env(dir);
     let keys = read_keys(&dir.join(DRAWN_FILE));
     let asked = std::env::var("LARP_DRAWN_KEEP_RUNS").ok();
-    let Some(keep) = keep_runs(crate::cardmem::figures().map(|f| f.budget), asked.as_deref()) else {
+    let Some(keep) = keep_runs(super::make::total_ram_gib(), asked.as_deref()) else {
         return keys;
     };
     if keys.is_empty() {
@@ -1023,7 +1022,7 @@ pub(crate) fn drawn() -> HashSet<String> {
             trimmed,
             run,
             keep,
-            "pipelines: drawn preload kept to the last {keep} runs on a card of at most 12 GiB; the {trimmed} others \
+            "pipelines: drawn preload kept to the last {keep} runs; the {trimmed} others \
              are made again from their blobs at their first draw (LARP_DRAWN_KEEP_RUNS=0 keeps all)"
         );
     }
@@ -1258,17 +1257,15 @@ pub(crate) fn import_drawn_file(dir: &Path, source: &Path) -> io::Result<DrawnIm
     import_drawn_file_with_limits(dir, source, DRAWN_IMPORT_MAX_BYTES, DRAWN_IMPORT_MAX_LINES)
 }
 
-/// How many runs [`drawn`] keeps for a card of `budget` (`None`: every key):
-/// [`DRAWN_KEEP_RUNS`] or the count `asked` (`LARP_DRAWN_KEEP_RUNS`) on a card
-/// of at most [`DRAWN_TRIM_CARD`]; never with no usable budget, nor when
-/// `asked` is `0` (or `off`).
-fn keep_runs(budget: Option<u64>, asked: Option<&str>) -> Option<u32> {
-    let keep = match asked.map(str::trim) {
+/// How many runs [`drawn`] keeps (`None`: every key): all on a PC with [`DRAWN_ALL_RAM_GIB`] of RAM or more, or of which nothing is
+/// known; [`DRAWN_KEEP_RUNS`] on a smaller one. `asked` (`LARP_DRAWN_KEEP_RUNS`) goes before: a count, or `0` (or `off`) for all.
+fn keep_runs(ram_gib: Option<u64>, asked: Option<&str>) -> Option<u32> {
+    match asked.map(str::trim) {
         Some("0" | "off" | "false" | "no") => return None,
-        Some(v) => v.parse::<u32>().ok().filter(|&n| n > 0).unwrap_or(DRAWN_KEEP_RUNS),
-        None => DRAWN_KEEP_RUNS,
-    };
-    budget.filter(|&b| b != 0 && b <= DRAWN_TRIM_CARD).map(|_| keep)
+        Some(v) => if let Some(n) = v.parse::<u32>().ok().filter(|&n| n > 0) { return Some(n) },
+        None => {}
+    }
+    ram_gib.filter(|&gib| gib < DRAWN_ALL_RAM_GIB).map(|_| DRAWN_KEEP_RUNS)
 }
 
 /// Whether a key last drawn in run `last` (`None`: before runs were kept,
@@ -2297,22 +2294,17 @@ mod tests {
     }
 
     #[test]
-    fn only_tight_cards_trim_the_drawn_preload_and_it_can_be_turned_off() {
-        const GIB: u64 = 1 << 30;
-        // An RTX 4060 (7.0 GB budget) and a 12 GB card trim; a 16 GB RTX 4080 never.
-        assert_eq!(keep_runs(Some(7 * GIB), None), Some(DRAWN_KEEP_RUNS));
-        assert_eq!(keep_runs(Some(DRAWN_TRIM_CARD), None), Some(DRAWN_KEEP_RUNS));
-        assert_eq!(keep_runs(Some(DRAWN_TRIM_CARD + 1), None), None);
-        assert_eq!(keep_runs(Some(15 * GIB), Some("3")), None);
-        // No figures (offline preparation) or no usable budget: every key.
-        assert_eq!(keep_runs(None, None), None);
-        assert_eq!(keep_runs(Some(0), None), None);
+    fn only_pcs_with_little_ram_trim_the_drawn_preload_and_it_can_be_turned_off() {
+        // (12 GB and 16 GB, as Windows counts them.)
+        assert_eq!(keep_runs(Some(11), None), Some(DRAWN_KEEP_RUNS));
+        assert_eq!([Some(15), Some(31), None].map(|ram| keep_runs(ram, None)), [None; 3]);
         // LARP_DRAWN_KEEP_RUNS.
         for off in ["0", " off ", "false", "no"] {
-            assert_eq!(keep_runs(Some(7 * GIB), Some(off)), None, "{off:?}");
+            assert_eq!(keep_runs(Some(11), Some(off)), None, "{off:?}");
         }
-        assert_eq!(keep_runs(Some(7 * GIB), Some(" 3 ")), Some(3));
-        assert_eq!(keep_runs(Some(7 * GIB), Some("lots")), Some(DRAWN_KEEP_RUNS));
+        assert_eq!(keep_runs(Some(31), Some(" 3 ")), Some(3));
+        assert_eq!(keep_runs(Some(11), Some("lots")), Some(DRAWN_KEEP_RUNS));
+        assert_eq!(keep_runs(Some(31), Some("lots")), None);
     }
 
     #[test]

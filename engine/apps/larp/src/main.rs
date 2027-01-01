@@ -38,6 +38,7 @@ mod run;
 mod shader;
 mod sites;
 mod street_lamps;
+mod tree_fade;
 mod subrender;
 mod thread_policy;
 mod title_opt;

@@ -28,7 +28,8 @@ pub(crate) fn state_scan() -> bool {
     super::dlss_inputs::says("LARP_PC_STATE_SCAN")
 }
 
-/// Default shared per-frame wait budget (ms) for in-world graphics pipelines (`LARP_PIPELINE_WAIT_MS`).
+/// Default shared per-frame wait budget (ms) for in-world graphics pipelines (`LARP_PIPELINE_WAIT_MS`). Each pipeline is stood for in one frame alone
+/// ([`super::pipelines::Made::stands_in`]). (Not more: those that draws of the world still miss took 65 to 90 ms from disk on an RTX 4060.)
 pub(super) const DEFAULT_PIPELINE_WAIT_MS: u64 = 8;
 
 /// Parses `LARP_PIPELINE_WAIT_MS`: unset/empty defaults to [`DEFAULT_PIPELINE_WAIT_MS`],
@@ -268,6 +269,8 @@ pub(crate) struct Counts {
     unknown: AtomicU64,
     /// Draws and dispatches left out because their pipeline was not there yet, and because there never will be one.
     pub(crate) late: AtomicU64,
+    /// Draws of `late` and `without` that left out no pixels instead of all of them ([`Programs::ready_or_whole`]).
+    whole: AtomicU64,
     /// In-world graphics draws deferred because the frame's pipeline wait budget expired.
     pub(crate) deferred: AtomicU64,
     /// Draws that waited for longer than that budget because they may be made only once.
@@ -609,7 +612,19 @@ impl Programs {
 
     /// The pipeline to draw with now. `None`: not yet, or never (counted), or the player wants none of it.
     pub(crate) fn ready<'a>(&self, p: &'a Program, quad: bool) -> Option<&'a Arc<Made>> {
-        self.ready_at(p, quad, super::frames::now(), super::frames::world_drawn())
+        self.ready_or_whole(p, quad, super::frames::now(), super::frames::world_drawn())
+    }
+
+    /// [`Self::ready_at`]; and where the form that leaves out pixels is not there, the one that draws them all: a tree, a person or a prop on its way
+    /// from one model to the next was gone for as long as the driver took for that form, and then there again. (As in the classic version,
+    /// `wait_until_ready` in `crates/larp-gpu/src/pipeline/make.rs`.)
+    fn ready_or_whole<'a>(&self, p: &'a Program, quad: bool, frame: u64, world_drawn: bool) -> Option<&'a Arc<Made>> {
+        let made = self.ready_at(p, quad, frame, world_drawn);
+        if made.is_some() || !quad || light::left_out(p.light) || !self.pipelines.want(&p.whole) {
+            return made;
+        }
+        self.counts.whole.fetch_add(1, Relaxed);
+        Some(&p.whole)
     }
 
     fn ready_at<'a>(&self, p: &'a Program, quad: bool, frame: u64, world_drawn: bool) -> Option<&'a Arc<Made>> {
@@ -646,7 +661,8 @@ impl Programs {
         // (It may only have been asked for ahead of its time, or its state went because nobody wanted it for long: now it is wanted.)
         self.pipelines.request_again(made, &p.of, quad);
         // (The driver refused it for now, and is asked again later: nobody waits for that.)
-        if made.is_put_off() {
+        let once = !made.is_compute() && self.wait_budget.keeps_once && !self.wait_budget.is_for(&p.of);
+        if made.is_put_off() && !once {
             self.counts.late.fetch_add(1, Relaxed);
             return None;
         }
@@ -658,7 +674,9 @@ impl Programs {
         let there = if self.wait.is_zero() {
             false
         } else if budgeted {
-            self.wait_budget.take(frame, |left| made.comes(left.min(self.wait))).unwrap_or(false)
+            made.stands_in(frame) && self.wait_budget.take(frame, |left| made.comes(left.min(self.wait))).unwrap_or(false)
+        } else if once {
+            made.comes_after_all(self.wait, &mut || self.pipelines.request_again(made, &p.of, quad))
         } else {
             made.comes(self.wait)
         };
@@ -763,7 +781,7 @@ impl Programs {
         format!(
             "pipelines: {} objects of the engine's ({} not understood), {} made in {:.0} ms of threads (longest {:.0} ms), {} of them from disk in {:.0} ms, {} gone again ({} \
              may stay), {} waiting, {} failed; \
-             {} draws left out until theirs is there ({} deferred by wait budget), {} for good; waited {} ms; {} waited past the budget (may be drawn only once); {} guessed from what is beside them; {} root signatures; {}; {} drawn with so far, in all runs; {} begun ahead and then waited for; {}; {}",
+             {} draws left out until theirs is there ({} deferred by wait budget), {} for good, {} of these drawn whole for want of their fade; waited {} ms; {} waited past the budget (may be drawn only once); {} guessed from what is beside them; {} root signatures; {}; {} drawn with so far, in all runs; {} begun ahead and then waited for; {}; {}",
             n(&c.objects),
             n(&c.unknown),
             s.made,
@@ -778,6 +796,7 @@ impl Programs {
             n(&c.late),
             n(&c.deferred),
             n(&c.without),
+            n(&c.whole),
             n(&c.waited_us) / 1000,
             n(&c.kept),
             n(&c.guesses),
@@ -1175,6 +1194,20 @@ fn drawing(name: &str, threads: usize, keeps_once: bool, budget: Duration, wait:
 }
 
 #[test]
+fn the_world_stands_for_a_slow_pipeline_in_one_frame_alone() {
+    let ms = Duration::from_millis;
+    let Some((programs, _gpu)) = drawing("once-stood", 0, true, ms(40), ms(300)) else { return };
+    let material = programs.of(1).unwrap();
+    let took = |frame| {
+        let began = Instant::now();
+        assert!(programs.ready_at(&material, false, frame, true).is_none());
+        began.elapsed()
+    };
+    assert!(took(0) >= ms(40));
+    assert!(took(0) < ms(40) && took(1) < ms(40) && took(2) < ms(40), "nobody makes it, and the frames go on");
+}
+
+#[test]
 fn a_draw_that_is_made_once_outwaits_the_budget_and_one_that_comes_again_does_not() {
     let ms = Duration::from_millis;
     // (Nobody makes either pipeline: that is a driver that takes longer than all there is to wait.)
@@ -1194,6 +1227,28 @@ fn a_draw_that_is_made_once_outwaits_the_budget_and_one_that_comes_again_does_no
     assert!(took(&material, 11, false) >= ms(300) && took(&table, 11, false) >= ms(300));
     assert_eq!([&programs.counts.deferred, &programs.counts.kept].map(|n| n.load(Relaxed)), [1, 1]);
     assert!(programs.line().contains("1 waited past the budget"), "{}", programs.line());
+}
+
+#[test]
+fn what_fades_is_drawn_whole_until_its_fade_is_there() {
+    let Some((programs, _gpu)) = drawing("fade-whole", 1, true, Duration::from_nanos(1), Duration::from_secs(60)) else { return };
+    let tree = programs.of(1).unwrap();
+    let began = Instant::now();
+    let mut frame = 1;
+    while programs.ready_or_whole(&tree, false, frame, true).is_none() {
+        assert!(began.elapsed() < Duration::from_secs(60), "{}", programs.line());
+        std::thread::sleep(Duration::from_millis(1));
+        frame += 1;
+    }
+    // It begins to fade. The other form is asked for only now (and there is none in this pack, so that it never comes): the tree stays all the while.
+    for n in 1..=50 {
+        let made = programs.ready_or_whole(&tree, true, frame + n, true).expect("the tree is gone");
+        assert!(Arc::ptr_eq(made, &tree.whole));
+        assert_eq!(programs.counts.whole.load(Relaxed), n);
+        std::thread::sleep(Duration::from_millis(1));
+    }
+    assert!(programs.ready_at(&tree, true, frame + 51, true).is_none(), "alone it would be");
+    assert!(programs.line().contains("50 of these drawn whole for want of their fade"), "{}", programs.line());
 }
 
 #[test]

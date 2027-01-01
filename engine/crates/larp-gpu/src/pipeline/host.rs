@@ -204,6 +204,30 @@ impl GraphicsState {
             && (!self.depth.DepthEnable.as_bool() || self.depth_format == DXGI_FORMAT_UNKNOWN)
     }
 
+    /// Whether the title makes a draw with this state again in the next frame, so that one may be left out while its pipeline is made: the
+    /// scene's geometry, into the picture's own targets, tested against the picture's own depth. The rule of the native version
+    /// (`native/crates/tequila-pc/src/render/no_drop_once.rs`, `comes_again`, where its origin stands). The tables of the lighting, people's
+    /// skin and clothes, pages of the ground's texture, portraits and caches go to other targets: one left out is missing for minutes.
+    pub(crate) fn comes_again(&self) -> bool {
+        const COLOUR: DXGI_FORMAT = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
+        const FOUR: DXGI_FORMAT = DXGI_FORMAT_R8G8B8A8_UNORM;
+        const MOTION: DXGI_FORMAT = DXGI_FORMAT_R16G16_FLOAT;
+        const LIGHT: DXGI_FORMAT = DXGI_FORMAT_R16G16B16A16_FLOAT;
+        const SMALL_LIGHT: DXGI_FORMAT = DXGI_FORMAT_R11G11B10_FLOAT;
+        if self.depth_format != DXGI_FORMAT_D32_FLOAT_S8X24_UINT || !self.depth.DepthEnable.as_bool() {
+            return false;
+        }
+        let Some(targets) = self.targets.RTFormats.get(..self.targets.NumRenderTargets as usize) else { return false };
+        let only_tested = self.depth.DepthWriteMask == D3D12_DEPTH_WRITE_MASK_ZERO;
+        match targets {
+            [COLOUR, FOUR, FOUR, FOUR, FOUR | MOTION, FOUR] | [COLOUR, FOUR, MOTION] => true,
+            [FOUR, DXGI_FORMAT_R8G8_UNORM] => true,
+            [DXGI_FORMAT_R32_FLOAT, DXGI_FORMAT_R8_UNORM, DXGI_FORMAT_R8_UNORM] => only_tested,
+            [LIGHT | SMALL_LIGHT] => only_tested,
+            _ => false,
+        }
+    }
+
     /// Procedural color passes (fullscreen triangle, blur, composite, etc.).
     /// DepthEnable alone also admits material variants with a bound DSV.
     pub(super) fn screen_pass(&self) -> bool {
@@ -3762,6 +3786,26 @@ mod tests {
         // Fullscreen lighting / post-process / UI with DepthEnable=false -> sync.
         g.depth.DepthEnable = false.into();
         assert!(!g.is_depth_tested_geometry());
+    }
+
+    #[test]
+    fn only_the_pictures_own_geometry_comes_again() {
+        let state = |formats: &[DXGI_FORMAT], depth: DXGI_FORMAT, writes: bool| {
+            let mut g = GraphicsState::default();
+            g.targets.RTFormats[..formats.len()].copy_from_slice(formats);
+            g.targets.NumRenderTargets = formats.len() as u32;
+            g.depth_format = depth;
+            g.depth.DepthWriteMask = if writes { D3D12_DEPTH_WRITE_MASK_ALL } else { D3D12_DEPTH_WRITE_MASK_ZERO };
+            g.comes_again()
+        };
+        let (srgb, four, motion) = (DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_FORMAT_R16G16_FLOAT);
+        let (light, scene) = (DXGI_FORMAT_R16G16B16A16_FLOAT, DXGI_FORMAT_D32_FLOAT_S8X24_UINT);
+        assert!(state(&[srgb, four, four, four, motion, four], scene, true), "a material");
+        assert!(state(&[light], scene, false), "glass, smoke");
+        assert!(!state(&[light], scene, true), "a layer that is resolved");
+        assert!(!state(&[srgb, four, four, four, four], DXGI_FORMAT_UNKNOWN, false), "clothes that are baked");
+        assert!(!state(&[srgb, four, four, four, motion, four], DXGI_FORMAT_D32_FLOAT, true), "another depth than the picture's");
+        assert!(!state(&[], scene, true), "depth alone");
     }
 
     #[test]

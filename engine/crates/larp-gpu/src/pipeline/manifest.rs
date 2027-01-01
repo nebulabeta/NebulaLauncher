@@ -64,8 +64,10 @@ const RECORD: usize = 32;
 /// again. A list is taken only with the translator [`crate::earlier`] knows,
 /// and of it only pipelines of programs both releases make alike; whoever
 /// changes how a host pipeline is described must empty this.
-const EARLIER: [(&str, Option<Release>); 6] = [
-    // Nebula Engine Beta 2.0.0 (`None`: the same translator as this one)
+const EARLIER: [(&str, Option<Release>); 7] = [
+    // Nebula Engine Beta 2.1.0 (`None`: the same translator as this one)
+    ("7de3c41dc57cc7dbac821883a3bb23087a71a0783c04c001b8fc5be5885a0866", None),
+    // Nebula Engine Beta 2.0.0 (the same)
     ("4013ae61214ae44894f5e3a1f6776c52acf14e15dad56d762717c70b397ac818", None),
     // Nebula Engine Beta 1.12.1
     ("411c160d6dff2009fdd4caaa6cc45844d0a81a2382a4cdce16b7bee0c36408e8", Some(Release::Recent)),
@@ -678,6 +680,7 @@ const RUNTIME_ONLY: &[&str] = &[
     "LARP_TWIN_LEDGER",
     "LARP_RT_GI_ULTRA",
     "LARP_TREES_ABOVE_RETAIL",
+    "LARP_TREE_FADE",
     "LARP_THIN_LIGHT_ABOVE_RETAIL",
     "LARP_SUN_SHADOWS_MEDIUM",
     "LARP_SUN_SHADOWS_ABOVE_MEDIUM",

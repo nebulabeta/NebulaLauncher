@@ -18,6 +18,7 @@ mod late_mark;
 mod late_pass;
 mod light_cache;
 mod late_unsubscribe;
+mod list_room;
 mod list_search;
 mod loading;
 mod many_doors;
@@ -33,6 +34,7 @@ pub(crate) mod switch;
 mod tables;
 mod task_end;
 mod texture_room;
+mod wheel_contacts;
 mod world_clear;
 
 /// The BLAKE3 of the one program the places are known in (1.0.2.1).
@@ -67,6 +69,8 @@ pub fn install(blake3_hex: &str, base: usize, mine: &[&str]) {
         ("step_locks", step_locks::install),
         ("sound_effects", sound_effects::install),
         ("loading", loading::install),
+        ("list_room", list_room::install),
+        ("wheel_contacts", wheel_contacts::install),
     ];
     fixes.retain(|(name, _)| !mine.contains(name));
     for (_, install) in &fixes {

@@ -922,6 +922,21 @@ fn part_of(share: u64, target: u64, pool: u64) -> u64 {
     ((u128::from(share) * u128::from(target) / u128::from(pool)) as u64) & !(PAGE as u64 - 1)
 }
 
+/// Kinds of things with a budget as small as this keep all of it, and larger ones at least so much. (As in the classic version, `CATEGORY_FLOOR` in
+/// `crates/larp-gpu/src/pager.rs`, after larp-more-better v0.6.3 and VODKA 0.9.2, GPL-3.0-or-later.)
+const LEAST_PART: u64 = 16 << 20;
+
+/// [`part_of`] for a target below the pool.
+fn lowered_part(share: u64, target: u64, pool: u64) -> u64 {
+    if share <= LEAST_PART { share } else { part_of(share, target, pool).max(LEAST_PART) }
+}
+
+#[test]
+fn small_kinds_keep_their_budget() {
+    const MIB: u64 = 1 << 20;
+    assert_eq!([4, 16, 17, 1000].map(|mib| lowered_part(mib * MIB, 3000, 4000)), [4 * MIB, 16 * MIB, 16 * MIB, 750 * MIB]);
+}
+
 /// Sets the pool up, after the engine has set its budgets.
 extern "system" fn begin(bytes: usize, _memory: usize) -> bool {
     let word = |rva: usize| (super::base() + rva) as *mut u64;
@@ -949,21 +964,21 @@ extern "system" fn begin(bytes: usize, _memory: usize) -> bool {
         let asked = ASKED.get();
         let own = figures.budget.load(Relaxed);
         let budget = asked.map_or(own, |asked| super::pool_size::begins(own, asked.asked, bytes as u64, asked.card));
-        let shares = |target: u64, pool: u64| {
+        let shares = |part: fn(u64, u64, u64) -> u64, target: u64, pool: u64| {
             for i in 0..10 {
                 let share = figure(place::SHARES + 8 * i);
-                share.store(part_of(share.load(Relaxed), target, pool), Relaxed);
+                share.store(part(share.load(Relaxed), target, pool), Relaxed);
             }
         };
         if budget > own {
-            shares(budget, own);
+            shares(part_of, budget, own);
             figures.budget.store(budget, Relaxed);
             tracing::info!("streamed memory: a pool of {} MiB in the place of the engine's {} MiB, for the card has room", budget >> 20, own >> 20);
         }
         // The engine shows less detail of what matters least of a kind that is over its budget. The pool itself stays as large as it is: what has to
         // be there, such as a map or a phone, comes out of it too, and has nobody to make room for it.
         if let Some(target) = asked.and_then(|asked| asked.target).filter(|&target| target < budget) {
-            shares(target, budget);
+            shares(lowered_part, target, budget);
             tracing::info!("streamed memory: the engine aims for {} MiB, in a pool of {} MiB", target >> 20, budget >> 20);
         }
         let awaited = asked.map_or((|_, _| false) as fn(usize, usize) -> bool, |asked| asked.awaited);

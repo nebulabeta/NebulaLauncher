@@ -401,6 +401,10 @@ pub fn run(
     } else {
         tracing::info!("parachute mission guard unavailable for this title image");
     }
+    // A script's call on an object that is gone: answered "no" where one answer is right, as in the native engine.
+    if larp_loader::answer_gone_objects(image.base()) {
+        tracing::info!("script guard: a call on an object that is gone is answered 0 (LARP_SCRIPT_NULL=0 turns it off)");
+    }
     // A script that asks a field of no object goes on instead of ending the title.
     if std::env::var("LARP_SCRIPT_GUARD").is_ok_and(|v| v.trim() == "0") {
         tracing::info!("script guard: off (LARP_SCRIPT_GUARD=0)");
@@ -536,6 +540,8 @@ pub fn run(
     if larp_hle::settings::trees_asked() && unsafe { crate::tree_quality::install(&hash, image.base()) }? {
         larp_hle::settings::trees_fixed();
     }
+    // SAFETY: the same.
+    unsafe { crate::tree_fade::install(&hash, image.base()) };
     crate::hooks::settings(&hash, image.base());
     // Beer RR raw reflections (LARP_RR_RAW_TITLE=beer, off by default): checks the boot and
     // writes the title's Beer sites; any refusal leaves the title on its stock path.
