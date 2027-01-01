@@ -70,6 +70,10 @@ Avec Nebula Engine 0.7+, Nebula peut préparer les shaders avant de lancer le je
 
 Sur les GPU RTX, Nebula vérifie les runtimes Intel XeSS requis par XeMFG. Sur Radeon, l'installation initiale récupère les runtimes officiels FSR et XeSS pour les options de Nebula Engine 0.7+. Les téléchargements et composants sont vérifiés par le script officiel; Nebula ne redistribue pas ces DLL sur GitHub.
 
+## Serveurs — AmericasM
+
+La page **Serveurs** montre les serveurs publics d'[AmericasM](https://americasm.tech), un multijoueur qui est un programme à part. **Rejoindre** ouvre l'AmericasM installé sur le PC, qui se connecte et lance le jeu avec ses propres réglages : le moteur, les profils et les mods de Nebula n'y servent pas. Nebula ne contient pas AmericasM et ne le télécharge pas. La liste est demandée à `americasm.tech` à l'ouverture de cette page ou avec **Actualiser**, jamais au démarrage.
+
 ## Zenix — menu autonome en jeu
 
 L'onglet **Mods** propose **Installer / mettre à jour Zenix**. Nebula vérifie les empreintes du paquet, de `Zenix.asi` et de `ViceHook.dll`, vérifie que Nebula Engine et le jeu sont fermés, puis installe le menu et ses données dans le dossier `mods` du moteur sélectionné. Les réglages du jeu, de Nebula Engine et de Menyoo restent intacts. Le vieux `Zenix.dll` Menyoo installé par une version précédente n'est déplacé vers `Nebula-Zenix-backups` que si son empreinte correspond exactement à cette ancienne version.

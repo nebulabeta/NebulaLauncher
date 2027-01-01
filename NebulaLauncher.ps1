@@ -361,7 +361,29 @@ $translationRows = @'
 ["Traduit les shaders pendant le jeu. Démarre tout de suite, sans préparation. Le plus éprouvé.", "Translates shaders while you play. Starts right away, no preparation. The most proven.", "Traduce los shaders mientras juegas. Empieza al momento, sin preparación. El más probado.", "Переводит шейдеры во время игры. Запускается сразу, без подготовки. Самый проверенный."],
 ["Avec 8 Go de mémoire vidéo : en natif avec la 1.10, une RTX 4060 donne environ 25 à 35 images par seconde en jeu en 1440p, DLSS qualité, sans images générées. Essaie les deux moteurs et garde le plus fluide.", "With 8 GB of video memory: in native with 1.10, an RTX 4060 gives about 25 to 35 frames per second in game at 1440p, DLSS quality, without generated frames. Try both engines and keep the smoother one.", "Con 8 GB de memoria de vídeo: en nativo con la 1.10, una RTX 4060 da unos 25 a 35 fotogramas por segundo en el juego a 1440p, DLSS calidad, sin fotogramas generados. Prueba los dos motores y quédate con el más fluido.", "С 8 ГБ видеопамяти: в нативном режиме 1.10 RTX 4060 даёт примерно 25–35 кадров в секунду в игре в 1440p, DLSS «качество», без генерации кадров. Попробуйте оба движка и оставьте более плавный."],
 ["Ta version d'avant est gardée sur ce PC. Tes mods, tes réglages et tes shaders ne changent pas.", "Your previous version is kept on this PC. Your mods, settings and shaders do not change.", "Tu versión anterior se guarda en este PC. Tus mods, ajustes y shaders no cambian.", "Прежняя версия сохранена на этом ПК. Моды, настройки и шейдеры не меняются."],
-["Revenir à la version", "Go back to version", "Volver a la versión", "Вернуться к версии"]
+["Revenir à la version", "Go back to version", "Volver a la versión", "Вернуться к версии"],
+["Serveurs", "Servers", "Servidores", "Серверы"],
+["SERVEURS / AMERICASM", "SERVERS / AMERICASM", "SERVIDORES / AMERICASM", "СЕРВЕРЫ / AMERICASM"],
+["Joue avec les autres.", "Play with others.", "Juega con otros.", "Играйте вместе."],
+["Les serveurs publics d'AmericasM, un multijoueur pour GTA VI. Choisis un serveur : AmericasM s'ouvre et s'y connecte.", "The public servers of AmericasM, a multiplayer for GTA VI. Pick a server: AmericasM opens and connects to it.", "Los servidores públicos de AmericasM, un multijugador para GTA VI. Elige un servidor: AmericasM se abre y se conecta.", "Публичные серверы AmericasM, мультиплеера для GTA VI. Выберите сервер: AmericasM откроется и подключится к нему."],
+["Actualiser", "Refresh", "Actualizar", "Обновить"],
+["Rejoindre", "Join", "Unirse", "Войти"],
+["Chercher un nom, un tag ou une langue", "Search a name, tag or language", "Buscar nombre, etiqueta o idioma", "Название, тег или язык"],
+["Serveurs : {0}   ·   Joueurs en ligne : {1}", "Servers: {0}   ·   Players online: {1}", "Servidores: {0}   ·   Jugadores en línea: {1}", "Серверов: {0}   ·   Игроков онлайн: {1}"],
+["Liste blanche", "Whitelist", "Lista blanca", "Вайтлист"],
+["Seuls les joueurs acceptés par ce serveur peuvent entrer.", "Only players accepted by this server can join.", "Solo pueden entrar los jugadores aceptados por este servidor.", "Войти могут только игроки, одобренные этим сервером."],
+["Complet", "Full", "Lleno", "Заполнен"],
+["Chargement de la liste des serveurs…", "Loading the server list…", "Cargando la lista de servidores…", "Загрузка списка серверов…"],
+["Aucun serveur ne correspond à ta recherche.", "No server matches your search.", "Ningún servidor coincide con tu búsqueda.", "По вашему запросу серверов не найдено."],
+["Aucun serveur n'est en ligne pour le moment.", "No server is online right now.", "No hay servidores en línea en este momento.", "Сейчас нет серверов в сети."],
+["La liste n'a pas pu être chargée. Vérifie ta connexion, puis clique sur « Actualiser ».", "The list could not be loaded. Check your connection, then click « Refresh ».", "No se pudo cargar la lista. Comprueba tu conexión y pulsa « Actualizar ».", "Не удалось загрузить список. Проверьте подключение и нажмите « Обновить »."],
+["La liste n'a pas pu être actualisée : voici la précédente.", "The list could not be refreshed: this is the previous one.", "No se pudo actualizar la lista: esta es la anterior.", "Не удалось обновить список: показан предыдущий."],
+["AmericasM n'est pas installé", "AmericasM is not installed", "AmericasM no está instalado", "AmericasM не установлен"],
+["C'est un programme à part, que Nebula ne télécharge pas : le bouton ouvre sa page de téléchargement. Une fois installé, clique sur « Actualiser ».", "It is a separate program that Nebula does not download: the button opens its download page. Once it is installed, click « Refresh ».", "Es un programa aparte que Nebula no descarga: el botón abre su página de descarga. Cuando esté instalado, pulsa « Actualizar ».", "Это отдельная программа, Nebula её не скачивает: кнопка открывает страницу загрузки. После установки нажмите « Обновить »."],
+["Obtenir AmericasM", "Get AmericasM", "Obtener AmericasM", "Скачать AmericasM"],
+["Ferme le jeu avant de rejoindre un serveur.", "Close the game before joining a server.", "Cierra el juego antes de unirte a un servidor.", "Закройте игру перед входом на сервер."],
+["AmericasM s'ouvre et se connecte à ce serveur.", "AmericasM is opening and connecting to this server.", "AmericasM se abre y se conecta a este servidor.", "AmericasM открывается и подключается к этому серверу."],
+["AmericasM lance le jeu avec ses propres réglages : le moteur, les profils et les mods de Nebula n'y servent pas. La liste vient d'americasm.tech.", "AmericasM starts the game with its own settings: Nebula's engine, profiles and mods are not used. The list comes from americasm.tech.", "AmericasM inicia el juego con sus propios ajustes: el motor, los perfiles y los mods de Nebula no se usan. La lista viene de americasm.tech.", "AmericasM запускает игру со своими настройками: движок, профили и моды Nebula не используются. Список берётся с americasm.tech."]
 ]
 '@ | ConvertFrom-Json
 foreach ($row in $translationRows) {
@@ -3052,7 +3074,7 @@ function Brush([string]$Color) {
 }
 
 # Titles written in capitals in the page code are shown in normal case; acronyms and product names keep their form.
-$script:UiWords = @{ 'NEBULA'='Nebula'; 'ZENIX'='Zenix'; 'WINDOWS'='Windows'; 'DISCORD'='Discord'; 'TEQUILA'='Tequila'; 'ENGINE'='Engine'; 'XESS'='XeSS'; 'REFLEX'='Reflex'; 'STREAMLINE'='Streamline'; 'MENYOO'='Menyoo'; 'VICEHOOK'='ViceHook'; 'UNLOCKER'='Unlocker'; 'EMBER'='Ember'; 'VIOLET'='Violet'; 'GO'='Go'; 'MO'='Mo'; 'VICE'='Vice'; 'CITY'='City'; 'JASON'='Jason'; 'LUCIA'='Lucia' }
+$script:UiWords = @{ 'NEBULA'='Nebula'; 'ZENIX'='Zenix'; 'AMERICASM'='AmericasM'; 'WINDOWS'='Windows'; 'DISCORD'='Discord'; 'TEQUILA'='Tequila'; 'ENGINE'='Engine'; 'XESS'='XeSS'; 'REFLEX'='Reflex'; 'STREAMLINE'='Streamline'; 'MENYOO'='Menyoo'; 'VICEHOOK'='ViceHook'; 'UNLOCKER'='Unlocker'; 'EMBER'='Ember'; 'VIOLET'='Violet'; 'GO'='Go'; 'MO'='Mo'; 'VICE'='Vice'; 'CITY'='City'; 'JASON'='Jason'; 'LUCIA'='Lucia' }
 foreach ($word in 'GTA','VI','GPU','CPU','RAM','VRAM','FPS','DLSS','DLAA','FSR','RTX','GTX','AMD','NVIDIA','HUD','MFG','ASI','RT','FG','NR','SHA','HDR','TAA','DLL','INI','LOD','LMB','RR','EXE','PC','JSON','URL','ZIP','UI','SSD','ID','VSYNC','SER','RDNA','SDK','CAS','RCAS','PNG','SDR','OK') { $script:UiWords[$word] = $word }
 $script:UiCaseCache = @{}
 function ConvertTo-UiCase([string]$Text) {
@@ -4135,6 +4157,16 @@ function Get-OverlayScrollTemplate {
     }
     return $script:OverlayScroll
 }
+# The tabs move closer together when the window is too narrow for them (« Jouer » counts even where it is hidden).
+function Update-NavFit {
+    $dock=$script:Window.FindName('HeaderDrag').Child; $play=$script:Window.FindName('SidePlay')
+    $room=$dock.ActualWidth - $dock.Children[0].DesiredSize.Width - $dock.Children[1].DesiredSize.Width
+    if ([string]$play.Visibility -ne 'Visible') { $play.Content.Measure([System.Windows.Size]::new([double]::PositiveInfinity,[double]::PositiveInfinity)); $room-=$play.Content.DesiredSize.Width + $play.Margin.Right }
+    $side=$(if ($script:Liquid) { 18 } else { 14 }); $gap=$(if ($script:Liquid) { 6 } else { 0 }); $need=0
+    foreach ($b in $script:NavButtons.Values) { $need+=$b.Content.Children[0].DesiredSize.Width + 2 * $side + $gap + 2 }
+    if ($need -gt $room) { $side=9; $gap=[Math]::Min($gap,2) }
+    foreach ($b in $script:NavButtons.Values) { $b.Padding=[System.Windows.Thickness]::new($side,0,$side,0); $b.Margin=[System.Windows.Thickness]::new(0,0,$gap,0) }
+}
 function Set-Page([string]$Name) {
     if ($script:HomePending) { [void](Save-HomeChoice -Leaving) }
     foreach($key in $script:NavButtons.Keys) {
@@ -4170,10 +4202,10 @@ function Set-Page([string]$Name) {
         $riseEase = New-Object System.Windows.Media.Animation.CubicEase; $riseEase.EasingMode = 'EaseOut'; $rise.EasingFunction = $riseEase
         $slide.BeginAnimation([System.Windows.Media.TranslateTransform]::YProperty,$rise)
     }
-    $script:MfgUi = $null; $script:Dlss5Ui = $null; $script:SettingRows = $null; $script:LightBoost = $null
+    $script:MfgUi = $null; $script:Dlss5Ui = $null; $script:SettingRows = $null; $script:LightBoost = $null; $script:AmUi = $null
     $new=$script:CurrentPage -ne $Name; $script:CurrentPage = $Name
     if ($new -and $script:Liquid -and $script:Visuals) { [NebulaGlass]::Arrive($scroll) }
-    switch($Name) { 'home' { Page-Home } 'engines' { Page-Engines } 'graphics' { Page-Graphics } 'saves' { Page-Saves } 'mods' { Page-Mods } 'tools' { Page-Tools } }
+    switch($Name) { 'home' { Page-Home } 'engines' { Page-Engines } 'graphics' { Page-Graphics } 'saves' { Page-Saves } 'mods' { Page-Mods } 'servers' { Page-Servers } 'tools' { Page-Tools } }
 }
 
 # The game's picture with its name; the settings are right under it.
@@ -6903,6 +6935,173 @@ function Page-Mods {
     [void]$body.Children.Add((Txt 'Zenix agit uniquement en mode histoire. La DLL Menyoo installée par une ancienne version de Nebula sera sauvegardée uniquement si son empreinte correspond exactement; tes configurations restent intactes.' 11 '#D1A889'))
     $card.Child=$body; [void]$script:Stack.Children.Add($card); Refresh-ModFiles; Update-ZenixStatus
 }
+# --- Serveurs ---------------------------------------------------------------------------------------------------
+# The public servers of AmericasM, a multiplayer that is a program of its own (https://americasm.tech). Its list is asked
+# for when this page opens (once a minute at most) or by « Actualiser », never when Nebula starts, and nothing about the
+# player goes with it. « Rejoindre » hands americasm://connect/<id> to Windows, which opens the AmericasM installed here;
+# Nebula neither contains nor downloads it. What a server says of itself is written by whoever runs it: it is cut,
+# cleaned and shown as text only.
+$script:AmListUrl='https://americasm.tech/v1/directory'; $script:AmPageUrl='https://americasm.tech/download'
+$script:AmServers=@(); $script:AmLoaded=$false; $script:AmFailed=$false; $script:AmAskedAt=[DateTime]::MinValue; $script:AmJob=$null; $script:AmUi=$null
+function Get-AmText($Value,[int]$Most) {
+    if ($Value -isnot [string]) { return '' }
+    $s=([regex]::Replace($Value,'[\p{Cc}\u200E\u200F\u2028-\u202E\u2066-\u2069]+',' ') -replace '\s+',' ').Trim()
+    if ($s.Length -le $Most) { return $s }
+    $s=$s.Substring(0,$Most - 1); if ([char]::IsHighSurrogate($s[$s.Length - 1])) { $s=$s.Substring(0,$s.Length - 1) }
+    return $s.TrimEnd() + [char]0x2026
+}
+function Get-AmNumber($Value) { $n=$Value -as [int]; if ($null -eq $n) { return 0 }; return [Math]::Min([Math]::Max($n,0),100000) }
+function Test-AmId($Id) { return ($Id -is [string] -and $Id -cmatch '^cta:[0-9a-f]{32}\z') }
+function Get-AmLink([string]$Id) { if (-not (Test-AmId $Id)) { throw 'Identifiant de serveur invalide.' }; return 'americasm://connect/' + $Id }
+# The servers of AmericasM's answer: the busiest first, then the open ones, then by name.
+function Read-AmServers([string]$Json) {
+    if (-not $Json.TrimStart().StartsWith('[')) { throw 'La réponse n''est pas une liste de serveurs.' }
+    $seen=@{}
+    $all=foreach ($s in ($Json | ConvertFrom-Json)) {
+        if ($null -eq $s -or -not (Test-AmId $s.server_id) -or $seen.ContainsKey($s.server_id)) { continue }
+        $name=Get-AmText $s.name 80; if (-not $name) { continue }
+        $seen[$s.server_id]=$true
+        $most=Get-AmNumber $s.max_players; $players=Get-AmNumber $s.players
+        [pscustomobject]@{ Id=[string]$s.server_id; Name=$name; About=(Get-AmText $s.description 300); Players=$players; Most=$most; Full=($most -gt 0 -and $players -ge $most); Closed=($s.whitelisted -eq $true)
+            Tags=@(@($s.tags) | ForEach-Object { Get-AmText $_ 24 } | Where-Object { $_ } | Select-Object -First 8) }
+    }
+    return @($all | Sort-Object @{Expression='Players';Descending=$true},Closed,Name | Select-Object -First 150)
+}
+# The program Windows opens for americasm:// links, when it is really there.
+function Test-AmInstalled {
+    $key=$null
+    try {
+        $key=[Microsoft.Win32.Registry]::ClassesRoot.OpenSubKey('americasm\shell\open\command')
+        return [bool]($null -ne $key -and ([string]$key.GetValue('')) -match '^\s*"([^"]+)"' -and (Test-Path -LiteralPath $Matches[1] -PathType Leaf))
+    } catch { return $false } finally { if ($null -ne $key) { $key.Dispose() } }
+}
+$script:AmFetch={
+    param($Url)
+    $ErrorActionPreference='Stop'
+    [Net.ServicePointManager]::SecurityProtocol=[Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $request=[Net.HttpWebRequest]::Create($Url); $request.UserAgent='NebulaLauncher'; $request.Timeout=15000; $request.ReadWriteTimeout=15000
+    $response=$request.GetResponse(); $watch=[Diagnostics.Stopwatch]::StartNew()
+    try {
+        $in=$response.GetResponseStream(); $all=New-Object IO.MemoryStream; $buffer=New-Object byte[] 65536
+        while (($n=$in.Read($buffer,0,$buffer.Length)) -gt 0) { $all.Write($buffer,0,$n); if ($all.Length -gt 4MB -or $watch.Elapsed.TotalSeconds -gt 30) { throw 'Réponse trop longue.' } }
+        [Text.Encoding]::UTF8.GetString($all.ToArray())
+    } finally { $response.Dispose() }
+}
+function Start-AmList([switch]$Now) {
+    if ($null -ne $script:AmJob -or (-not $Now -and ((Get-Date) - $script:AmAskedAt).TotalSeconds -lt 60)) { return }
+    $script:AmAskedAt=Get-Date
+    $ps=[PowerShell]::Create(); [void]$ps.AddScript($script:AmFetch.ToString()).AddArgument($script:AmListUrl)
+    $script:AmJob=[pscustomobject]@{ Shell=$ps; Handle=$ps.BeginInvoke() }
+    $script:AmTimer=New-Object System.Windows.Threading.DispatcherTimer; $script:AmTimer.Interval=[TimeSpan]::FromMilliseconds(200)
+    $script:AmTimer.Add_Tick({
+        $job=$script:AmJob
+        if ($null -eq $job -or -not $job.Handle.IsCompleted) { return }
+        $script:AmTimer.Stop(); $script:AmJob=$null
+        try { $script:AmServers=@(Read-AmServers ([string]($job.Shell.EndInvoke($job.Handle) | Select-Object -First 1))); $script:AmLoaded=$true; $script:AmFailed=$false }
+        catch { $script:AmFailed=$true; Write-NebulaLog ('Liste des serveurs non chargée : ' + $_.Exception.Message) }
+        finally { $job.Shell.Dispose() }
+        if ($script:CurrentPage -eq 'servers') { Show-AmServers }
+    })
+    $script:AmTimer.Start()
+}
+# A server's own words, exactly as they are: Txt would translate them and change their capitals.
+function New-AmText([string]$Text,[double]$Size,[string]$Color,[string]$Weight='Normal') { $t=Txt '' $Size $Color $Weight; $t.Text=$Text; $t.TextTrimming='CharacterEllipsis'; return $t }
+function New-AmRow($Server,[bool]$Ready) {
+    $row=New-Object System.Windows.Controls.Border; $row.Padding=[System.Windows.Thickness]::new(0,14,0,14); $row.BorderBrush=[System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.Color]::FromArgb(26,255,255,255))
+    $g=New-Object System.Windows.Controls.Grid; $row.Child=$g
+    foreach ($w in @([System.Windows.GridLength]::new(92),[System.Windows.GridLength]::new(1,[System.Windows.GridUnitType]::Star),[System.Windows.GridLength]::Auto,[System.Windows.GridLength]::Auto)) { $c=New-Object System.Windows.Controls.ColumnDefinition; $c.Width=$w; [void]$g.ColumnDefinitions.Add($c) }
+    $seats=New-Object System.Windows.Controls.StackPanel; $seats.Orientation='Horizontal'; $seats.VerticalAlignment='Center'
+    $n=Txt-Display ([string]$Server.Players) 24 $(if ($Server.Players -gt 0) { '#F5F4FA' } else { '#A19FB0' }); $n.Margin=[System.Windows.Thickness]::new(0); [void]$seats.Children.Add($n)
+    if ($Server.Most -gt 0) { $m=Txt ('/ ' + $Server.Most) 12 '#A0ADBF'; $m.VerticalAlignment='Bottom'; $m.Margin=[System.Windows.Thickness]::new(5,0,0,4); [void]$seats.Children.Add($m) }
+    [void]$g.Children.Add($seats)
+    $words=New-Object System.Windows.Controls.StackPanel; $words.VerticalAlignment='Center'; [System.Windows.Controls.Grid]::SetColumn($words,1)
+    $name=New-AmText $Server.Name 15 '#F0F5F9' 'SemiBold'; $name.TextWrapping='NoWrap'; $name.Margin=[System.Windows.Thickness]::new(0); [void]$words.Children.Add($name)
+    if ($Server.Tags.Count -gt 0) { $tags=New-AmText ($Server.Tags -join '  ·  ') 11 '#B8A2FF'; $tags.TextWrapping='NoWrap'; $tags.Margin=[System.Windows.Thickness]::new(0,3,0,0); [void]$words.Children.Add($tags) }
+    if ($Server.About) { $about=New-AmText $Server.About 12 '#A0ADBF'; $about.MaxHeight=36; $about.Margin=[System.Windows.Thickness]::new(0,3,0,0); [void]$words.Children.Add($about) }
+    $say=New-AmText '' 12 '#A0ADBF' 'SemiBold'; $say.Margin=[System.Windows.Thickness]::new(0,5,0,0); $say.Visibility='Collapsed'; [void]$words.Children.Add($say)
+    [void]$g.Children.Add($words)
+    $marks=New-Object System.Windows.Controls.StackPanel; $marks.Orientation='Horizontal'; $marks.VerticalAlignment='Center'; $marks.Margin=[System.Windows.Thickness]::new(14,0,0,0); [System.Windows.Controls.Grid]::SetColumn($marks,2)
+    if ($Server.Closed) { $chip=New-Chip 'Liste blanche' '#FBBF24'; $chip.ToolTip=Get-UiTranslation 'Seuls les joueurs acceptés par ce serveur peuvent entrer.'; [void]$marks.Children.Add($chip) }
+    if ($Server.Full) { $chip=New-Chip 'Complet' '#EA7694'; $chip.Margin=[System.Windows.Thickness]::new(8,0,0,0); [void]$marks.Children.Add($chip) }
+    [void]$g.Children.Add($marks)
+    $id=$Server.Id; $called=$Server.Name
+    $click={ Join-AmServer $id $called $say }.GetNewClosure(); $join=Button 'Rejoindre' $click $true
+    $join.Margin=[System.Windows.Thickness]::new(16,0,2,4); $join.VerticalAlignment='Center'; $join.MinHeight=36; $join.IsEnabled=($Ready -and -not $Server.Full); [System.Windows.Controls.Grid]::SetColumn($join,3)
+    [System.Windows.Automation.AutomationProperties]::SetName($join,((Get-UiTranslation 'Rejoindre') + ' ' + $called)); [void]$g.Children.Add($join)
+    return $row
+}
+function Join-AmServer([string]$Id,[string]$Name,$Say) {
+    $Say.Visibility='Visible'
+    if (@(Get-GameProcess).Count -gt 0) { $Say.Foreground=Brush '#FBBF24'; $Say.Text=Get-UiTranslation 'Ferme le jeu avant de rejoindre un serveur.'; return }
+    if (-not (Test-AmInstalled)) { Show-AmServers; return }
+    Start-Process (Get-AmLink $Id) -ErrorAction Stop
+    $Say.Foreground=Brush '#4ADE80'; $Say.Text=Get-UiTranslation 'AmericasM s''ouvre et se connecte à ce serveur.'
+}
+# Only hides or shows rows already made, so typing stays quick.
+function Search-AmServers {
+    $ui=$script:AmUi; if ($null -eq $ui) { return }
+    $words=@((ConvertTo-SearchText $ui.Find.Text) -split '\s+' | Where-Object { $_ }); $shown=0
+    foreach ($row in $ui.Rows) {
+        $hit=$true; foreach ($w in $words) { if (-not $row[1].Contains($w)) { $hit=$false; break } }
+        $row[0].Visibility=$(if ($hit) { 'Visible' } else { 'Collapsed' })
+        if ($hit) { $row[0].BorderThickness=[System.Windows.Thickness]::new(0,$(if ($shown -gt 0) { 1 } else { 0 }),0,0); $shown++ }
+    }
+    $line=''
+    if ($shown -eq 0) {
+        if ($null -ne $script:AmJob -or $ui.Waiting.Count -gt 0) { $line='Chargement de la liste des serveurs…' }
+        elseif ($ui.Rows.Count -gt 0) { $line='Aucun serveur ne correspond à ta recherche.' }
+        elseif ($script:AmFailed) { $line='La liste n''a pas pu être chargée. Vérifie ta connexion, puis clique sur « Actualiser ».' }
+        else { $line='Aucun serveur n''est en ligne pour le moment.' }
+    }
+    $ui.Empty.Text=Get-UiTranslation $line; $ui.Empty.Visibility=$(if ($line) { 'Visible' } else { 'Collapsed' })
+}
+function Show-AmServers {
+    $ui=$script:AmUi; if ($null -eq $ui) { return }
+    $busy=$null -ne $script:AmJob; $ready=Test-AmInstalled
+    $ui.Notice.Visibility=$(if ($ready) { 'Collapsed' } else { 'Visible' })
+    $ui.Reload.IsEnabled=-not $busy
+    $ui.Count.Text=$(if ($busy -and -not $script:AmLoaded) { '' } elseif ($script:AmFailed -and $script:AmLoaded) { Get-UiTranslation 'La liste n''a pas pu être actualisée : voici la précédente.' } elseif ($script:AmLoaded) { (Get-UiTranslation 'Serveurs : {0}   ·   Joueurs en ligne : {1}') -f $script:AmServers.Count,[int]($script:AmServers | Measure-Object Players -Sum).Sum } else { '' })
+    # While a new list is on its way, the one on screen stays.
+    if (-not $busy -or $ui.Rows.Count -eq 0) {
+        $ui.List.Children.Clear(); $ui.Rows.Clear(); $ui.Ready=$ready; $ui.Waiting.Clear()
+        foreach ($server in $script:AmServers) { $ui.Waiting.Enqueue($server) }
+        Add-AmRows 16
+    }
+    Search-AmServers
+}
+# The first screen at once, the rest of a long list a few rows at a time, so the window never stands still.
+function Add-AmRows([int]$Count) {
+    $ui=$script:AmUi; if ($null -eq $ui) { return }
+    while ($Count-- -gt 0 -and $ui.Waiting.Count -gt 0) {
+        $server=$ui.Waiting.Dequeue(); $row=New-AmRow $server $ui.Ready; [void]$ui.List.Children.Add($row)
+        [void]$ui.Rows.Add(@($row,(ConvertTo-SearchText ($server.Name + ' ' + ($server.Tags -join ' ') + ' ' + $server.About))))
+    }
+    if ($ui.Waiting.Count -gt 0) { [void]$script:Window.Dispatcher.BeginInvoke([Action]{ Add-AmRows 5; Search-AmServers },[System.Windows.Threading.DispatcherPriority]::Background) }
+}
+function Page-Servers {
+    [void]$script:Stack.Children.Add((Header 'SERVEURS / AMERICASM' 'Joue avec les autres.' 'Les serveurs publics d''AmericasM, un multijoueur pour GTA VI. Choisis un serveur : AmericasM s''ouvre et s''y connecte.'))
+    $bar=New-Object System.Windows.Controls.DockPanel; $bar.Margin=[System.Windows.Thickness]::new(0,0,14,16)
+    $reload=Button 'Actualiser' { Start-AmList -Now; Show-AmServers }; $reload.MinHeight=36; $reload.Margin=[System.Windows.Thickness]::new(10,0,0,0); $reload.VerticalAlignment='Center'; [System.Windows.Controls.DockPanel]::SetDock($reload,'Right'); [void]$bar.Children.Add($reload)
+    $box=New-Object System.Windows.Controls.Grid; $box.Width=280; $box.VerticalAlignment='Center'; [System.Windows.Controls.DockPanel]::SetDock($box,'Right')
+    $find=New-Object System.Windows.Controls.TextBox; Set-RoundBox $find 17; $find.Height=36; $find.Padding=[System.Windows.Thickness]::new(12,0,12,0); $find.VerticalContentAlignment='Center'; $find.FontSize=13; $find.MaxLength=80
+    $find.Background=[System.Windows.Media.SolidColorBrush]::new($(if ($script:Liquid) { [System.Windows.Media.Color]::FromArgb(120,20,8,54) } else { Get-Surface 38 })); $find.Foreground=[System.Windows.Media.Brushes]::White; $find.CaretBrush=[System.Windows.Media.Brushes]::White; $find.BorderBrush=[System.Windows.Media.SolidColorBrush]::new((Get-Surface 90))
+    [System.Windows.Automation.AutomationProperties]::SetName($find,(Get-UiTranslation 'Chercher un nom, un tag ou une langue'))
+    $ghost=Txt 'Chercher un nom, un tag ou une langue' 13 '#9A9A9A'; $ghost.TextWrapping='NoWrap'; $ghost.IsHitTestVisible=$false; $ghost.VerticalAlignment='Center'; $ghost.Margin=[System.Windows.Thickness]::new(17,0,0,0); $find.Tag=$ghost
+    $find.Add_TextChanged({ param($s,$e) $s.Tag.Visibility=$(if ($s.Text) { 'Collapsed' } else { 'Visible' }); Search-AmServers })
+    [void]$box.Children.Add($find); [void]$box.Children.Add($ghost); [void]$bar.Children.Add($box)
+    $count=Txt '' 13 '#CBC9D6'; $count.VerticalAlignment='Center'; [void]$bar.Children.Add($count); [void]$script:Stack.Children.Add($bar)
+    $notice=Panel 18; $dock=New-Object System.Windows.Controls.DockPanel
+    $get=Button 'Obtenir AmericasM' { Start-Process $script:AmPageUrl -ErrorAction Stop } $true; $get.VerticalAlignment='Center'; $get.Margin=[System.Windows.Thickness]::new(20,0,2,4); [System.Windows.Controls.DockPanel]::SetDock($get,'Right'); [void]$dock.Children.Add($get)
+    $why=New-Object System.Windows.Controls.StackPanel; $why.VerticalAlignment='Center'; [void]$why.Children.Add((Txt 'AmericasM n''est pas installé' 15 '#F0F5F9' 'SemiBold'))
+    [void]$why.Children.Add((Txt 'C''est un programme à part, que Nebula ne télécharge pas : le bouton ouvre sa page de téléchargement. Une fois installé, clique sur « Actualiser ».' 12 '#A0ADBF')); [void]$dock.Children.Add($why)
+    $notice.Child=$dock; [void]$script:Stack.Children.Add($notice)
+    $card=Panel 20; $card.Padding=[System.Windows.Thickness]::new(22,6,20,6); $body=New-Object System.Windows.Controls.StackPanel; $list=New-Object System.Windows.Controls.StackPanel
+    $empty=Txt '' 13 '#CBC9D6'; $empty.Margin=[System.Windows.Thickness]::new(0,18,0,18); [void]$body.Children.Add($empty); [void]$body.Children.Add($list); $card.Child=$body; [void]$script:Stack.Children.Add($card)
+    $note=Txt 'AmericasM lance le jeu avec ses propres réglages : le moteur, les profils et les mods de Nebula n''y servent pas. La liste vient d''americasm.tech.' 12 '#95A6B8'; $note.Margin=[System.Windows.Thickness]::new(2,0,14,0); [void]$script:Stack.Children.Add($note)
+    $script:AmUi=[pscustomobject]@{ Count=$count; Find=$find; Reload=$reload; Notice=$notice; Empty=$empty; List=$list; Rows=(New-Object System.Collections.ArrayList); Waiting=(New-Object 'System.Collections.Generic.Queue[object]'); Ready=$false }
+    Start-AmList; Show-AmServers
+}
+
 function Get-SaveSummary([string]$DataDir) {
     $saves=Join-Path $DataDir '7952987A\saves'
     if (-not (Test-Path -LiteralPath $saves -PathType Container)) { return 'aucune sauvegarde' }
@@ -7304,7 +7503,7 @@ try {
         if ($eventArgs.ClickCount -eq 2) { Set-WindowSize $(if ($script:Window.WindowState -eq 'Maximized') { 'normal' } else { 'work' }); return }
         if ($script:Window.WindowState -ne 'Maximized' -and $eventArgs.LeftButton -eq [System.Windows.Input.MouseButtonState]::Pressed) { $script:Window.DragMove() }
     })
-    foreach($entry in @(@('home','Accueil'),@('graphics','Paramètres'),@('mods','Mods'),@('saves','Sauvegardes'),@('tools','Outils'))) {
+    foreach($entry in @(@('home','Accueil'),@('graphics','Paramètres'),@('mods','Mods'),@('servers','Serveurs'),@('saves','Sauvegardes'),@('tools','Outils'))) {
         $name=$entry[0]; $button=Button '' {}
         $navContent=New-Object System.Windows.Controls.Grid; $navContent.Height=56
         $navLabel=New-Object System.Windows.Controls.TextBlock; $navLabel.Text=(Get-UiTranslation $entry[1]); $navLabel.FontSize=14; $navLabel.VerticalAlignment='Center'
@@ -7321,6 +7520,7 @@ try {
     $script:Window.FindName('MinBtn').Template=$script:ModernButtonTemplate
     $script:Window.FindName('CloseBtn').Template=$script:ModernButtonTemplate
     $script:Window.FindName('MaxBtn').Template=$script:ModernButtonTemplate
+    $script:Window.Add_SizeChanged({ Update-NavFit })
     Set-Page 'graphics'
     Set-Page 'home'
     try { Initialize-LauncherState } catch { Write-NebulaLog ('État du launcher non affiché : ' + $_.Exception.Message) }
