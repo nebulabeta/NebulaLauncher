@@ -57,6 +57,7 @@ pub(crate) mod pacing;
 pub(crate) mod present_queue;
 #[allow(dead_code)]
 pub(crate) mod ramtrim;
+mod leaf_shadows;
 pub(crate) mod raw_shadows;
 #[allow(dead_code)]
 pub(crate) mod rrdecode;
@@ -132,6 +133,7 @@ pub mod descriptor;
 pub mod device;
 mod draw;
 mod drivercache;
+mod drivers_own;
 pub mod dxgi;
 pub mod fence;
 pub mod frame;

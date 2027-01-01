@@ -3294,6 +3294,8 @@ fn create(usage: HostUse) -> Result<Host, DeviceFailure> {
         let adapter = selected.cast::<IDXGIAdapter3>().ok();
         let nvidia = desc.VendorId == 0x10de;
         let amd = desc.VendorId == 0x1002;
+        // (Before the first queue: each has such memory of the driver's.)
+        crate::drivers_own::stays(amd, on_wine());
         let rdna2 = amd && larp_shader::emit::rdna2_device(desc.DeviceId);
         // Set these before any worker, heap probe, or translation cache key
         // is made (vodka-rdna 830c64b, 48f5910). The console DXGI shim

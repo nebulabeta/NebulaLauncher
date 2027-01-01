@@ -589,6 +589,11 @@ fn put(
 
 /// For a list that has no [`Tracker`]: `tex`, which is at home, goes to `COMMON` for work that takes it in no other layout, or (`open`: `false`) home again.
 pub(crate) fn lay_open(list: &ID3D12GraphicsCommandList7, tex: &Tex, open: bool) {
+    lay_open_part(list, tex, None, open);
+}
+
+/// As [`lay_open`], of the one part that is at home (none: of all). (From Mandy a880ded78, GPL-3.0-or-later.)
+pub(crate) fn lay_open_part(list: &ID3D12GraphicsCommandList7, tex: &Tex, part: Option<Range>, open: bool) {
     if !tex.near {
         return;
     }
@@ -598,7 +603,7 @@ pub(crate) fn lay_open(list: &ID3D12GraphicsCommandList7, tex: &Tex, open: bool)
         list,
         &Waits::default(),
         &mut globals,
-        &[barrier(windows::core::Interface::as_raw(&tex.resource) as usize, true, from, to, None)],
+        &[barrier(windows::core::Interface::as_raw(&tex.resource) as usize, true, from, to, part)],
         InPlace(true),
     );
 }

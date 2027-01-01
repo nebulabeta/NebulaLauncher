@@ -12,6 +12,7 @@ members = [
     "crates/larp-opus",
     "crates/larp-pe",
     "crates/larp-tracy",
+    "crates/title-fixes",
 ]
 
 [workspace.package]
@@ -42,6 +43,9 @@ larp-opus = { path = "crates/larp-opus" }
 larp-modman = { path = "../crates/larp-modman" }
 # What stands in the place it has at 16:9 on a wider picture; the classic version has it too.
 larp-wide = { path = "../crates/larp-wide" }
+# Functions of the title's done sooner and the repairs of its scripts; the classic version has them too.
+title-fixes = { path = "crates/title-fixes" }
+title-sooner = { path = "../crates/title-sooner" }
 
 
 # External crates

@@ -8,8 +8,9 @@
 //! With Windows' cache active, reading the driver's own file cost two seconds and 3.6 GB without speeding up pipeline loads. Where Windows keeps
 //! nothing, the driver's file may be the only cache of finished code. Keep it in that case, both when compiling and when playing.
 use std::collections::BTreeSet;
-use std::ffi::c_void;
+use std::ffi::{OsStr, c_void};
 use std::io::Read;
+use std::os::windows::ffi::OsStrExt;
 use std::os::windows::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
@@ -33,9 +34,10 @@ use crate::d3d::err;
 const WAKE: &[u8] = include_bytes!("../../shaders/wake.dxil");
 const WINDOWS: &str = r"D3DSCache\";
 const NVIDIA: &str = r"NVIDIA\DXCache\";
+const AMD: &str = r"AMD\DxcCache\";
 /// Where such files are, below the user's `AppData\Local`.
 /// The profile's redirected cache is for diagnostics only. Only [`of_program`] identifies files for deletion.
-const FOLDERS: [&str; 6] = [NVIDIA, WINDOWS, r"AMD\DxCache\", r"AMD\DxcCache\", r"Intel\ShaderCache\", r"larp\dxcache\"];
+const FOLDERS: [&str; 6] = [NVIDIA, WINDOWS, r"AMD\DxCache\", AMD, r"Intel\ShaderCache\", r"larp\dxcache\"];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum CachePolicy {
@@ -189,6 +191,29 @@ fn left_alone(nvidia: bool, asked: Option<&str>) -> Option<D3D12_BACKGROUND_PROC
     };
     let fixed = asked.as_deref() == Some("fixed");
     off.then_some(if fixed { D3D12_BACKGROUND_PROCESSING_MODE_DISABLE_PROFILING_BY_SYSTEM } else { D3D12_BACKGROUND_PROCESSING_MODE_DISABLE_BACKGROUND_WORK })
+}
+
+/// The bytes of [`thread`]'s stack, where `LARP_WORKER_STACK_MB` says this. None: as many as Rust gives any thread.
+fn stack_of(said: Option<&str>) -> Option<usize> {
+    match said.and_then(|v| v.trim().parse::<usize>().ok()) {
+        Some(0) => None,
+        Some(mib) => Some(mib.min(1024) << 20),
+        None => Some(64 << 20),
+    }
+}
+
+/// A thread of ours that pipelines are made on. The driver compiles on the stack of whoever asks it to, and the 2 MiB Rust gives a thread can be too few:
+/// NVIDIA's compiler was seen to go over them on an RTX 5080 (`0xc00000fd` in nvgpucomp64.dll), others report, and then refused all it was given. Of a
+/// larger one Windows only sets the addresses aside; memory goes to what is used of it. (origin: NOTICE.md) The usual engine's variable, with its meaning:
+/// `LARP_WORKER_STACK_MB=<n>`, `0`: Rust's own.
+pub(super) fn thread() -> std::thread::Builder {
+    static STACK: OnceLock<Option<usize>> = OnceLock::new();
+    let stack = *STACK.get_or_init(|| stack_of(std::env::var("LARP_WORKER_STACK_MB").ok().as_deref()));
+    let thread = std::thread::Builder::new();
+    match stack {
+        Some(bytes) => thread.stack_size(bytes),
+        None => thread,
+    }
 }
 
 /// Tells the driver that nothing it has found out about the programs while they ran is of use any more. By that it compiles some of them again, on two
@@ -442,6 +467,56 @@ impl Place {
     }
 }
 
+/// The files AMD's driver keeps the finished code of programs with one name in. What [`super::compiled`] keeps on its cards is less than a KiB for each
+/// pipeline (2 MiB for 3,072 of them in the log of an RX 7600, driver 32.0.32031.5009; NVIDIA's have 32 KiB each): without these files the driver
+/// compiles each of them whole again.
+///
+/// They are only looked at, in the listing of their folder: nothing here opens, writes, renames or deletes one.
+/// From `driver_held.rs` and `driver_cache.rs` of EngineHook (GPL-3.0-or-later).
+pub(super) struct Amds {
+    folder: PathBuf,
+    /// What their names begin with, up to the first dot: for the name as the program was started, and in small letters.
+    numbers: [String; 2],
+}
+
+impl Amds {
+    /// Those of this program, where the renderer's card is one of AMD's. `LARP_PC_DRIVER_EPOCH=0`: nobody asks for them.
+    pub(super) fn here() -> Option<Amds> {
+        if super::card::radeon().is_none() || !super::dlss_inputs::says("LARP_PC_DRIVER_EPOCH") {
+            return None;
+        }
+        Some(Self::of(&local()?, std::env::current_exe().ok()?.file_name()?))
+    }
+
+    pub(super) fn of(local: &Path, program: &OsStr) -> Amds {
+        Amds { folder: local.join(AMD), numbers: [program, &program.to_ascii_lowercase()].map(|name| format!("{:08x}", Self::number(name))) }
+    }
+
+    /// FNV-1a over the name's UTF-16. (EngineHook has it for the name a program tells AMD's library. For one that tells none it is the name of its file,
+    /// without the folder: `34b286d2` in the log above is `tequila.exe`.)
+    fn number(program: &OsStr) -> u32 {
+        program.encode_wide().flat_map(u16::to_le_bytes).fold(0x811c_9dc5, |n, byte| (n ^ u32::from(byte)).wrapping_mul(0x0100_0193))
+    }
+
+    /// When each of them was made. (Without the folder there are none.)
+    pub(super) fn made(&self) -> std::io::Result<Vec<SystemTime>> {
+        let all = match std::fs::read_dir(&self.folder) {
+            Err(why) if why.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+            all => all?,
+        };
+        let mut made = Vec::new();
+        for file in all {
+            let file = file?;
+            let name = file.file_name();
+            let first = name.as_encoded_bytes().split(|&b| b == b'.').next().unwrap_or_default();
+            if self.numbers.iter().any(|number| first.eq_ignore_ascii_case(number.as_bytes())) {
+                made.push(file.metadata()?.created()?);
+            }
+        }
+        Ok(made)
+    }
+}
+
 /// The time the threads of this process took that the driver compiles on with behind everybody.
 pub(super) fn behind() -> Duration {
     let of = |id| {
@@ -630,6 +705,19 @@ mod tests {
             let windows = probe_if(policy, enabled, || panic!("unexpected probe for {policy:?}"));
             assert_eq!(should_disable(policy, windows), policy == Disable);
         }
+    }
+
+    #[test]
+    fn a_thread_that_makes_pipelines_has_a_large_stack() {
+        assert_eq!([None, Some("much"), Some("0"), Some(" 8 "), Some("4096")].map(stack_of), [Some(64 << 20), Some(64 << 20), None, Some(8 << 20), Some(1 << 30)]);
+        let room = || {
+            let (mut low, mut high) = (0, 0);
+            // SAFETY: a plain question about this thread, with two numbers for the answer.
+            unsafe { windows::Win32::System::Threading::GetCurrentThreadStackLimits(&mut low, &mut high) };
+            high - low
+        };
+        let has = thread().spawn(room).unwrap().join().unwrap();
+        assert!(has >= 64 << 20, "{has:#x}");
     }
 
     #[test]
@@ -864,6 +952,63 @@ mod tests {
         // A place with no file is left alone at once.
         Place { name: "0000".into(), made: 0, bytes: 0 }.stay_near(&mut |_| panic!("there is nothing to read"));
         let _ = std::fs::remove_dir_all(&local);
+    }
+
+    #[test]
+    fn amds_files_are_known_by_the_programs_name_and_only_looked_at() {
+        let number = |name: &str| format!("{:08x}", Amds::number(OsStr::new(name)));
+        assert_eq!(number("tequila.exe"), "34b286d2", "an RX 7600's, from a player's log");
+        assert_eq!(number("EngineHook"), "565e3a98", "EngineHook's own");
+        let local = crate::render::compiled::tests::folder("amds");
+        let _ = std::fs::remove_dir_all(&local);
+        let (folder, amds) = (local.join(AMD), Amds::of(&local, OsStr::new("Tequila.exe")));
+        assert_eq!(amds.made().unwrap(), [], "no such folder, as on every other card");
+        std::fs::create_dir_all(&folder).unwrap();
+        assert_eq!(amds.made().unwrap(), []);
+        let other = number("Tequila.exe");
+        let ours = [
+            "34b286d2.baa89345.71efbc0e.f38ae44d.0.parc".to_owned(), "34B286D2.baa89345.a4a986a3.f38ae44d.1.PARC".to_owned(),
+            format!("{other}.baa89345.71efbc0e.f38ae44d.0.parc"),
+        ];
+        let others = ["565e3a98.a.0.parc", "34b286d20.a.0.parc", "a.34b286d2.0.parc", "settings"].map(str::to_owned);
+        ours.iter().chain(&others).for_each(|name| std::fs::write(folder.join(name), name).unwrap());
+        assert_eq!(amds.made().unwrap().len(), ours.len());
+        assert_eq!(Amds::of(&local, OsStr::new("darner.exe")).made().unwrap(), []);
+        for name in ours.iter().chain(&others) {
+            assert_eq!(std::fs::read(folder.join(name)).unwrap(), name.as_bytes());
+        }
+        assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 7);
+        // Something else in the folder's place: that says nothing of the files.
+        std::fs::remove_dir_all(&folder).unwrap();
+        std::fs::write(local.join(r"AMD\DxcCache"), "no folder").unwrap();
+        assert!(amds.made().is_err());
+        std::fs::remove_dir_all(&local).unwrap();
+    }
+
+    #[test]
+    fn amds_files_are_asked_for_on_amds_cards_alone_and_not_with_the_switch_off() {
+        use crate::render::card::{Radeon, TEST_RADEON};
+        // The environment is this test's alone in a process of its own.
+        const CHILD: &str = "TEQUILA_TEST_DRIVER_EPOCH";
+        const SWITCH: &str = "LARP_PC_DRIVER_EPOCH";
+        if std::env::var_os(CHILD).is_none() {
+            let name = "render::driver::tests::amds_files_are_asked_for_on_amds_cards_alone_and_not_with_the_switch_off";
+            for value in [None, Some("1"), Some("0"), Some("off")] {
+                let mut child = std::process::Command::new(std::env::current_exe().unwrap());
+                child.args(["--exact", name, "--test-threads=1"]).env(CHILD, "1").env_remove(SWITCH);
+                if let Some(value) = value {
+                    child.env(SWITCH, value);
+                }
+                let result = child.output().unwrap();
+                assert!(result.status.success() && String::from_utf8_lossy(&result.stdout).contains("1 passed"), "{value:?}: {result:?}");
+            }
+            return;
+        }
+        let on = !std::env::var(SWITCH).is_ok_and(|v| ["0", "off"].contains(&&*v));
+        assert!(Amds::here().is_none(), "no card, or another maker's");
+        TEST_RADEON.set(Some(Radeon::Later));
+        assert_eq!(Amds::here().is_some(), on);
+        TEST_RADEON.set(None);
     }
 
     #[test]

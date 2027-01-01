@@ -50,6 +50,7 @@ use crate::hostmem::Pool;
 
 pub(crate) mod commit;
 pub(crate) mod placeline;
+mod reserve;
 pub(crate) mod trim;
 
 /// Extra space for frame generation allocations outside the current DXGI usage.
@@ -303,13 +304,27 @@ static LOOK: Mutex<Look> = Mutex::new(Look {
     first_load: FirstLoad::NEW,
 });
 
+/// Whether a card with `physical` bytes of its own is small: 8 GB and below. Not known (0): not small.
+fn small_card(physical: u64) -> bool {
+    physical != 0 && physical < 9_000 << 20
+}
+
 /// The look of this frame: the figures, the streamed textures' and copies'
 /// heaps' bytes at it, plus copies admitted since. Ask the system on the
 /// first call of a frame and after [`HELD`] where none begins.
 fn look() -> Look {
     let mut l = LOOK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let before = l.id;
     refresh_look(&mut l);
-    *l
+    let looked = *l;
+    drop(l);
+    // (Outside the lock: another reader of the figures does not wait for Windows' answer.)
+    if looked.id != before
+        && let (Some(f), Some(host)) = (pressure_figures(looked.figures), crate::host::host())
+    {
+        reserve::look(host, f.budget);
+    }
+    looked
 }
 
 fn refresh_look(l: &mut Look) {

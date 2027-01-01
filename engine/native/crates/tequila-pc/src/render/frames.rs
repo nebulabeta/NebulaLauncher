@@ -79,8 +79,28 @@ pub(crate) fn most() -> Option<u32> {
     if super::idle::rests() {
         return Some(super::idle::RATE);
     }
-    let said = Some(MOST.load(Relaxed)).filter(|&n| n > 0);
-    [said, caps::shown(), caps::behind()].into_iter().flatten().min()
+    [asked(), caps::shown(), caps::behind()].into_iter().flatten().min()
+}
+
+/// The player's own limit, if there is one.
+fn asked() -> Option<u32> {
+    let most = Some(MOST.load(Relaxed)).filter(|&n| n > 0)?;
+    // (What is made to each frame is asked first: without any the menu is nothing special.)
+    let made = super::generate::wanted().unwrap_or(0);
+    Some(if made > 0 && tequila_input::paused() { in_menu(most, made) } else { most })
+}
+
+/// The limit while the game is paused, of one that has `made` pictures to each frame in the world. No generator makes any of a menu, so a low limit
+/// is all one sees there: it may have as many frames as are shown in the world, though not more than [`SMOOTH`] for that. (Darner cb407e52, GPL-3.0.)
+fn in_menu(most: u32, made: u32) -> u32 {
+    const SMOOTH: u32 = 60;
+    most.max(most.saturating_mul(made + 1).min(SMOOTH))
+}
+
+#[cfg(test)]
+#[test]
+fn a_menu_has_as_many_frames_as_the_world_shows() {
+    assert_eq!([(20, 1), (20, 2), (30, 1), (40, 1), (40, 3), (90, 1), (20, 0)].map(|(most, made)| in_menu(most, made)), [40, 60, 60, 60, 60, 90, 20]);
 }
 
 /// Limits from Tequila's `crates/larp-gpu/src/pacing.rs` (GPL-3.0-or-later). Both are off unless somebody asks.
@@ -158,13 +178,18 @@ mod caps {
         (!in_front()).then_some(asked)
     }
 
-    fn in_front() -> bool {
+    pub(super) fn in_front() -> bool {
         use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
         let mut of = 0;
         // SAFETY: plain questions.
         unsafe { GetWindowThreadProcessId(GetForegroundWindow(), Some(&mut of)) };
         of == std::process::id()
     }
+}
+
+/// Whether this program's window is the one in front.
+pub(crate) fn in_front() -> bool {
+    caps::in_front()
 }
 
 /// All draws since the start, up to the frame that ended last.
@@ -245,7 +270,7 @@ pub(crate) fn loading(phase: &str) {
 }
 
 /// How many the window has shown.
-pub(super) fn so_far() -> u64 {
+pub(crate) fn so_far() -> u64 {
     SHOWN.all.load(Relaxed)
 }
 
@@ -378,6 +403,11 @@ pub fn with_generated() -> Option<u32> {
 /// How long one takes lately (nought: nobody knows yet).
 pub(super) fn usual() -> Duration {
     SHOWN.usual()
+}
+
+/// How long the last presented frame took (zero before two frames have been shown).
+pub(super) fn last() -> Duration {
+    SHOWN.back().next().map_or(Duration::ZERO, |us| Duration::from_micros(u64::from(us)))
 }
 
 /// It shows another one.

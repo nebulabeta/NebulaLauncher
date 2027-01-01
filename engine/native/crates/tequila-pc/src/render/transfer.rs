@@ -17,7 +17,7 @@ use super::super::files;
 use super::super::layouts::{Layout, Range};
 use super::super::resources::{self, What};
 use super::super::{rings, shelf};
-use super::super::textures::{Rows, Shape, Tex};
+use super::super::textures::{GRAPHICS, Rows, Shape, Tex, UNORDERED};
 use super::*;
 
 /// Memory the processor puts the bytes of its own copies into: pieces that go round.
@@ -565,7 +565,8 @@ impl Recorder {
     }
 
     /// Rows of a texture of ours into the title's memory at `address`: the card's copy, once the memory is shown to it.
-    /// (`shown`: whether it is.)
+    /// (`shown`: whether it is.) An AMD card keeps what it drew packed where that rests, and the processor reads plain rows: the phone's photos came
+    /// out near black, in a fine grid, on an RX 7600. So the part is laid open for the copy, which unpacks it. (From Mandy a880ded78.)
     fn rows_to(&self, list: &ID3D12GraphicsCommandList7, t: &Tex, part: u32, rows: Rows, shown: Result<bool, String>, late: Option<&mut Open>) -> Result<(), String> {
         let (r, Rows { address, bytes, footprint }) = (self.shared(), rows);
         match shown {
@@ -580,6 +581,8 @@ impl Recorder {
         let to = |resource: &ID3D12Resource, at| Spot { resource, rows: Some(D3D12_PLACED_SUBRESOURCE_FOOTPRINT { Offset: at, Footprint: footprint }), part: 0 }.api();
         let from = Spot { resource: &t.resource, rows: None, part };
         r.buffers.invalidate(address, bytes);
+        let one = Some(Range::one(part, t.title.mips.max(1), t.title.slices()));
+        super::super::layouts::lay_open_part(list, t, one, true);
         let by_the_shelf = late.and_then(|late| Some((late, r.shelf.take(&r.device, bytes)?)));
         if let Some((late, (room, shelf, there))) = by_the_shelf {
             let (mut rows, mut row) = (0, 0);
@@ -596,6 +599,7 @@ impl Recorder {
             // SAFETY: a texture at home, rows inside a live buffer over the title's memory.
             unsafe { list.CopyTextureRegion(&to(buffer, at), 0, 0, 0, &from.api(), None) };
         }
+        super::super::layouts::lay_open_part(list, t, one, false);
         if super::super::textures::rows_watched() {
             tracing::info!("PC renderer: rows: frame {} tex{} {}x{} format {} at {address:#x}, {bytes} bytes", r.space.frames(), t.id, t.title.width, t.title.height, t.title.format);
         }
@@ -791,7 +795,7 @@ impl Recorder {
             self.r.why_of(why.split(':').next().unwrap_or(&why), || format!("{why}: {:?} at {:#x}", t.title, p.rows.address));
             return false;
         }
-        self.r.textures.brought(t);
+        self.r.textures.brought(t, if self.compute_queue { COMPUTE } else { GRAPHICS });
         if overtaken {
             self.r.shelf.twice.fetch_add(1, Relaxed);
             self.r.textures.once_more(t);
@@ -1011,6 +1015,10 @@ impl Recorder {
         // SAFETY: the caller's.
         unsafe {
             let from_side = self.side(get(from + end::OBJECT), Use::Read)?;
+            // Shaders writing into this texture may not have a preceding engine barrier (see `waits_for_blocks`).
+            if matches!(&from_side, Side::Ours(t) if t.title.flags & UNORDERED != 0) {
+                self.tracker.memory();
+            }
             let (n_to, n_from) = (get::<u32>(to + end::PART), get::<u32>(from + end::PART));
             let all = n_to == u32::MAX || n_from == u32::MAX;
             let usage = match &from_side {
@@ -1078,8 +1086,21 @@ impl Recorder {
             if matches!(to_side, Side::Rows(..)) {
                 self.release_for_write(Some(&list));
             }
+            // (Rows of the processor's: see [`Self::rows_to`].)
+            let packed = match &from_side {
+                Side::Ours(t) if t.near && matches!(to_side, Side::Rows(..)) => Some(t),
+                _ => None,
+            };
             for (a, b) in &spots {
+                // (A texture's spot names its part.)
+                let packed = packed.map(|t| (t, Some(Range::one(b.Anonymous.SubresourceIndex, t.title.mips.max(1), t.title.slices()))));
+                if let Some((t, one)) = packed {
+                    super::super::layouts::lay_open_part(&list, t, one, true);
+                }
                 list.CopyTextureRegion(a, x, y, 0, b, cut.as_ref().map(std::ptr::from_ref));
+                if let Some((t, one)) = packed {
+                    super::super::layouts::lay_open_part(&list, t, one, false);
+                }
             }
             if reuse {
                 give_back(&SPOTS, spots);

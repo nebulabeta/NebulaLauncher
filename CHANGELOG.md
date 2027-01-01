@@ -1,5 +1,17 @@
 # Notes de version
 
+## 1.52.0 — Nebula Engine 2.0
+
+- **Processeur :** une partie des calculs du jeu (courbes, animations, objets cachés ou visibles) est refaite en plus rapide, avec le même résultat au bit près. Mesuré fonction par fonction, pas en FPS.
+- **Moins de plantages :** 43 endroits où le jeu pouvait planter sont protégés, contre 29 avant, et la version native en profite aussi.
+- **Scripts du jeu :** six erreurs sont corrigées (ordres donnés à la mauvaise personne, répliques muettes, touches sans effet dans un mini-jeu).
+- **Cartes de 8 Go et moins :** la mémoire de la carte est mieux gardée pour le jeu.
+- **AMD :** la mémoire du pilote reste sur la carte quand elle est pleine, et les photos du téléphone ne devraient plus sortir presque noires (pas vérifié sur une carte AMD).
+- **PC avec 16 Go de RAM :** la version native garde deux fois plus de shaders prêts.
+- **Au premier lancement :** 287 programmes graphiques sur 19 091 sont refaits en classique quand on vient de la 1.12 ; les autres sont gardés. En natif, la préparation est refaite une fois, avec ton propre jeu.
+- **À savoir :** cette version a passé nos essais automatiques, mais elle n'a été ni jouée ni mesurée en jeu. Aucun gain de FPS n'est annoncé.
+- **Au moindre souci :** le bouton « Revenir à la version » de l'accueil remet le moteur que tu avais avant.
+
 ## 1.51.0 — Verre liquide, et Nebula Engine Beta 1.12.1
 
 - **Nouveau look « verre liquide » :** panneaux transparents, bords qui s'éclairent sous la souris, lumières et vagues lentes derrière les pages, boutons plus souples. Les animations se coupent toujours dans Outils.

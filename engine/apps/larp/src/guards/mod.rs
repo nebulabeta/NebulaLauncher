@@ -80,6 +80,6 @@ mod tests {
             larp_hle::repairguard::install(build, base);
         }
         println!("=== repairs");
-        title_fixes::install(build, base);
+        title_fixes::install(build, base, &[]);
     }
 }

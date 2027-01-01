@@ -62,13 +62,17 @@ const RECORD: usize = 32;
 /// again. A list is taken only with the translator [`crate::earlier`] knows,
 /// and of it only pipelines of programs both releases make alike; whoever
 /// changes how a host pipeline is described must empty this.
-const EARLIER: [&str; 3] = [
+const EARLIER: [(&str, bool); 5] = [
+    // Nebula Engine Beta 1.12.1 (`true`: [`crate::earlier`]'s recent ones)
+    ("411c160d6dff2009fdd4caaa6cc45844d0a81a2382a4cdce16b7bee0c36408e8", true),
+    // Nebula Engine Beta 1.12.0
+    ("77e46205f340cd48b61d6a7328a99c4ec57f179d0f48287108653ece55033bbe", true),
     // Nebula Engine Beta 1.11.0
-    "9da964f2307e81dba83182a8da1f72b712c7f0797d5710719c360b4852cf6fad",
+    ("9da964f2307e81dba83182a8da1f72b712c7f0797d5710719c360b4852cf6fad", false),
     // Nebula Engine Beta 1.10.0
-    "9ee70a0a34235e2e619d487dd5c54ee4e1aea60aa3d381b0db95205d525fc68d",
+    ("9ee70a0a34235e2e619d487dd5c54ee4e1aea60aa3d381b0db95205d525fc68d", false),
     // Nebula Engine Beta 1.8.0
-    "0e9f6cdd16b63e450491d815015f47f19ef810f7c66095b3d5b18e7037303fa8",
+    ("0e9f6cdd16b63e450491d815015f47f19ef810f7c66095b3d5b18e7037303fa8", false),
 ];
 
 /// Variables of these names change nothing a blob's name follows from:
@@ -265,6 +269,11 @@ const RUNTIME_ONLY: &[&str] = &[
     "LARP_DS_TRIGGER_RUMBLE",
     "LARP_DS_HAPTICS",
     "LARP_DS_BT_WAIT_OPT",
+    "LARP_IMPULSE_TRIGGERS",
+    "LARP_IMPULSE_WHEELS",
+    "LARP_IMPULSE_GAIN",
+    "LARP_IMPULSE_TEST",
+    "LARP_IMPULSE_COMFORT",
     "LARP_DS_LIGHTBAR",
     "LARP_DS_TOUCHPAD",
     "LARP_DS_SDL",
@@ -1063,7 +1072,7 @@ pub(crate) fn load() {
     let began = std::time::Instant::now();
     let Some(parts) = parts_now(dir) else { return };
     let (loaded, mut found) = load_from(dir, parts.identity(), mode);
-    if state(&loaded).entries.is_empty() && crate::earlier::same() && take_over(&loaded, dir, &parts, &super::make::kept_keys()) {
+    if state(&loaded).entries.is_empty() && crate::earlier::same() && take_over(&loaded, dir, &parts, super::make::kept_keys) {
         found = "taken over from an earlier release";
     }
     let count = state(&loaded).entries.len();
@@ -1123,16 +1132,17 @@ fn load_from(dir: &Path, identity: [u8; IDENTITY], mode: Mode) -> (Loaded, &'sta
 /// `dir` for this same configuration, as far as `kept` has its pipelines;
 /// whether it had one. The earlier file
 /// stays as it is, for who goes back to that release.
-fn take_over(loaded: &Loaded, dir: &Path, parts: &Parts, kept: &std::collections::HashSet<[u8; 16]>) -> bool {
+fn take_over(loaded: &Loaded, dir: &Path, parts: &Parts, kept: impl Fn(bool) -> std::collections::HashSet<[u8; 16]>) -> bool {
     let packs = crate::earlier::REPLACEMENTS.iter().filter_map(|r| blake3::Hash::from_hex(r).ok()).map(|r| *r.as_bytes());
     let packs: Vec<[u8; 32]> = packs.chain([parts.replacements]).collect();
-    let releases = EARLIER.iter().filter_map(|exe| blake3::Hash::from_hex(exe).ok());
-    for (exe, replacements) in releases.flat_map(|exe| packs.iter().map(move |&r| (exe, r))) {
+    let releases = EARLIER.iter().filter_map(|&(exe, recent)| Some((blake3::Hash::from_hex(exe).ok()?, recent)));
+    for ((exe, recent), replacements) in releases.flat_map(|exe| packs.iter().map(move |&r| (exe, r))) {
         let identity = Parts { exe: *exe.as_bytes(), replacements, ..parts.clone() }.identity();
         let Some(mut entries) = std::fs::read(manifest_path(dir, &identity)).ok().and_then(|b| decode(&b, &identity)) else {
             continue;
         };
         let all = entries.len();
+        let kept = kept(recent);
         entries.retain(|key, _| kept.contains(key));
         if entries.is_empty() {
             continue;
@@ -1724,6 +1734,7 @@ mod tests {
             "LARP_HDR_PAPER_WHITE", "LARP_HDR_MAX_NITS", "LARP_HDR_REFRESH",
             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_HUD_PLACEMENT", "LARP_PERF_MINI", "LARP_PANEL_CORNER", "LARP_PANEL_SMALL_DETAIL", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+            "LARP_IMPULSE_TRIGGERS", "LARP_IMPULSE_WHEELS", "LARP_IMPULSE_GAIN", "LARP_IMPULSE_TEST", "LARP_IMPULSE_COMFORT",
             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR", "LARP_DS_BT_WAIT_OPT",
             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_DSTORAGE_PRIORITY",
             "LARP_SUBRENDER_WORKERS", "LARP_ADAPTIVE_MIP_LIMITS",
@@ -1820,7 +1831,7 @@ mod tests {
             "LARP_SWAP_BUFFERS_UNKNOWN", "LARP_FLIP_REBASE_UNKNOWN",
             "LARP_XMEM_LAZY_COMMIT_UNKNOWN", "LARP_ALLOCATOR_RETIRE_UNKNOWN",
             "LARP_MFG_UNLOCKER", "LARP_RT", "LARP_AMD_GLASS_PREPASS", "VKD3D_CONFIG",
-            "LARP_SHADER_REPLACE_SKIP", crate::pipeline::PROMOTED_CBV_BOUNDS_ENV, "LARP_MESH_TRIM",
+            "LARP_SHADER_REPLACE_SKIP", crate::pipeline::PROMOTED_CBV_BOUNDS_ENV, "LARP_MESH_TRIM", "LARP_MESH_PACK",
             "LARP_SHADER_REPLACE_SKIP", "LARP_STEADY_SHADOW_EDGES", crate::pipeline::PROMOTED_CBV_BOUNDS_ENV,
         ] {
             assert!(with(key).is_none(), "{key} must stay in the identity");
@@ -1889,7 +1900,7 @@ mod tests {
     #[test]
     fn a_new_release_takes_over_the_list_of_the_one_before() -> io::Result<()> {
         let dir = fixture("earlier")?;
-        let old = Parts { exe: *blake3::Hash::from_hex(EARLIER[0]).unwrap().as_bytes(), ..parts() };
+        let old = Parts { exe: *blake3::Hash::from_hex(EARLIER[0].0).unwrap().as_bytes(), ..parts() };
         let (before, _) = load_from(&dir, old.identity(), Mode::On);
         *state(&before) = State { entries: Entries::from([(name(1), name(2)), (name(3), name(4))]), dirty: true };
         assert_eq!(flush_loaded(&before).unwrap()?, 2);
@@ -1899,12 +1910,12 @@ mod tests {
 
         // Nothing alike, or another configuration, takes nothing.
         let (loaded, _) = load_from(&dir, parts().identity(), Mode::On);
-        assert!(!take_over(&loaded, &dir, &parts(), &Default::default()));
+        assert!(!take_over(&loaded, &dir, &parts(), |_| Default::default()));
         let other = Parts { driver: [9; 16], ..parts() };
-        assert!(!take_over(&loaded, &dir, &other, &alike));
+        assert!(!take_over(&loaded, &dir, &other, |_| alike.clone()));
         assert!(state(&loaded).entries.is_empty());
 
-        assert!(take_over(&loaded, &dir, &parts(), &alike));
+        assert!(take_over(&loaded, &dir, &parts(), |recent| if recent { alike.clone() } else { Default::default() }));
         assert_eq!(flush_loaded(&loaded).unwrap()?, 1);
         let (again, found) = load_from(&dir, parts().identity(), Mode::On);
         assert_eq!((state(&again).entries.get(&name(1)).copied(), found), (Some(name(2)), "current"));
@@ -1914,7 +1925,7 @@ mod tests {
 
     #[test]
     fn the_earlier_releases_are_named_by_their_whole_hash() {
-        assert!(EARLIER.iter().all(|exe| blake3::Hash::from_hex(exe).is_ok()));
+        assert!(EARLIER.iter().all(|(exe, _)| blake3::Hash::from_hex(exe).is_ok()));
     }
 
     #[test]

@@ -405,8 +405,8 @@ struct BuildState {
     settings: EffectiveSettings,
     /// [`source_stamp`]: the `build` part of every [`cache_key`].
     source: [u8; 32],
-    /// The same with the sources of the release before, for the programs it made alike ([`crate::earlier`]).
-    earlier: std::sync::OnceLock<[u8; 32]>,
+    /// The same with the sources of earlier releases, for the programs they made alike ([`crate::earlier`]).
+    earlier: [std::sync::OnceLock<[u8; 32]>; 2],
 }
 
 impl BuildState {
@@ -418,7 +418,7 @@ impl BuildState {
     /// What `container`'s translation goes under.
     fn source_of(&self, container: &[u8]) -> &[u8; 32] {
         match crate::earlier::sources_of(container) {
-            Some(sources) => self.earlier.get_or_init(|| source_stamp(sources, &self.settings, self.warp)),
+            Some((sources, release)) => self.earlier[release as usize].get_or_init(|| source_stamp(sources, &self.settings, self.warp)),
             None => &self.source,
         }
     }
@@ -459,7 +459,7 @@ fn build() -> Arc<BuildState> {
     let state = Arc::new(BuildState {
         warp,
         source: source_stamp(sources_digest(), &settings, warp),
-        earlier: std::sync::OnceLock::new(),
+        earlier: Default::default(),
         settings,
     });
     let mut slot = STATE.write().unwrap_or_else(PoisonError::into_inner);

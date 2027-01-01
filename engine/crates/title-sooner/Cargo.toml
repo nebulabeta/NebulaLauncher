@@ -1,0 +1,20 @@
+[package]
+name = "title-sooner"
+description = "Functions of the title's that take much of its processor time, done sooner with the same outcome, and repairs of its scripts."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Both versions link it, each with a loader of its own (`Loader` in `src/lib.rs`): no crate of either is used here.
+[dependencies]
+blake3.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+larp-loader.workspace = true
+windows-sys = { workspace = true, features = ["Win32_System_Memory"] }
+
+[lints]
+workspace = true

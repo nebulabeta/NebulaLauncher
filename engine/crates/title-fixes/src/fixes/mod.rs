@@ -40,12 +40,13 @@ pub const BUILD: &str = "b99f876b74d4a77f03af5f878223b27bd647b5c35a79d5decd9f716
 
 /// Puts the fixes in their places in the program mapped at `base`, whose file has the BLAKE3 `blake3_hex`; none in another build. Last of all that
 /// changes the program, before any of its code runs.
-pub fn install(blake3_hex: &str, base: usize) {
+/// `mine`: what the renderer that calls has of its own in those places, by name: those are left out.
+pub fn install(blake3_hex: &str, base: usize, mine: &[&str]) {
     if blake3_hex != BUILD {
         tracing::warn!("the fixes in the game's own code are for build 1.0.2.1: none is placed in this one");
         return;
     }
-    let fixes: Vec<(&str, fn(&str, usize))> = vec![
+    let mut fixes: Vec<(&str, fn(&str, usize))> = vec![
         ("job_room", job_room::install),
         ("in_place", in_place::install),
         ("known_faults", known_faults::install),
@@ -67,6 +68,7 @@ pub fn install(blake3_hex: &str, base: usize) {
         ("sound_effects", sound_effects::install),
         ("loading", loading::install),
     ];
+    fixes.retain(|(name, _)| !mine.contains(name));
     for (_, install) in &fixes {
         install(blake3_hex, base);
     }

@@ -164,7 +164,7 @@ dependencies = [
 
 [[package]]
 name = "larp-modman"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "larp-opus"
@@ -192,7 +192,7 @@ dependencies = [
 
 [[package]]
 name = "larp-wide"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "windows-sys",
 ]
@@ -461,7 +461,7 @@ dependencies = [
 
 [[package]]
 name = "tequila-overlay"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "smallvec",
  "tracing",
@@ -490,6 +490,8 @@ dependencies = [
  "tequila-jobs",
  "tequila-overlay",
  "tequila-sound",
+ "title-fixes",
+ "title-sooner",
  "tracing",
  "windows",
  "windows-sys",
@@ -536,6 +538,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ad99c4c6d32803332c548b1af0540b357b3f5fc0be8f6c6bfe8b2e6ae784070"
 dependencies = [
  "cfg-if",
+]
+
+[[package]]
+name = "title-fixes"
+version = "0.1.0"
+dependencies = [
+ "iced-x86",
+ "larp-loader",
+ "title-sooner",
+ "tracing",
+ "windows-sys",
+]
+
+[[package]]
+name = "title-sooner"
+version = "1.1.0"
+dependencies = [
+ "blake3",
+ "tracing",
 ]
 
 [[package]]

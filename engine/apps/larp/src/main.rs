@@ -5,11 +5,13 @@
 
 mod agility;
 mod audio_cmd_ring;
+mod buffer_deadline;
 mod census;
 mod copyback;
 mod csm_tuning;
 mod cull_area;
 mod fast_sim;
+mod drawn_beside;
 mod guards;
 mod first_person_fov;
 mod hair;
@@ -17,20 +19,25 @@ mod heap_events;
 mod hooks;
 mod inspect;
 mod jobpool;
+mod long_noise;
 mod mips;
 mod mods;
 mod direct;
 mod native;
 mod photo_flash;
+mod patch_pair;
 mod pieces;
 mod poolfix;
 mod poolfull;
 mod rain;
+#[cfg(test)]
+mod real;
 #[cfg_attr(not(test), allow(dead_code))] // Pool constants and refusal counters used by the stub tests.
 mod record_room;
 mod run;
 mod shader;
 mod sites;
+mod street_lamps;
 mod subrender;
 mod thread_policy;
 mod title_opt;
@@ -39,6 +46,7 @@ mod tree_keys;
 mod tree_quality;
 mod vehfree;
 mod vehlock;
+mod water_step;
 mod weather;
 mod wide_interface;
 
