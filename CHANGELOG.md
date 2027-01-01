@@ -14,7 +14,7 @@
 - **Nouvelle image d'accueil :** Jason et Lucia à Alger, maillot de l'Algérie pour Jason et robe kabyle pour Lucia.
 - **Compteur en jeu :** il n'écrit « natif » que si l'image est vraiment dessinée à la taille de la sortie.
 - **Crédits :** un bouton « Licences et crédits » ouvre la liste complète, sur la page Moteurs.
-- **À savoir :** aucun gain de FPS n'est annoncé, cette version n'a pas été mesurée en jeu. Les shaders préparés avec la 2.0 sont gardés en classique.
+- **À savoir :** aucun gain de FPS n'est annoncé. Première partie sur RTX 4060 : fluide et sans plantage, mais trop courte pour donner un chiffre. Les shaders préparés avec la 2.0 sont gardés en classique.
 - **Bouton « Revenir à la version » :** il disparaît, puisque l'ancienne version n'est plus gardée.
 
 ## 1.52.1 — Anglais complet, moteur facile à trouver
