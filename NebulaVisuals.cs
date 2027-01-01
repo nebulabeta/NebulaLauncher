@@ -331,6 +331,92 @@ public static class NebulaVisuals
     }
 }
 
+/// <summary>A new player's first question: the language. Asked before anything else is shown, and only once.</summary>
+public static class NebulaLanguage
+{
+    private static readonly string[][] All = { new string[] { "en", "English" }, new string[] { "fr", "Fran\u00e7ais" }, new string[] { "es", "Espa\u00f1ol" }, new string[] { "ru", "\u0420\u0443\u0441\u0441\u043a\u0438\u0439" } };
+
+    /// <summary>Only on a PC where Nebula has never run: no language kept, and no settings from this or the first launcher.</summary>
+    public static bool Needed(string appRoot, string roaming)
+    {
+        return !System.IO.File.Exists(System.IO.Path.Combine(appRoot, "ui-language.txt"))
+            && !System.IO.File.Exists(System.IO.Path.Combine(appRoot, "runtime-config.json"))
+            && !System.IO.File.Exists(System.IO.Path.Combine(roaming, "app.skuza.vodka", "launcher-config.json"));
+    }
+
+    /// <summary>The PC's own language when Nebula speaks it, English otherwise.</summary>
+    public static string Suggest(string code)
+    {
+        foreach (string[] one in All) if (one[0] == code) return code;
+        return "en";
+    }
+
+    /// <summary>Shows the question and gives the answer. Closing the window or Escape keeps the suggested language.</summary>
+    public static string Ask(string suggested, BitmapSource logo)
+    {
+        Window window = Build(suggested, logo);
+        NebulaCurtain.Hold(window);
+        window.ShowDialog();
+        return (string)window.Tag;
+    }
+
+    public static Window Build(string suggested, BitmapSource logo)
+    {
+        Window window = new Window();
+        window.Title = "Nebula Launcher"; window.WindowStyle = WindowStyle.None; window.ResizeMode = ResizeMode.NoResize; window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        window.Width = 620; window.Height = 470; window.Background = NebulaVisuals.Backdrop(); window.FontFamily = new FontFamily("Segoe UI Variable Display, Segoe UI"); window.Tag = suggested;
+        window.MouseLeftButtonDown += delegate(object o, MouseButtonEventArgs e) { if (e.LeftButton == MouseButtonState.Pressed) try { window.DragMove(); } catch { } };
+        window.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Escape) { e.Handled = true; window.Close(); } };
+
+        StackPanel page = new StackPanel(); page.VerticalAlignment = VerticalAlignment.Center; page.Margin = new Thickness(44, 0, 44, 0);
+        if (logo != null)
+        {
+            Image mark = new Image(); mark.Source = logo; mark.Height = 84; mark.Margin = new Thickness(0, 0, 0, 16);
+            RenderOptions.SetBitmapScalingMode(mark, BitmapScalingMode.HighQuality); page.Children.Add(mark);
+        }
+        page.Children.Add(Line("Choose your language", 30, Color.FromRgb(255,255,255), FontWeights.SemiBold, 6));
+        page.Children.Add(Line("Choisis ta langue  \u2022  Elige tu idioma  \u2022  \u0412\u044b\u0431\u0435\u0440\u0438 \u044f\u0437\u044b\u043a", 14, Color.FromRgb(206,190,240), FontWeights.Normal, 26));
+        System.Windows.Controls.Primitives.UniformGrid grid = new System.Windows.Controls.Primitives.UniformGrid(); grid.Columns = 2;
+        foreach (string[] one in All)
+        {
+            string code = one[0]; bool first = code == suggested;
+            Button choice = new Button(); choice.Content = one[1]; choice.Name = "Lang_" + code; choice.Height = 62; choice.Margin = new Thickness(7); choice.FontSize = 18; choice.FontWeight = FontWeights.SemiBold;
+            choice.Foreground = Brushes.White; choice.Cursor = Cursors.Hand; choice.Template = Glass(first); choice.IsDefault = first; choice.FocusVisualStyle = null;
+            System.Windows.Automation.AutomationProperties.SetName(choice, one[1]);
+            choice.Click += delegate { window.Tag = code; window.Close(); };
+            if (first) window.Loaded += delegate { choice.Focus(); };
+            grid.Children.Add(choice);
+        }
+        page.Children.Add(grid);
+        Border edge = new Border(); edge.BorderThickness = new Thickness(1); edge.BorderBrush = NebulaGlass.Rim(); edge.Child = page;
+        window.Content = edge;
+        return window;
+    }
+
+    private static TextBlock Line(string text, double size, Color color, FontWeight weight, double below)
+    {
+        TextBlock line = new TextBlock(); line.Text = text; line.FontSize = size; line.FontWeight = weight; line.Foreground = new SolidColorBrush(color);
+        line.HorizontalAlignment = HorizontalAlignment.Center; line.TextAlignment = TextAlignment.Center; line.Margin = new Thickness(0, 0, 0, below);
+        return line;
+    }
+
+    private static ControlTemplate Glass(bool strong)
+    {
+        FrameworkElementFactory body = new FrameworkElementFactory(typeof(Border), "Body");
+        body.SetValue(Border.CornerRadiusProperty, new CornerRadius(20)); body.SetValue(Border.BorderThicknessProperty, new Thickness(1)); body.SetValue(Border.BorderBrushProperty, NebulaGlass.Rim());
+        body.SetValue(Border.BackgroundProperty, strong ? NebulaVisuals.Down(Color.FromRgb(160,106,246), Color.FromRgb(97,39,208)) : NebulaGlass.Fill());
+        FrameworkElementFactory text = new FrameworkElementFactory(typeof(ContentPresenter));
+        text.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center); text.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+        body.AppendChild(text);
+        ControlTemplate shape = new ControlTemplate(typeof(Button)); shape.VisualTree = body;
+        foreach (DependencyProperty when in new DependencyProperty[] { UIElement.IsMouseOverProperty, UIElement.IsKeyboardFocusedProperty })
+        {
+            Trigger lit = new Trigger(); lit.Property = when; lit.Value = true; lit.Setters.Add(new Setter(Border.BorderBrushProperty, Brushes.White, "Body")); shape.Triggers.Add(lit);
+        }
+        return shape;
+    }
+}
+
 /// <summary>The opening: a drop falls, the jelly « N » springs out of it, the name rises, then the view flies through.
 /// It runs on a thread of its own, so it stays smooth while the launcher loads behind it.</summary>
 /// <summary>Windows shows a new window before its first picture is drawn: an empty one, for a moment. This one stays hidden until then.</summary>

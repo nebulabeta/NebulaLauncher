@@ -1,5 +1,11 @@
 # Notes de version
 
+## 1.53.1 — Le choix de la langue au premier lancement
+
+- **Première ouverture :** Nebula demande ta langue avant tout le reste : français, anglais, espagnol ou russe. Celle de ton PC est proposée en premier.
+- **Déjà installé ?** Rien ne change, ta langue est gardée. Elle se change toujours dans les options.
+- **Moteur :** toujours Nebula Engine 2.1, rien ne change de ce côté.
+
 ## 1.53.0 — Nebula Engine 2.1 : stabilité, fidélité et place libérée
 
 - **Moins de plantages :** deux plantages vus en vraie partie sont maintenant évités, en classique et en natif : un modèle dont une partie a disparu, et un intérieur qui n'est plus là.

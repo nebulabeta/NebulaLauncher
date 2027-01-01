@@ -37,6 +37,7 @@ internal static class NebulaLauncherHost
             try { SetCurrentProcessExplicitAppUserModelID("Nebula.Launcher"); } catch { }
             Directory.CreateDirectory(localRoot);
             AppendLog(appRoot, "Démarrage EXE " + Assembly.GetExecutingAssembly().GetName().Version.ToString());
+            AskLanguage(appRoot);
             StartIntro(appRoot);
             ExtractEmbeddedArt(appRoot, "NebulaHeroArt", "jason-lucia-robbery.jpg");
             ExtractEmbeddedArt(appRoot, "NebulaSpaceArt", "nebula-space.jpg");
@@ -92,6 +93,22 @@ internal static class NebulaLauncherHost
         {
             try { if (Directory.Exists(updateDir)) Directory.Delete(updateDir, true); } catch { }
         }
+    }
+
+    /// <summary>A new player picks a language before the opening, which then already speaks it. Nobody else is asked.</summary>
+    private static void AskLanguage(string appRoot)
+    {
+        try
+        {
+            if (!NebulaLanguage.Needed(appRoot, Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData))) return;
+            System.Windows.Media.Imaging.BitmapSource logo = null;
+            using (Stream mark = Assembly.GetExecutingAssembly().GetManifestResourceStream("NebulaEmblem"))
+                if (mark != null) logo = System.Windows.Media.Imaging.BitmapFrame.Create(mark, System.Windows.Media.Imaging.BitmapCreateOptions.None, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
+            string said = NebulaLanguage.Ask(NebulaLanguage.Suggest(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName), logo);
+            File.WriteAllText(Path.Combine(appRoot, "ui-language.txt"), said, new UTF8Encoding(false));
+            AppendLog(appRoot, "Langue choisie : " + said);
+        }
+        catch (Exception ex) { AppendLog(appRoot, "Choix de la langue ignoré : " + ex.Message); }
     }
 
     private static bool InFrench(string appRoot)
