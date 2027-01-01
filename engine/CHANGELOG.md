@@ -1,11 +1,5 @@
 # Changelog — Nebula Engine (Tequila 1.1.0, modified)
 
-## Nebula Engine 2.0.1 (2027)
-
-Based on Nebula Engine 2.0. The code that runs the game, the shader translator and the replacement shaders did not change, so nothing is prepared again when coming from 2.0. No gain in FPS is claimed.
-
-- **The program carries its name:** new installs hold `NebulaEngine.exe` in place of `vodka.exe`, with an icon, a version and the licence in the file's properties. Updates keep the file name there was, which the driver's profile for this program is tied to.
-
 ## Nebula Engine 2.0 (2027)
 
 Based on Tequila 1.1.0 (recompdev, GPL-3.0). FPS: see the release's page; nothing is claimed here that was not measured in the game.

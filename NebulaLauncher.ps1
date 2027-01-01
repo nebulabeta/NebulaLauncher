@@ -2065,11 +2065,11 @@ function Get-FileSha256([string]$Path) {
     finally { $stream.Dispose(); $algorithm.Dispose() }
 }
 
-# The engine's file in a folder. New installations have NebulaEngine.exe. An engine installed before 2.0.1 keeps the name
-# vodka.exe: NVIDIA's driver knows its settings by that name, and writing them again takes an administrator.
+# The engine's file in a folder: NebulaEngine.exe if its package has that name, else vodka.exe. One installed keeps its name
+# through updates: NVIDIA's driver knows its settings by that name, and writing them again takes an administrator.
 function Get-EngineFile([string]$Folder) {
     foreach ($name in 'NebulaEngine.exe','vodka.exe') { $file = Join-Path $Folder $name; if (Test-Path -LiteralPath $file -PathType Leaf) { return $file } }
-    return (Join-Path $Folder 'NebulaEngine.exe')
+    return (Join-Path $Folder 'vodka.exe')
 }
 
 function Install-NebulaRuntime {
@@ -2098,16 +2098,16 @@ function Install-NebulaRuntime {
 
 $script:MainEngineName = 'Nebula Engine Beta'
 # The published files, newest first, then 1.6 as it was kept on the PC it was made on.
-$script:MainEngineSha256 = @('88D1E0EF8E67CEF779DC60FD2FCBCEDB563CCEFD774C0E9F68DB661EA9446701','025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418','BC6A1EF4DF0B099673E4683B208D48AFC19A3EE66DABDEB30F84B590F5B8324F','E08295CBC80A6913F8FCCE16B29310F526BA649689117C47A632EB216ABC2FC2','FF16F5D776DB65216634837E4393EEFA12C3D86DF9FC68DD63CF70262306EE77','AC65C032B3CDCBACDEE3A2CC38632054971EA16501BEACB39AE9A61A7FF4D906','5D1829B78103368620951353CF8C721659E41FDB1BFCDC1EE57ED80F43D05336','7BF80FA8B26AED747DE53B834D39E600C574E2CC0083E78A8EE581520E033A9F','B5E183CCB8464AD5032122DAA4F764005FCBEED386E035A13481F93A88EE6839','81AF61EE80D43798DD71E540EB0EBEAF0E0C36CFEB88FEB4B1CFBC1E0FE854F2','B34C854436EF6C2704803A214B2587AB05BC8B6ED0FAC2EF4A004B9D8B4A3775')
+$script:MainEngineSha256 = @('025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418','BC6A1EF4DF0B099673E4683B208D48AFC19A3EE66DABDEB30F84B590F5B8324F','E08295CBC80A6913F8FCCE16B29310F526BA649689117C47A632EB216ABC2FC2','FF16F5D776DB65216634837E4393EEFA12C3D86DF9FC68DD63CF70262306EE77','AC65C032B3CDCBACDEE3A2CC38632054971EA16501BEACB39AE9A61A7FF4D906','5D1829B78103368620951353CF8C721659E41FDB1BFCDC1EE57ED80F43D05336','7BF80FA8B26AED747DE53B834D39E600C574E2CC0083E78A8EE581520E033A9F','B5E183CCB8464AD5032122DAA4F764005FCBEED386E035A13481F93A88EE6839','81AF61EE80D43798DD71E540EB0EBEAF0E0C36CFEB88FEB4B1CFBC1E0FE854F2','B34C854436EF6C2704803A214B2587AB05BC8B6ED0FAC2EF4A004B9D8B4A3775')
 # What the « Installer le moteur » button gets: Nebula's own build with its licences and source changes, and the
 # shader files of Tequila 0.8.1 (the engine it is made from) at their author's. Both are pinned by SHA-256.
 $script:EnginePackage = [pscustomobject]@{
-    Version='2.0.1'; Folder='nebula-engine-2.0.1'
-    Url='https://github.com/nebulabeta/NebulaLauncher/releases/download/moteur-2.0.1/NebulaEngineBeta-2.0.1.zip'
-    Sha='A2B08E787E2DEA011DDB6AB9291C2A156A06E8AA477A1F20E64977BE48749B00'
+    Version='2.0.0'; Folder='nebula-engine-2.0.0'
+    Url='https://github.com/nebulabeta/NebulaLauncher/releases/download/moteur-2.0.0/NebulaEngineBeta-2.0.0.zip'
+    Sha='3D41C4AF2C8E4E4AA644616F0FB058316C55868AAE2803FAA0862ECC097FD57B'
     BaseUrl='https://github.com/recompdev/tequila/releases/download/v0.8.1/tequila-win64.zip'
     BaseSha='402421577603B721CE4E5A10E9F198088F7848BDD01B7F2A6C56E83843F5DB10'
-    Card='{"name":"Nebula Engine Beta","version":"2.0.1","private":true,"note":"Version Beta, installée par Nebula.","sha256":"88D1E0EF8E67CEF779DC60FD2FCBCEDB563CCEFD774C0E9F68DB661EA9446701","env":[{"name":"LARP_RT_COMPACT_PREBUILT","value":"0","rtx":[20,30,40]},{"name":"LARP_PRELUDE_UPLOADS","value":"0"}]}'
+    Card='{"name":"Nebula Engine Beta","version":"2.0.0","private":true,"note":"Version Beta, installée par Nebula.","sha256":"025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418","env":[{"name":"LARP_RT_COMPACT_PREBUILT","value":"0","rtx":[20,30,40]},{"name":"LARP_PRELUDE_UPLOADS","value":"0"}]}'
 }
 # 1.9.0 made every player's pipelines again at its first start: it was withdrawn, and its players are offered the version above.
 $script:WithdrawnEngine = '1.9.0'
@@ -2201,10 +2201,14 @@ $script:EngineInstallWork = {
         $State.Step = 'Étape 1 sur ' + $steps + ' : Nebula Engine Beta'; $State.Percent = 0
         Save-Checked $Package.Url $zip $Package.Sha
         $own = Join-Path $part 'engines\nebula-1.1'; Expand-Checked $zip $own '.'
+        $program = 'NebulaEngine.exe'; if (-not [IO.File]::Exists((Join-Path $own $program))) { $program = 'vodka.exe' }
+        # Where this program comes from, for the tools that recognise builds.
+        $build = Join-Path $own 'BUILD.txt'
+        if (-not [IO.File]::Exists($build)) { [IO.File]::WriteAllText($build,(@(('Nebula Engine ' + $Package.Version),'Source: https://github.com/nebulabeta/NebulaLauncher',('Tag: moteur-' + $Package.Version),'Based on: Tequila 1.1.0 by recompdev (GPL-3.0-or-later)',('SHA-256: ' + ($Package.Card | ConvertFrom-Json).sha256)) -join "`r`n") + "`r`n",(New-Object Text.UTF8Encoding $false)) }
         if ($UpdateCore) {
             # The same engine, one version up: its shader files, components, mods and caches do not change. The file it
             # replaces is kept beside it, and comes back if anything goes wrong.
-            $fresh = Join-Path $own 'NebulaEngine.exe'; $ownExe = Join-Path $UpdateOwn 'NebulaEngine.exe'; if (-not [IO.File]::Exists($ownExe)) { $ownExe = Join-Path $UpdateOwn 'vodka.exe' }; $exeName = [IO.Path]::GetFileName($ownExe); $about = [IO.File]::ReadAllText((Join-Path $UpdateOwn 'engine.json')) | ConvertFrom-Json; $new = $Package.Card | ConvertFrom-Json
+            $fresh = Join-Path $own $program; $ownExe = Join-Path $UpdateOwn 'NebulaEngine.exe'; if (-not [IO.File]::Exists($ownExe)) { $ownExe = Join-Path $UpdateOwn 'vodka.exe' }; $exeName = [IO.Path]::GetFileName($ownExe); $about = [IO.File]::ReadAllText((Join-Path $UpdateOwn 'engine.json')) | ConvertFrom-Json; $new = $Package.Card | ConvertFrom-Json
             if ((Get-FileHash -LiteralPath $fresh -Algorithm SHA256).Hash -ne $new.sha256) { throw 'le nouveau moteur n''est pas celui attendu' }
             $keep = Join-Path $UpdateOwn ('precedent-' + ([string]$about.version -replace '[^0-9A-Za-z.]','')); [void][IO.Directory]::CreateDirectory($keep)
             foreach ($f in $exeName,'engine.json') { [IO.File]::Copy((Join-Path $UpdateOwn $f),(Join-Path $keep $f),$true) }
@@ -2236,7 +2240,7 @@ $script:EngineInstallWork = {
         Save-Checked $Package.BaseUrl $zip $Package.BaseSha
         Expand-Checked $zip $part '^(shader-replace|scripts|licenses)/'; Expand-Checked $zip $own '^shader-replace/' $true # what our package brought is newer
         [IO.File]::Delete($zip)
-        foreach ($f in 'NebulaEngine.exe','LICENSE','ATTRIBUTION.md','CHANGELOG.md','SOURCE.md','BUILD.txt') { [IO.File]::Copy((Join-Path $own $f),(Join-Path $part $f)) }
+        foreach ($f in $program,'LICENSE','ATTRIBUTION.md','CHANGELOG.md','SOURCE.md','BUILD.txt') { [IO.File]::Copy((Join-Path $own $f),(Join-Path $part $f)) }
         [IO.File]::WriteAllText((Join-Path $own 'engine.json'),$Package.Card,(New-Object Text.UTF8Encoding $false))
         # NVIDIA, AMD, Intel, Microsoft and SDL files come from their publishers, through the engine's own script.
         $script = [scriptblock]::Create([IO.File]::ReadAllText((Join-Path $part 'scripts\get-runtimes.ps1'))); $missed = @(); $at = 2
@@ -2248,7 +2252,7 @@ $script:EngineInstallWork = {
         $target = Join-Path $Root $Package.Folder
         if ([IO.Directory]::Exists($target)) { $target += '-' + (Get-Date -Format 'yyyyMMdd-HHmmss') }
         [IO.Directory]::Move($part,$target)
-        $State.Missed = $missed; $State.Exe = Join-Path $target 'NebulaEngine.exe'
+        $State.Missed = $missed; $State.Exe = Join-Path $target $program
     } catch {
         $State.Error = $_.Exception.GetBaseException().Message
         try { if ([IO.Directory]::Exists($part)) { [IO.Directory]::Delete($part,$true) } } catch { }

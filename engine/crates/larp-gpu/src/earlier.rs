@@ -29,14 +29,9 @@ pub(crate) fn same() -> bool {
     FILES == env!("LARP_TRANSLATOR_FILES")
 }
 
-/// Whether program `hash` (16 hex digits) is made otherwise than by `than`, or may be. `None`: a release with this very translator (2.0.0), which
-/// makes all of them alike.
-pub(crate) fn changed(hash: &str, than: Option<Release>) -> bool {
-    u64::from_str_radix(hash, 16).map_or(true, |h| match than {
-        None => false,
-        Some(Release::Recent) => changed_number(h),
-        Some(Release::Before) => changed_number(h) || by_1_12(h),
-    })
+/// Whether program `hash` (16 hex digits) is made otherwise than by 1.12 (`recent`) or by 1.11 and those before, or may be.
+pub(crate) fn changed(hash: &str, recent: bool) -> bool {
+    u64::from_str_radix(hash, 16).map_or(true, |h| changed_number(h) || !recent && by_1_12(h))
 }
 
 fn changed_number(hash: u64) -> bool {
@@ -89,13 +84,13 @@ mod tests {
         for list in [CHANGED, CHANGED_BY_1_12] {
             assert!(!list.is_empty() && list.is_sorted_by(|a, b| a < b));
         }
-        assert!(CHANGED.iter().all(|&h| release_of(h).is_none() && changed(&format!("{h:016x}"), Some(Release::Recent)) && !changed(&format!("{h:016x}"), None)));
+        assert!(CHANGED.iter().all(|&h| release_of(h).is_none() && changed(&format!("{h:016x}"), true)));
         let only = CHANGED_BY_1_12.iter().copied().filter(|&h| !changed_number(h)).collect::<Vec<_>>();
         assert!(!only.is_empty() && only.iter().all(|&h| release_of(h) == Some(Release::Recent)));
         let name = format!("{:016x}", only[0]);
-        assert!(changed(&name, Some(Release::Before)) && !changed(&name, Some(Release::Recent)));
-        assert!(release_of(1) == Some(Release::Before) && !changed("0000000000000001", Some(Release::Before)));
-        assert!([None, Some(Release::Recent), Some(Release::Before)].iter().all(|&than| changed("no hash", than)));
+        assert!(changed(&name, false) && !changed(&name, true));
+        assert!(release_of(1) == Some(Release::Before) && !changed("0000000000000001", false));
+        assert!(changed("no hash", true) && changed("no hash", false));
         assert_eq!(sources_of(b"another program").is_some(), same());
     }
 }

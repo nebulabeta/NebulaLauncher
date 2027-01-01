@@ -42,61 +42,7 @@ fn main() {
     built_in_raw(&[]);
     replacements();
     build_id();
-    identity();
     bundle_native();
-}
-
-/// What Windows shows of the program (its properties, the task manager): Nebula Engine, its version, the engine it is made from, and its icon.
-/// Made by `rc.exe` beside dxc in the Windows Kits. Without one the program is the same, only unnamed.
-fn identity() {
-    println!("cargo:rerun-if-changed=nebula.ico");
-    if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() != Ok("msvc") {
-        return;
-    }
-    let id = std::env::var("TEQUILA_BUILD_ID").unwrap_or_default();
-    let version = id.strip_prefix("nebula-").unwrap_or(env!("CARGO_PKG_VERSION")).to_owned();
-    let mut numbers: Vec<u16> = version.split('.').map_while(|part| part.parse().ok()).collect();
-    numbers.resize(4, 0);
-    let numbers = numbers.iter().map(u16::to_string).collect::<Vec<_>>().join(",");
-    let icon = Path::new("nebula.ico").canonicalize().expect("nebula.ico");
-    let icon = icon.display().to_string().trim_start_matches(r"\\?\").replace('\\', r"\\");
-    let text = format!(
-        r#"1 ICON "{icon}"
-1 VERSIONINFO
-FILEVERSION {numbers}
-PRODUCTVERSION {numbers}
-FILEOS 0x40004
-FILETYPE 1
-BEGIN
-  BLOCK "StringFileInfo"
-  BEGIN
-    BLOCK "040904B0"
-    BEGIN
-      VALUE "CompanyName", "nebulabeta"
-      VALUE "FileDescription", "Nebula Engine"
-      VALUE "FileVersion", "{version}"
-      VALUE "InternalName", "NebulaEngine"
-      VALUE "LegalCopyright", "GPL-3.0-or-later. Based on Tequila by recompdev; see ATTRIBUTION.md."
-      VALUE "OriginalFilename", "NebulaEngine.exe"
-      VALUE "ProductName", "Nebula Engine"
-      VALUE "ProductVersion", "{version}"
-      VALUE "Comments", "https://github.com/nebulabeta/NebulaLauncher"
-    END
-  END
-  BLOCK "VarFileInfo"
-  BEGIN
-    VALUE "Translation", 0x0409, 1200
-  END
-END
-"#
-    );
-    let out = PathBuf::from(std::env::var_os("OUT_DIR").expect("Cargo sets OUT_DIR"));
-    let (source, made) = (out.join("nebula.rc"), out.join("nebula.res"));
-    std::fs::write(&source, text).expect("writing nebula.rc");
-    match Command::new(dxc().with_file_name("rc.exe")).args(["/nologo", "/fo"]).arg(&made).arg(&source).status() {
-        Ok(status) if status.success() => println!("cargo:rustc-link-arg-bins={}", made.display()),
-        why => println!("cargo:warning=the program goes without its name and icon: rc.exe: {why:?}"),
-    }
 }
 
 /// `TEQUILA_NATIVE_DIR=<folder>`: `tequila_native.dll` and `tequila-native.exe`, built from
