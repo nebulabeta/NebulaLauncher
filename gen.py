@@ -72,7 +72,7 @@ nouv=[("Une grosse mise à jour","Nebula Engine 2.1 est là. Le travail a porté
 ("Plus rien ne manque","Chaque objet est attendu au lieu d'être sauté. Un effet jamais vu peut demander une courte attente la première fois."),
 ("Mieux sur les cartes de 8 Go","La mémoire de ta carte est libérée plus tôt. Une option rend aussi le sol et les objets plus nets sous DLSS et FSR."),
 ("AMD et Intel","Les profils AMD sont faits pour FSR, et XeSS peut être choisi sur Intel Arc. Pas encore testé sur une vraie carte Intel."),
-("Un launcher plus propre","Une mise à jour ne laisse plus l'ancienne version sur ton PC. Et l'accueil a une nouvelle image : Jason et Lucia à Alger.")]
+("Un launcher plus propre","À la première ouverture, tu choisis ta langue. Une mise à jour ne laisse plus l'ancienne version sur ton PC. Et l'accueil a une nouvelle image : Jason et Lucia à Alger.")]
 page("index.html","Nebula Launcher, le launcher qui règle ton jeu pour ton PC","Télécharge Nebula Launcher pour Windows : profils graphiques adaptés à ta carte, sauvegardes, mods et code source public.",f'''
 <section class="hero"><div class="ciel"></div><div class="zone">
   <div>
@@ -80,7 +80,7 @@ page("index.html","Nebula Launcher, le launcher qui règle ton jeu pour ton PC",
     <h1>Ton jeu, réglé pour ton PC.</h1>
     <p class="suite">Nebula reconnaît ta carte graphique, prépare les bons réglages et garde une copie de tes fichiers avant d'y toucher.</p>
     <div data-bouton>{SECOURS}</div>
-    <p class="infos"><span>Version <span data-version>1.53.0</span></span><span>Un seul fichier</span><a data-depot="" data-ouvert hidden>Code source public</a></p>
+    <p class="infos"><span>Version <span data-version>1.53.1</span></span><span>Un seul fichier</span><a data-depot="" data-ouvert hidden>Code source public</a></p>
   </div>
   <div class="scene"><div class="objet"><div class="flotte">
     <div class="lueur"></div><div class="ombres"></div>
@@ -128,7 +128,7 @@ page("index.html","Nebula Launcher, le launcher qui règle ton jeu pour ton PC",
 
 <section class="fin"><div class="zone"><img src="assets/embleme.webp" width="512" height="512" loading="lazy" alt=""><div><h2>Installe Nebula, puis joue.</h2><div data-bouton>{SECOURS}</div></div></div></section>
 ''',f'''
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nebula Launcher","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","softwareVersion":"1.53.0","url":"{URL}","image":"{URL}assets/partage.jpg"}}</script>''')
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nebula Launcher","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","softwareVersion":"1.53.1","url":"{URL}","image":"{URL}assets/partage.jpg"}}</script>''')
 postes=[("Moteur graphique","Rendu, traduction de shaders, mémoire vidéo et fluidité.","Rust, Direct3D 12, HLSL"),
 ("Menu Zenix","Nouvelles pages, stabilité et outils pour le mode histoire.","C++, Windows"),
 ("Launcher","Interface, détection du matériel, installation et mises à jour.","PowerShell, WPF, C#"),
