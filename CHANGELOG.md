@@ -11,6 +11,7 @@
 - **Moins de place prise :** une mise à jour ne garde plus l'ancienne version. Les anciens moteurs, launchers et fichiers Zenix remplacés par nos mises à jour sont supprimés tout seuls. Tes sauvegardes, tes mods, tes réglages et tes shaders ne sont jamais touchés.
 - **AMD :** les protections, l'image et la mémoire valent aussi pour les Radeon. Les profils parlent de FSR et plus de DLSS, et le rendu en pleine résolution est proposé.
 - **Intel Arc :** XeSS peut enfin être choisi, pour l'image et pour la génération d'images. Pas testé sur une vraie carte Intel.
+- **Nouvelle image d'accueil :** Jason et Lucia à Alger, maillot de l'Algérie pour Jason et robe kabyle pour Lucia.
 - **Compteur en jeu :** il n'écrit « natif » que si l'image est vraiment dessinée à la taille de la sortie.
 - **Crédits :** un bouton « Licences et crédits » ouvre la liste complète, sur la page Moteurs.
 - **À savoir :** aucun gain de FPS n'est annoncé, cette version n'a pas été mesurée en jeu. Les shaders préparés avec la 2.0 sont gardés en classique.
