@@ -317,8 +317,8 @@ $translationRows = @'
 ["Polaire • Givré", "Polar • Frost", "Polar • Helado", "Полярный • Иней"],
 ["Style actuel", "Current style", "Estilo actual", "Текущий стиль"],
 ["Appliquer le style", "Apply style", "Aplicar estilo", "Применить стиль"],
-["Rejoindre le Discord", "Join our Discord", "Únete al Discord", "Наш Discord"],
-["Aide, nouveautés et entraide : ouvre le serveur Discord", "Help, news and community: opens the Discord server", "Ayuda, novedades y comunidad: abre el servidor de Discord", "Помощь, новости и общение: открывает сервер Discord"],
+["Faire un don", "Donate", "Donar", "Поддержать"],
+["Soutenir Nebula : ouvre la page PayPal", "Support Nebula: opens the PayPal page", "Apoya a Nebula: abre la página de PayPal", "Поддержать Nebula: открывает страницу PayPal"],
 ["Choisis ton moteur de rendu", "Choose your renderer", "Elige tu motor de render", "Выберите рендер"],
 ["Natif", "Native", "Nativo", "Нативный"],
 ["Classique", "Classic", "Clásico", "Классический"],
@@ -1088,7 +1088,7 @@ AMD Radeon RDNA 2+ : support expérimental dans Nebula Engine Beta. Profil FSR, 
 . DLSS 5 Neural Rendering (expérimental) : RTX 50 avec dlss\nvngx_dlssnr.dll signé NVIDIA, RTX 20/30/40 avec dlss-nr-compat\nvngx_dlssnr.dll (openNR, pilote 610.88+)	. DLSS 5 Neural Rendering (experimental): RTX 50 with dlss\nvngx_dlssnr.dll signed by NVIDIA, RTX 20/30/40 with dlss-nr-compat\nvngx_dlssnr.dll (openNR, driver 610.88+)
 . Nebula ne remplace aucune DLL; il propose seulement les modes que Nebula Engine accepte (DLSS, préréglages K/L/M, Ray Reconstruction, Frame Generation 2× officielle sur RTX 40, 3×/4× via MFG-Unlocker non officiel).	. Nebula replaces no DLL; it only offers the modes Nebula Engine accepts (DLSS, K/L/M presets, Ray Reconstruction, official 2× Frame Generation on RTX 40, 3×/4× through the unofficial MFG-Unlocker).
 Cache Nebula Engine vide; préparation des shaders avant la première session.	Nebula Engine cache empty; preparing shaders before the first session.
-Impossible d'ouvrir le lien Discord.	Could not open the Discord link.
+Impossible d'ouvrir le lien de don.	Could not open the donation link.
 Nebula ne peut pas démarrer :	Nebula cannot start:
 La langue sera appliquée au prochain démarrage de Nebula.	The language will apply next time Nebula starts.
 (actif dès le lancement)	(active from the start)
@@ -8432,20 +8432,20 @@ try {
             </StackPanel>
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
               <ContentControl x:Name="SidePlay" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                <Button x:Name="DiscordBtn" Height="32" Margin="0,0,10,0" Cursor="Hand" Background="#5865F2" Foreground="#FFFFFF" BorderThickness="0" FontSize="13" FontWeight="SemiBold">
+                <Button x:Name="DonateBtn" Height="32" Margin="0,0,10,0" Cursor="Hand" Background="#A46B22" Foreground="#FFFFFF" BorderThickness="0" FontSize="13" FontWeight="SemiBold">
                   <StackPanel Orientation="Horizontal">
-                    <Path Width="18" Height="14" Stretch="Uniform" Fill="#FFFFFF" Margin="0,0,9,0" VerticalAlignment="Center" Data="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515 0.074 0.074 0 0 0-0.079 0.037c-0.211 0.375-0.445 0.865-0.608 1.25-1.845-0.276-3.68-0.276-5.487 0-0.164-0.393-0.406-0.874-0.618-1.25a0.077 0.077 0 0 0-0.079-0.037 19.736 19.736 0 0 0-4.885 1.515 0.07 0.07 0 0 0-0.032 0.028C0.533 9.046-0.319 13.58 0.099 18.058a0.082 0.082 0 0 0 0.031 0.056c2.053 1.508 4.041 2.423 5.993 3.029a0.078 0.078 0 0 0 0.084-0.028c0.462-0.63 0.873-1.295 1.226-1.994a0.076 0.076 0 0 0-0.042-0.106c-0.653-0.248-1.274-0.55-1.872-0.892a0.077 0.077 0 0 1-0.008-0.128c0.126-0.094 0.252-0.192 0.372-0.291a0.074 0.074 0 0 1 0.078-0.011c3.928 1.793 8.18 1.793 12.061 0a0.074 0.074 0 0 1 0.079 0.01c0.12 0.099 0.246 0.198 0.373 0.292a0.077 0.077 0 0 1-0.007 0.128 12.299 12.299 0 0 1-1.873 0.891 0.077 0.077 0 0 0-0.041 0.107c0.36 0.698 0.772 1.363 1.225 1.993a0.076 0.076 0 0 0 0.084 0.029c1.961-0.607 3.95-1.522 6.002-3.029a0.077 0.077 0 0 0 0.031-0.055c0.5-5.177-0.838-9.674-3.549-13.66a0.061 0.061 0 0 0-0.031-0.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419s0.956-2.419 2.157-2.419c1.211 0 2.176 1.095 2.157 2.419 0 1.333-0.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419s0.955-2.419 2.157-2.419c1.211 0 2.176 1.095 2.157 2.419 0 1.333-0.946 2.419-2.157 2.419z"/>
-                    <TextBlock x:Name="DiscordText" Text="Rejoindre le Discord" VerticalAlignment="Center"/>
+                    <TextBlock Text="&#xEB51;" FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="0,1,9,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="DonateText" Text="Faire un don" VerticalAlignment="Center"/>
                   </StackPanel>
                   <Button.Template>
                     <ControlTemplate TargetType="Button">
-                      <Border x:Name="DiscordBorder" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1.5" CornerRadius="6" Padding="12,0">
+                      <Border x:Name="DonateBorder" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1.5" CornerRadius="6" Padding="12,0">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                       </Border>
                       <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="DiscordBorder" Property="Background" Value="#6D78F7"/></Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="DiscordBorder" Property="BorderBrush" Value="#FFFFFF"/></Trigger>
-                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="DiscordBorder" Property="Background" Value="#4752C4"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="DonateBorder" Property="Background" Value="#B97C2D"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="DonateBorder" Property="BorderBrush" Value="#FFFFFF"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="DonateBorder" Property="Background" Value="#87561A"/></Trigger>
                       </ControlTemplate.Triggers>
                     </ControlTemplate>
                   </Button.Template>
@@ -8541,16 +8541,16 @@ try {
         [System.Windows.Media.RenderOptions]::SetBitmapScalingMode($heroImage,[System.Windows.Media.BitmapScalingMode]::HighQuality)
     }
     $navStack=$script:Window.FindName('NavStack')
-    $script:Window.FindName('DiscordText').Text = (Get-UiTranslation $('Discord'))
+    $script:Window.FindName('DonateText').Text = (Get-UiTranslation 'Faire un don')
     if ($script:Liquid) {
-        $chat=$script:Window.FindName('DiscordBtn'); $chat.Template=Get-LiquidButtonTemplate; $chat.Height=36; $chat.Padding=[System.Windows.Thickness]::new(16,0,18,0); $chat.BorderThickness=[System.Windows.Thickness]::new(1)
+        $chat=$script:Window.FindName('DonateBtn'); $chat.Template=Get-LiquidButtonTemplate; $chat.Height=36; $chat.Padding=[System.Windows.Thickness]::new(16,0,18,0); $chat.BorderThickness=[System.Windows.Thickness]::new(1)
         $chat.Background=[System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.Color]::FromArgb(40,214,190,255)); $chat.BorderBrush=$(if ($script:Visuals) { [NebulaGlass]::Rim() } else { [System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.Color]::FromArgb(110,194,158,255)) })
     }
-    $script:Window.FindName('DiscordBtn').ToolTip = Get-UiTranslation 'Aide, nouveautés et entraide : ouvre le serveur Discord'
-    [System.Windows.Automation.AutomationProperties]::SetName($script:Window.FindName('DiscordBtn'),(Get-UiTranslation 'Rejoindre le Discord'))
-    $script:Window.FindName('DiscordBtn').Add_Click({
-        try { Start-Process 'https://discord.gg/raoulmass' -ErrorAction Stop }
-        catch { Message 'Impossible d''ouvrir le lien Discord.' 'Discord' 'Warning' }
+    $script:Window.FindName('DonateBtn').ToolTip = Get-UiTranslation 'Soutenir Nebula : ouvre la page PayPal'
+    [System.Windows.Automation.AutomationProperties]::SetName($script:Window.FindName('DonateBtn'),(Get-UiTranslation 'Faire un don'))
+    $script:Window.FindName('DonateBtn').Add_Click({
+        try { Start-Process 'https://paypal.me/zenixdi' -ErrorAction Stop }
+        catch { Message 'Impossible d''ouvrir le lien de don.' 'Nebula' 'Warning' }
     })
     $script:Window.FindName('MinBtn').Add_Click({$script:Window.WindowState='Minimized'})
     $script:Window.FindName('MaxBtn').ToolTip = Get-UiTranslation 'Agrandir (F11 : plein écran)'

@@ -1,5 +1,11 @@
 # Notes de version
 
+## 1.54.1 — Bouton Discord retiré, bouton de don de retour
+
+- **Le bouton Discord et son lien sont retirés** du launcher.
+- **Le bouton « Faire un don » revient** en haut de la fenêtre. Il ouvre la page PayPal dans ton navigateur.
+- **Moteur :** toujours Nebula Engine 2.2, rien ne change de ce côté. Tes shaders, tes mods, tes réglages et tes sauvegardes sont gardés.
+
 ## 1.54.0 — Nebula Engine 2.2 : arbres, shaders et plantages
 
 - **Arbres, passants et objets qui disparaissent puis reviennent (natif) :** pendant un fondu, le natif ne dessinait plus rien tant que le pilote n'avait pas fini de préparer le shader de ce fondu. L'objet est maintenant dessiné normalement en attendant, comme en classique. Problème signalé sur une RTX 3050 par nechaz, merci !
