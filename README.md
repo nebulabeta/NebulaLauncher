@@ -8,8 +8,8 @@ Lanceur Windows avec détection matérielle, profils graphiques, options HDR, al
 
 - The launcher is our own work. The engine is **Tequila 1.1.0 by recompdev, modified by us** (GPL-3.0-or-later). Full source: `engine/`, build steps: `ENGINE.md`, credits: `CREDITS.md`.
 - **A fresh install runs the console's Series S settings:** 1920x1080 output, the game's own upscaler and texture filtering, full textures, no sharpening, Frame Generation off, 60 FPS cap. The profiles (DLSS, FSR, PS5...) change these when the player picks one. No profile turns Frame Generation on. Players who update keep their own settings. The engine's translated shaders use simplified maths, not the console's to the bit.
-- To test the engine alone, use the `NebulaEngineBeta-2.0.0.zip` archive of release `moteur-2.0.0`: it holds our engine program, without the launcher or its profiles. The shaders and vendor DLLs come from the official Tequila 0.8.1 release. Alone, it starts with DLSS (FSR on other cards), sharpening 0.2 and 16x texture filtering: turn these off before comparing it with a build at default settings. Replacement shaders are used.
-- **Where the engine is on your PC:** in Nebula, Tools > *Open the engine folder* or *Copy the path*. Tools that launch builds (Meridian and others) need that program, not `NebulaLauncher.exe`. The file is named `vodka.exe`: that is Nebula Engine. On an engine installed or updated by launcher 1.52.1 or later, `BUILD.txt` beside it gives the source, the release and the SHA-256.
+- To test the engine alone, use the `NebulaEngineBeta-2.1.0.zip` archive of release `moteur-2.1.0`: it holds our engine program, without the launcher or its profiles. The shaders and vendor DLLs come from the official Tequila 0.8.1 release. Alone, it starts with the game's own upscaler, as on the console, with sharpening 0.2 and 16x texture filtering: turn these two off before comparing it with a build at default settings. Replacement shaders are used.
+- **Where the engine is on your PC:** in Nebula, Tools > *Open the engine folder* or *Copy the path*. Tools that launch builds (Meridian and others) need that program, not `NebulaLauncher.exe`. The file is named `NebulaEngine.exe` on a new install and `vodka.exe` on an older one that was updated: both are Nebula Engine. On an engine installed or updated by launcher 1.52.1 or later, `BUILD.txt` beside it gives the source, the release and the SHA-256.
 
 ## Licence
 
@@ -39,7 +39,7 @@ Pour publier une version, créez une publication GitHub avec un tag `vX.Y.Z`; Gi
 
 Le moteur est téléchargé seulement quand on clique sur **Installer** :
 
-- Nebula Engine Beta vient de la publication `moteur-2.0.0` de ce dépôt. C'est Tequila 1.1.0 (recompdev) modifié, moteur classique et version native, sous licence GPL-3.0-or-later. Son code complet est dans `engine/` (voir `ENGINE.md`). L'archive contient aussi la licence, les crédits et nos changements (`SOURCE.md`).
+- Nebula Engine Beta vient de la publication `moteur-2.1.0` de ce dépôt. C'est Tequila 1.1.0 (recompdev) modifié, moteur classique et version native, sous licence GPL-3.0-or-later. Son code complet est dans `engine/` (voir `ENGINE.md`). L'archive contient aussi la licence, les crédits et nos changements (`SOURCE.md`).
 - Les shaders viennent de la publication officielle de Tequila 0.8.1, et ceux qui ont changé depuis sont dans notre archive.
 - Les DLL de NVIDIA, AMD, Intel, Microsoft, SDL et MFG-Unlocker viennent de leurs auteurs. Nebula ne les redistribue pas, sauf `D3D12Core.dll` (DirectX 12 Agility SDK de Microsoft) : le programme du moteur la porte, sans la changer, avec sa licence (`licenses/D3D12-LICENSE.txt`).
 

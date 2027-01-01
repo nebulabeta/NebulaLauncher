@@ -331,19 +331,15 @@ mod tests {
     }
 
     #[test]
-    fn asked_with_expands_workers_even_if_stale_settings_had_async_compute_on() {
-        // When expanded workers (>5) are selected, `place` patches `g_rdev_async_compute_enabled_q = 0`
-        // AND `settings::force_async_compute_off()` holds the title settings block field `+0x4f0 = 0`,
-        // so the title uses 1 context slot per worker (`1 + 8 = 9 <= 12`, zero RT BLAS drops) even if
-        // an older `settings.ini` left `async_compute_enabled = on`.
-        // Users can still explicitly request 5 workers (`LARP_SUBRENDER_WORKERS=5`), and CPUs that
-        // `default_workers` keeps at the built-in count pass `most = 5`, title async compute untouched.
+    fn async_compute_asked_for_in_the_settings_is_kept_with_the_titles_own_threads() {
+        // More than 5 threads leave no room for the title's async compute (12 context slots), so one of the two gives way:
+        // the threads, where the player's file names async compute. Unset, the threads are expanded as before.
         let title = Some(true);
-        assert_eq!(asked_with(8, None, None, None, title), Some(8));
-        assert_eq!(asked_with(8, Some("auto"), None, None, title), Some(8));
-        assert_eq!(asked_with(8, Some("auto"), Some("0"), None, title), Some(8));
-        assert_eq!(asked_with(8, Some("8"), None, None, title), Some(8));
-        assert_eq!(asked_with(8, Some("6"), None, None, title), Some(6));
+        assert_eq!(asked_with(8, None, None, None, title), None);
+        assert_eq!(asked_with(8, Some("auto"), None, None, title), None);
+        assert_eq!(asked_with(8, Some("auto"), Some("0"), None, title), None);
+        assert_eq!(asked_with(8, Some("8"), None, None, title), None);
+        assert_eq!(asked_with(8, Some("6"), None, None, title), None);
         assert_eq!(asked_with(8, Some("5"), None, None, title), None);
         assert_eq!(asked_with(5, None, None, None, title), None);
         assert_eq!(asked_with(5, Some("auto"), None, None, title), None);
@@ -7001,8 +6997,8 @@ fn async_compute_active(title: Option<bool>) -> bool {
 /// Worker-count resolver (`None` keeps the title's built-in 5 workers and its async compute
 /// contexts). Beyond 5 workers, `place` turns off the title's internal async-compute switch
 /// and synchronizes `settings::force_async_compute_off` so the title uses 1 context slot per
-/// worker (`1 + N <= 9 <= 12`, zero RT BLAS drops) even if an older `settings.ini` carried
-/// `async_compute_enabled = on`. Explicit `LARP_SUBRENDER_WORKERS=5` (or a CPU [`default_workers`]
+/// worker (`1 + N <= 9 <= 12`, zero RT BLAS drops). `async_compute_enabled = on` in `settings.ini`
+/// keeps the built-in 5 workers and the title's async compute. Explicit `LARP_SUBRENDER_WORKERS=5` (or a CPU [`default_workers`]
 /// keeps at 5, which passes `most = 5`) keeps the built-in 5 workers and leaves title async compute untouched.
 fn asked_with(
     most: usize,
@@ -7034,9 +7030,9 @@ fn asked_with(
     if let Some(n) = chosen
         && async_compute_active(title_async)
     {
-        tracing::info!(
-            "recording threads: expanding to {n} workers and overriding settings.ini async_compute_enabled=on -> off (1 + {n} <= 12 context slots; set LARP_SUBRENDER_WORKERS=5 to keep 5 workers with title async compute)"
-        );
+        // Nebula 2.1: what the player's file asks for is what runs; it was turned off here without their knowing.
+        tracing::info!("recording threads: the title's {BUILT} are kept, not {n}: settings.ini asks for async_compute_enabled = on, which has no room beside more");
+        return None;
     }
     chosen
 }

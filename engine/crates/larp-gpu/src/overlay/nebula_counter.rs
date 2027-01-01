@@ -240,7 +240,9 @@ fn chips(snap: &PerfSnapshot) -> smallvec::SmallVec<[DrawText; 8]> {
             Some((rw, rh)) if rw > 0 && rh > 0 && (rw, rh) != (ow, oh) => {
                 draw_text!("{} \u{2192} {}", short_res(rw, rh), short_res(ow, oh))
             }
-            _ => draw_text!("{} {}", short_res(ow, oh), pick("natif", "native")),
+            Some((rw, rh)) if (rw, rh) == (ow, oh) => draw_text!("{} {}", short_res(ow, oh), pick("natif", "native")),
+            // No upscaler of ours runs, so none says what is rendered: the game's own (TAAU) does, from a smaller image. It is no native one.
+            _ => draw_text!("{} {}", short_res(ow, oh), pick("TAAU du jeu", "game TAAU")),
         });
     }
     if let Some(up) = snap.upscaler.as_deref().filter(|u| !u.is_empty()) {

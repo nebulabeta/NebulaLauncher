@@ -2,7 +2,8 @@
 //!
 //! All but one are those of Tequila 1.0's native version (`native/crates/tequila-pc/src/engine`, GPL-3.0-or-later; the head of each file says whose it is:
 //! PengVIn, Suspect, Darner, Kelvaroq-Resurrectum), brought to the classic version, which had none of them, for Nebula Engine 1.12: the image is the same.
-//! `dead_drawable` is this engine's own. Each compares the game's code first and stands alone: where it differs, that one is left out and said in the log.
+//! `dead_drawable` and `absent_interior` are this engine's own. Each compares the game's code first and stands alone: where it differs, that one is left out and said in the log.
+mod absent_interior;
 mod addon_records;
 mod dead_drawable;
 mod entity_components;
@@ -45,6 +46,7 @@ pub unsafe fn install(hash: &str, base: usize) {
     addon_records::install(base);
     uploads::install(base);
     dead_drawable::install(base);
+    absent_interior::install(base);
     // SAFETY: by contract.
     title_code::guard(title_code::GUARDS, "a request emptied while in work", "it ends the game with a read at 0x28", || unsafe { requests::install(base) });
     // SAFETY: by contract.

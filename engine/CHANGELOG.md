@@ -1,5 +1,19 @@
 # Changelog — Nebula Engine (Tequila 1.1.0, modified)
 
+## Nebula Engine 2.1 (2027)
+
+Based on Nebula Engine 2.0. The shader translator and the replacement shaders did not change, so nothing is prepared again when coming from 2.0. No gain in FPS is claimed: this version was not measured in the game.
+
+- **Every draw waits for its pipeline:** an object whose pipeline is still being made is no longer left out of the picture. An effect never met before can cost a short wait instead. (`LARP_WAIT_PIPELINES=0`: as before)
+- **The console's upscaler is the engine's default:** DLSS or FSR is used where it is chosen, or where the launcher asks for the automatic choice, as it does (`LARP_UPSCALER_AUTO=1`).
+- **`async_compute_enabled = on` in `settings.ini` is kept,** with the game's own five recording threads. It was turned off without a word on processors with 16 threads and more.
+- **Two more ways the game ends itself are answered, in both versions:** a model with a part of its description gone (the guard of 1.12 looked at the table alone), and an interior that is no longer there.
+- **Cards under 10 GB:** pictures the game has not drawn to for a minute leave the card from three quarters of its memory on, not nine tenths.
+- **The counter says "native" only where the picture is drawn at the size of the output.** It said so of the game's own upscaler too.
+- **The program carries its name:** new installs hold `NebulaEngine.exe` in place of `vodka.exe`, with an icon, a version and the licence in the file's properties. Updates keep the file name there was, which the driver's profile for this program is tied to.
+
+What stays apart from the console: loops of shaders are left after 128, 256 or 4096 steps (without it a cutscene lost the card), and on AMD a ray tracing pass whose structure is not built yet is left out (those cards can hang on it), as are two small prepasses of glass and lamps.
+
 ## Nebula Engine 2.0 (2027)
 
 Based on Tequila 1.1.0 (recompdev, GPL-3.0). FPS: see the release's page; nothing is claimed here that was not measured in the game.

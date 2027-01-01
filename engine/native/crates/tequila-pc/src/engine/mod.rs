@@ -7,6 +7,7 @@ use std::sync::atomic::AtomicUsize;
 
 use larp_game::hooks::{Function, Hooks};
 
+mod absent_interior;
 mod addon_records;
 mod aim_selection;
 mod at_speed;
@@ -26,6 +27,7 @@ mod junctionguard;
 pub mod crowds;
 mod csm_tuning;
 pub mod cutscene_bars;
+mod dead_drawable;
 mod depth_copy;
 pub mod draw_distance;
 mod early;
@@ -395,6 +397,8 @@ pub unsafe fn install(base: usize) -> Result<(), String> {
     event_pool::install(base);
     vehicle_lod_distances::install(base);
     interior_bounds::install(base);
+    dead_drawable::install(base);
+    absent_interior::install(base);
     entity_components::install(base);
     page_transitions::install(base);
     model_check::install(base);

@@ -1455,11 +1455,22 @@ fn wait_until_ready(p: &Arc<Pending>, frame: u64) {
     }
 }
 
-/// `LARP_WAIT_PIPELINES=1` forces synchronous waits even on depth-tested world
-/// geometry and shadow PSOs (useful for deterministic benchmarks or debugging).
+/// Whether every draw waits until its pipeline is made, world geometry, shadows, effects and quad mask variants alike: as on
+/// the console, nothing is left out of a picture. On by default since Nebula Engine 2.1; `LARP_WAIT_PIPELINES=0` has the
+/// small budgets a frame again (`crate::viking_drop`), which lose an effect or a car for up to a second instead of standing still.
 fn wait_all_graphics() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("LARP_WAIT_PIPELINES").is_some_and(|v| v == "1"))
+    *ON.get_or_init(|| wait_all_asked(std::env::var("LARP_WAIT_PIPELINES").ok().as_deref()))
+}
+
+fn wait_all_asked(asked: Option<&str>) -> bool {
+    !asked.is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "0" | "off" | "false"))
+}
+
+#[test]
+fn every_draw_waits_unless_told_otherwise() {
+    assert!(wait_all_asked(None) && wait_all_asked(Some("1")) && wait_all_asked(Some("")));
+    assert!(!wait_all_asked(Some("0")) && !wait_all_asked(Some(" OFF ")));
 }
 
 /// Draws left out within their pipeline's grace (`crate::viking_drop`),
@@ -2354,12 +2365,12 @@ fn quad_key(key: &str) -> String {
     blake3::hash(format!("{key} quad mask").as_bytes()).to_hex()[..32].to_owned()
 }
 
-/// The listed pipelines all of whose programs are made as by 1.12 (`recent`) or by the releases before it
+/// The listed pipelines all of whose programs are made as by `than`
 /// ([`crate::earlier`]), with their quad mask variants, by key.
-pub(super) fn kept_keys(recent: bool) -> HashSet<[u8; 16]> {
+pub(super) fn kept_keys(than: Option<crate::earlier::Release>) -> HashSet<[u8; 16]> {
     let mut kept = HashSet::new();
     for listed in super::created::list() {
-        if listed.shaders.iter().any(|(_, hash)| crate::earlier::changed(hash, recent)) {
+        if listed.shaders.iter().any(|(_, hash)| crate::earlier::changed(hash, than)) {
             continue;
         }
         let key = listed.key();

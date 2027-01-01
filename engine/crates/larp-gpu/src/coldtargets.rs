@@ -79,10 +79,12 @@ fn mode() -> Mode {
     })
 }
 
-/// Nine tenths of the target: below it an eviction would win nothing and
-/// could cost the frame that needs the copy again.
+/// Three quarters of the target. Nebula 2.1: it was nine tenths, which an 8 GB card reaches only in a burst. In a drive of
+/// 13 minutes on an RTX 4060 the use stood at 84 to 88 % of the target, with up to 190 MB of copies that had rested for a
+/// minute and more, and a burst then found the card that much fuller. What an eviction may cost stays bounded: one copy a
+/// second, and each that comes back rests twice as long the next time ([`Rest::due`]).
 fn short(f: Figures) -> bool {
-    f.budget != 0 && f.used >= f.target() / 10 * 9
+    f.budget != 0 && f.used >= f.target() / 4 * 3
 }
 
 /// What the looks so far say of a copy.
@@ -354,9 +356,9 @@ mod tests {
     }
 
     #[test]
-    fn only_a_card_near_its_target_is_short() {
+    fn only_a_card_three_quarters_full_is_short() {
         let f = Figures { budget: 15 << 30, system: 15 << 30, used: 0 };
-        let near = f.target() / 10 * 9;
+        let near = f.target() / 4 * 3;
         assert!(!short(f));
         assert!(!short(Figures { used: near - 1, ..f }));
         assert!(short(Figures { used: near, ..f }));

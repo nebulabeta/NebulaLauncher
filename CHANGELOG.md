@@ -1,5 +1,18 @@
 # Notes de version
 
+## 1.53.0 — Nebula Engine 2.1 : stabilité et fidélité
+
+- **Moins de plantages :** deux plantages vus en vraie partie sont maintenant évités, en classique et en natif : un modèle dont une partie a disparu, et un intérieur qui n'est plus là.
+- **Plus rien ne manque à l'image :** le moteur attend chaque objet au lieu de le sauter. En échange, un effet jamais vu peut coûter une courte attente la première fois.
+- **Plus proche de la console :** les réglages console que tu écris dans `settings.ini` sont respectés, même le calcul asynchrone, qui était coupé sans le dire.
+- **Cartes de 8 Go :** les images de travail que le jeu n'utilise plus quittent la carte plus tôt.
+- **AMD :** les protections, l'image et la mémoire valent aussi pour les Radeon. Les profils parlent de FSR et plus de DLSS, et le rendu en pleine résolution est proposé.
+- **Intel Arc :** XeSS peut enfin être choisi, pour l'image et pour la génération d'images. Pas testé sur une vraie carte Intel.
+- **Compteur en jeu :** il n'écrit « natif » que si l'image est vraiment dessinée à la taille de la sortie.
+- **Crédits :** un bouton « Licences et crédits » ouvre la liste complète, sur la page Moteurs.
+- **À savoir :** aucun gain de FPS n'est annoncé, cette version n'a pas été mesurée en jeu. Les shaders préparés avec la 2.0 sont gardés en classique.
+- **Au moindre souci :** le bouton « Revenir à la version » de l'accueil remet le moteur que tu avais avant.
+
 ## 1.52.1 — Anglais complet, moteur facile à trouver
 
 - **Anglais complet :** en anglais, toutes les pages, les bulles d'aide, les menus et les messages sont maintenant traduits. En espagnol et en russe, ce qui n'était pas encore traduit s'affiche en anglais au lieu du français.

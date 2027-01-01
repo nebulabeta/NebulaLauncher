@@ -132,11 +132,29 @@ fn upscaler_of(taken: u64) -> u32 {
     (taken >> UPSCALER_SHIFT) as u32
 }
 
-/// The upscaler asked for, as it can answer: the default is DLSS where it
-/// is ready, else FSR where it is, else the title's own; one asked that is
+/// What nothing asked for means: the title's own upscaler, as on the console. `LARP_UPSCALER_AUTO=1` (the Nebula launcher's
+/// "automatic") has DLSS where it is ready, else FSR.
+fn picks_by_itself() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| auto_asked(std::env::var("LARP_UPSCALER_AUTO").ok().as_deref()))
+}
+
+fn auto_asked(asked: Option<&str>) -> bool {
+    asked.is_some_and(|v| v.trim() == "1")
+}
+
+#[test]
+fn the_consoles_upscaler_is_the_default() {
+    assert!(!auto_asked(None) && !auto_asked(Some("")) && !auto_asked(Some("0")));
+    assert!(auto_asked(Some(" 1 ")));
+}
+
+/// The upscaler asked for, as it can answer: the default is the title's own
+/// ([`picks_by_itself`]: DLSS where it is ready, else FSR); one asked that is
 /// not ready leaves the title's own ([`status`] says why).
 fn asked_upscaler() -> u32 {
     match ASKED_UPSCALER.load(Relaxed) {
+        DEFAULT if !picks_by_itself() => OWN,
         DEFAULT => [DLSS, FSR].into_iter().find(|&u| ready(u)).unwrap_or(OWN),
         u if ready(u) => u,
         _ => OWN,
