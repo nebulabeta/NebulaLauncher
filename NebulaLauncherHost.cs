@@ -77,7 +77,7 @@ internal static class NebulaLauncherHost
                     return 0;
                 }
                 if (exitCode != 0)
-                    MessageBox.Show("Nebula s’est arrêté avant d’afficher son interface (code " + exitCode + ").\nJournal : " + Path.Combine(appRoot, "startup-errors.log"), "Nebula Launcher", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show((InFrench(appRoot) ? "Nebula s’est arrêté avant d’afficher son interface (code " + exitCode + ").\nJournal : " : "Nebula stopped before showing its window (code " + exitCode + ").\nLog: ") + Path.Combine(appRoot, "startup-errors.log"), "Nebula Launcher", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return exitCode;
             }
         }
@@ -85,13 +85,18 @@ internal static class NebulaLauncherHost
         {
             NebulaIntro.Close();
             AppendLog(appRoot, "Erreur de l’hôte : " + ex.ToString());
-            MessageBox.Show("Impossible de démarrer Nebula : " + ex.Message, "Nebula Launcher", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show((InFrench(appRoot) ? "Impossible de démarrer Nebula : " : "Nebula could not start: ") + ex.Message, "Nebula Launcher", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
         finally
         {
             try { if (Directory.Exists(updateDir)) Directory.Delete(updateDir, true); } catch { }
         }
+    }
+
+    private static bool InFrench(string appRoot)
+    {
+        try { string language = Path.Combine(appRoot, "ui-language.txt"); return !File.Exists(language) || File.ReadAllText(language).Trim() == "fr"; } catch { return true; }
     }
 
     /// <summary>The opening, unless the player turned it off, Windows' animations are off or the PC draws without its card.</summary>

@@ -345,7 +345,7 @@ $translationRows = @'
 ["D'après ta partie du", "Based on your session of", "Según tu partida del", "По вашей игре от"],
 ["Plus précis après ta prochaine partie", "More precise after your next session", "Más preciso tras tu próxima partida", "Точнее после следующей игры"],
 ["Moins de plantages et une image plus propre. Tes mods, tes réglages et tes shaders sont gardés. Tu pourras revenir à ta version d'avant depuis l'accueil.", "Fewer crashes and a cleaner picture. Your mods, settings and shaders are kept. You can go back to your earlier version from the home page.", "Menos cierres y una imagen más limpia. Se conservan tus mods, ajustes y shaders. Puedes volver a tu versión anterior desde el inicio.", "Меньше вылетов и чище картинка. Моды, настройки и шейдеры сохраняются. К прежней версии можно вернуться с главной страницы."],
-["Mémoire vidéo estimée", "Estimated video memory", "Memoria de vídeo estimada", "Видеопамять (оценка)"],
+["Mémoire vidéo estimée", "Video memory", "Memoria de vídeo estimada", "Видеопамять (оценка)"],
 ["Autre idée", "Another idea", "Otra idea", "Другой вариант"],
 ["Remettre comme avant", "Put it back", "Volver a lo anterior", "Вернуть как было"],
 ["Garder", "Keep", "Mantener", "Оставить"],
@@ -368,11 +368,1183 @@ foreach ($row in $translationRows) {
     $key = ([string]$row[0]).Replace([char]0x2019,[char]0x27).Replace([char]0x02BC,[char]0x27)
     $script:UiTranslations[$key] = @{ en=[string]$row[1]; es=[string]$row[2]; ru=[string]$row[3] }
 }
+# English of every text the table above does not have whole: sentences, and the fixed parts of those put together while running.
+# One per line, French then English. Spanish and Russian fall back on it.
+$script:UiEnglish = @'
+Échec du chargement des assemblies de démarrage :	Startup assemblies failed to load:
+Nebula ne peut pas charger ses composants graphiques :	Nebula cannot load its graphics components:
+→ 4x (le maximum de Nebula Engine)	→ 4x (the highest Nebula Engine takes)
+→ 120 (le moteur utilisé ne connaît pas encore cette limite)	→ 120 (the engine in use does not know this limit yet)
+graphics = ultra → qualités du jeu en ultra + ray tracing matériel	graphics = ultra → the game's qualities at ultra + hardware ray tracing
+memory_saver : pas d'équivalent dans Nebula Engine Beta, qui rend la VRAM plus tôt quand elle dépasse le budget et garde moins de pages sous 16 Go de RAM. Pour la VRAM, utilise la réserve VRAM / le garde-fou 8 Go de Nebula.	memory_saver: no equivalent in Nebula Engine Beta, which frees VRAM earlier when it goes over budget and keeps fewer pages under 16 GB of RAM. For VRAM, use Nebula's VRAM reserve / 8 GB guard.
+prompts : Nebula Engine garde les icônes de boutons du jeu; ligne mise en commentaire.	prompts: Nebula Engine keeps the game's button icons; line commented out.
+Le jeu tourne encore. Termine ta session avant de convertir.	The game is still running. End your session before converting.
+Les shaders optimisés de Nebula Engine sont complets.	Nebula Engine's optimized shaders are complete.
+La copie locale de ce moteur ne contient pas les fichiers manquants. Rien n'a été changé.	The local copy of this engine does not have the missing files. Nothing was changed.
+fichier(s) remis depuis la copie du moteur gardée sur ton PC.	file(s) put back from the copy of the engine kept on your PC.
+(clé inconnue de Nebula Engine : Nebula la convertit)	(key unknown to Nebula Engine: Nebula converts it)
+(valeur refusée par Nebula Engine : Nebula la remplace)	(value refused by Nebula Engine: Nebula replaces it)
+Choisis le dossier de jeu contenant game_scarlett_master.exe. Nebula ne copie aucun fichier du jeu.	Choose the game folder that contains game_scarlett_master.exe. Nebula copies no game file.
+Configuration annulée : choisis le dossier du jeu pour continuer.	Setup cancelled: choose the game folder to continue.
+Le dossier choisi ne contient pas game_scarlett_master.exe.	The chosen folder does not contain game_scarlett_master.exe.
+Ce fichier n'existe pas.	This file does not exist.
+Ce fichier est le jeu ou le launcher, pas le moteur.	This file is the game or the launcher, not the engine.
+Il manque à côté du moteur :	Missing beside the engine:
+. Choisis le moteur dans son dossier complet, sans déplacer le fichier seul.	. Choose the engine inside its complete folder, without moving the file alone.
+Choisis le programme du moteur, dans son dossier complet	Choose the engine's program, inside its complete folder
+Programme du moteur	Engine program
+un fichier reçu n'est pas celui attendu (empreinte différente)	a downloaded file is not the expected one (different hash)
+une archive contient un chemin interdit	an archive contains a forbidden path
+il faut au moins 2 Go libres sur le disque	at least 2 GB of free disk space is needed
+Étape 1 sur	Step 1 of
+le nouveau moteur n'est pas celui attendu	the new engine is not the expected one
+Étape 2 sur	Step 2 of
+: shaders du moteur	: engine shaders
+Ferme le jeu avant de changer de moteur.	Close the game before changing engine.
+Ce moteur est introuvable ou son fichier a changé.	This engine cannot be found or its file has changed.
+Le moteur n'a pas été changé :	The engine was not changed:
+est de retour. Tes mods, tes réglages et tes shaders sont gardés.	is back. Your mods, settings and shaders are kept.
+Ferme le jeu avant de mettre le moteur à jour.	Close the game before updating the engine.
+. Tu peux réessayer depuis la page Outils.	. You can try again from the Tools page.
+Nebula Engine Beta est à jour (version	Nebula Engine Beta is up to date (version
+). Tes mods, tes réglages et tes shaders sont gardés.	). Your mods, settings and shaders are kept.
+Nebula Engine Beta est installé. Tu peux jouer.	Nebula Engine Beta is installed. You can play.
+Le moteur est en cours d'installation. Attends la fin, puis réessaie.	The engine is being installed. Wait until it is done, then try again.
+Il manque le moteur	The engine is missing
+Mise à jour de Nebula Engine Beta	Updating Nebula Engine Beta
+Installation de Nebula Engine Beta	Installing Nebula Engine Beta
+Le moteur n'a pas pu être mis à jour.	The engine could not be updated.
+Le moteur n'a pas pu être installé.	The engine could not be installed.
+est disponible.	is available.
+Installe le moteur pour jouer.	Install the engine to play.
+Nebula Engine Beta n'est pas encore sur ce PC. Nebula télécharge tout, vérifie chaque fichier et le range. Le jeu n'est pas fourni.	Nebula Engine Beta is not on this PC yet. Nebula downloads everything, checks each file and puts it in place. The game is not provided.
+Un autre moteur est sur ce PC :	Another engine is on this PC:
+. Utilise-le seulement si tu sais d'où il vient.	. Only use it if you know where it comes from.
+XeMFG non requis pour le GPU détecté.	XeMFG not needed for the detected GPU.
+XeMFG : en attente du moteur.	XeMFG: waiting for the engine.
+Récupération des runtimes XeSS officiels manquants pour XeMFG. Vérification SHA-256 avant installation.	Getting the official XeSS runtimes missing for XeMFG. SHA-256 check before installing.
+L'archive XeSS officielle ne correspond pas à son empreinte attendue.	The official XeSS archive does not match its expected hash.
+Fichier manquant dans l'archive Intel :	File missing in the Intel archive:
+L'empreinte du fichier Intel	The hash of the Intel file
+ne correspond pas.	does not match.
+Le moteur actuel n'a pas de copie dans le dossier « engines ». Rien n'a été changé.	The current engine has no copy in the "engines" folder. Nothing was changed.
+Ferme le jeu avant cette réparation.	Close the game before this repair.
+Le moteur en place n'est pas reconnu : réparation annulée.	The engine in place is not recognized: repair cancelled.
+Le chemin du moteur contient un caractère que Windows ne peut pas transmettre.	The engine's path contains a character Windows cannot pass on.
+la commande n'a pas répondu en une minute	the command did not answer within a minute
+Le réglage n'a pas été remis :	The setting was not restored:
+RTX 50 : DLSS natif; 2× conseillé par défaut. Les multiplicateurs supérieurs augmentent les images générées, pas le rythme de rendu réel.	RTX 50: native DLSS; 2× recommended by default. Higher multipliers add generated frames, not real rendering speed.
+RTX 30 : DLSS SR; Frame Generation 2× via Unlocker uniquement avec XeMFG vérifié. Le modèle K reste le choix léger; le profil RTX 3070 vise 60 FPS natifs et FG 2×, soit 120 affichés au mieux si 60 natifs sont tenus, pas 120 FPS calculés.	RTX 30: DLSS SR; 2× Frame Generation through Unlocker only with a verified XeMFG. Model K stays the light choice; the RTX 3070 profile aims at 60 native FPS and 2× FG, so 120 displayed at best if 60 native are held, not 120 rendered FPS.
+RTX 30 : DLSS SR; M/L peuvent coûter davantage sans FP8. Le modèle K offre un bon équilibre; FG tierce reste désactivée par défaut.	RTX 30: DLSS SR; M/L can cost more without FP8. Model K is a good balance; third-party FG stays off by default.
+RTX 20 : DLSS modèle K, le plus léger pour cette carte. La Frame Generation tierce reste désactivée par défaut; tu peux l'activer toi-même.	RTX 20: DLSS model K, the lightest for this card. Third-party Frame Generation stays off by default; you can turn it on yourself.
+RTX 40 : DLSS SR et FG 2×; les options Unlocker sont limitées aux runtimes vérifiés.	RTX 40: DLSS SR and 2× FG; the Unlocker options are limited to verified runtimes.
+RTX 40 : DLSS SR et FG 2×. Auto laisse Nebula Engine et le pilote choisir selon le mode de rendu.	RTX 40: DLSS SR and 2× FG. Auto lets Nebula Engine and the driver choose by rendering mode.
+RTX : FSR/XeSS Frame Generation 2× est disponible en option avec les runtimes; le profil laisse cette génération désactivée par défaut.	RTX: FSR/XeSS 2× Frame Generation is available as an option with the runtimes; the profile leaves it off by default.
+Intel Arc : XeSS est choisi comme upscaler si son runtime est installé; FSR reste disponible en secours. La génération XeSS se règle séparément.	Intel Arc: XeSS is chosen as the upscaler if its runtime is installed; FSR stays available as a fallback. XeSS generation is set separately.
+Intel Arc : sans runtime XeSS, le profil choisit FSR si disponible, sinon le rendu du jeu.	Intel Arc: without the XeSS runtime, the profile chooses FSR if available, otherwise the game's own rendering.
+Radeon RDNA 2+ avec Nebula Engine Beta : prise en charge expérimentale. FSR est le profil par défaut; FG FSR/XeSS 2× reste optionnelle et dépend des runtimes.	Radeon RDNA 2+ with Nebula Engine Beta: experimental support. FSR is the default profile; FSR/XeSS 2× FG stays optional and depends on the runtimes.
+Support Radeon expérimental dans Nebula Engine Beta pour RX 6000/7000/9000; cette carte ou cette version n'est pas confirmée. Utilise FSR/Auto et garde la Frame Generation désactivée.	Experimental Radeon support in Nebula Engine Beta for RX 6000/7000/9000; this card or this version is not confirmed. Use FSR/Auto and keep Frame Generation off.
+Streamline manque : Frame Generation désactivée; DLSS Super Resolution reste disponible si son runtime est installé.	Streamline is missing: Frame Generation off; DLSS Super Resolution stays available if its runtime is installed.
+Profil prudent basé sur le matériel détecté; les fonctions non confirmées restent désactivées.	Careful profile based on the detected hardware; unconfirmed features stay off.
+Un téléchargement est déjà en cours.	A download is already running.
+Mo) depuis la source utilisée par Nebula Engine ?	MB) from the source Nebula Engine uses?
+Nebula vérifie l'empreinte SHA-256 fixée par Nebula Engine et n'écrit que dans	Nebula checks the SHA-256 hash fixed by Nebula Engine and only writes in
+\ ; aucun fichier existant n'est remplacé.	\ ; no existing file is replaced.
+empreinte de l'archive différente de celle fixée par Nebula Engine	the archive's hash differs from the one fixed by Nebula Engine
+aucun	no
+de l'archive n'a l'empreinte fixée par Nebula Engine	in the archive has the hash fixed by Nebula Engine
+empreinte du fichier différente de celle fixée par Nebula Engine	the file's hash differs from the one fixed by Nebula Engine
+Choisis l'option dans Graphiques puis Appliquer.	Choose the option in Graphics, then Apply.
+Téléchargement de	Downloading
+lancé en arrière-plan. Nebula reste utilisable et te prévient à la fin.	started in the background. Nebula stays usable and tells you when it is done.
+Débruitage IA des reflets et éclairages en ray tracing.	AI denoising of ray-traced reflections and lighting.
+Frame Generation 3×/4× sur RTX 20/30/40.	3×/4× Frame Generation on RTX 20/30/40.
+Accélère DLSS sur RTX 20 et 30.	Speeds up DLSS on RTX 20 and 30.
+DLSS 5 Neural Rendering (expérimental, ~711 Mo, coûte des FPS).	DLSS 5 Neural Rendering (experimental, ~711 MB, costs FPS).
+Ferme le jeu avant d'installer des runtimes.	Close the game before installing runtimes.
+Tous les runtimes utiles à ta carte sont déjà là.	All the runtimes useful for your card are already there.
+scripts\get-runtimes.ps1 manque dans le dossier Nebula Engine. Rien n'a été installé.	scripts\get-runtimes.ps1 is missing in the Nebula Engine folder. Nothing was installed.
+Nebula utilise le script officiel de Nebula Engine, qui vérifie chaque fichier (SHA-256 et signature). Seuls les runtimes absents sont installés.	Nebula uses Nebula Engine's official script, which checks each file (SHA-256 and signature). Only missing runtimes are installed.
+Installation de	Installing
+Ferme le jeu avant de changer les graphismes.	Close the game before changing the graphics.
+DLSS 5 demande une carte NVIDIA RTX. Sur ta carte, le profil Qualité donne la meilleure image possible.	DLSS 5 needs an NVIDIA RTX card. On your card, the Quality profile gives the best picture possible.
+DLSS 5 Neural Rendering est trop lourd pour	DLSS 5 Neural Rendering is too heavy for
+Go) : mesuré sur une RTX 4060, 6 à 9 vraies images par seconde en 1440p, puis Nebula Engine le coupe faute de mémoire vidéo. Les routes et les passants se chargent alors en retard.	GB): measured on an RTX 4060, 6 to 9 real frames per second at 1440p, then Nebula Engine turns it off for lack of video memory. Roads and pedestrians then load late.
+Nebula applique à la place le profil le plus beau qui reste fluide sur ta carte : DLSS Qualité, textures nettes, distance de vue et foule complètes, reflets hauts, DLSS 5 coupé	Nebula applies instead the best-looking profile that stays smooth on your card: DLSS Quality, sharp textures, full view distance and crowds, high reflections, DLSS 5 off
+, Frame Generation 2× si ta carte la gère. Tes réglages actuels sont sauvegardés.	, 2× Frame Generation if your card supports it. Your current settings are backed up.
+Attention : à ta dernière partie, Nebula Engine a coupé DLSS 5 au bout de quelques minutes, « mémoire vidéo insuffisante ». Sur	Warning: in your last session, Nebula Engine turned DLSS 5 off after a few minutes, "not enough video memory". On
+Go, le modèle de DLSS 5 tient mal à côté du jeu.	GB, the DLSS 5 model hardly fits beside the game.
+Nebula peut réessayer en libérant plus de mémoire (textures 2 niveaux en moins, réserve VRAM à 0, ray tracing coupé), sans garantie. Réessayer ?	Nebula can try again by freeing more memory (textures 2 levels lower, VRAM reserve at 0, ray tracing off), without guarantee. Try again?
+pour	for
+Go), DLSS, Frame Generation 2× si ta carte la gère, Reflex, image sans flou	GB), DLSS, 2× Frame Generation if your card supports it, Reflex, picture without blur
+, ray tracing gardé (le couper casse l'éclairage des intérieurs)	, ray tracing kept (turning it off breaks indoor lighting)
+. Tes réglages actuels sont sauvegardés : un bouton les remet.	. Your current settings are backed up: one button brings them back.
+Appliquer les graphismes DLSS 5 ?	Apply the DLSS 5 graphics?
+DLSS 5 est expérimental : il embellit l'image mais coûte des FPS et peut montrer des défauts (visages, reflets).	DLSS 5 is experimental: it improves the picture but costs FPS and can show flaws (faces, reflections).
+DLSS 5 est expérimental : il embellit l'image mais coûte des FPS. Continuer ?	DLSS 5 is experimental: it improves the picture but costs FPS. Continue?
+Graphismes DLSS 5 prêts. Lance le jeu : F10 > Graphics montre « Neural Rendering ». Si l'image ou les FPS ne te plaisent pas, bouton « Revenir à mes réglages d'avant » sur l'accueil.	DLSS 5 graphics ready. Start the game: F10 > Graphics shows "Neural Rendering". If you do not like the picture or the FPS, use "Back to my previous settings" on the home page.
+Graphismes nets appliqués, DLSS 5 coupé. Si tu préfères tes anciens réglages, bouton « Revenir à mes réglages d'avant » sur l'accueil.	Sharp graphics applied, DLSS 5 off. If you prefer your old settings, use "Back to my previous settings" on the home page.
+Remettre tes réglages du	Restore your settings of
+(avant DLSS 5) ? Les réglages actuels sont sauvegardés eux aussi.	(before DLSS 5)? The current settings are backed up too.
+Tes réglages d'avant DLSS 5 sont remis.	Your settings from before DLSS 5 are back.
+Indisponible : Reflex 2 Frame Warp demande une NVIDIA RTX.	Unavailable: Reflex 2 Frame Warp needs an NVIDIA RTX.
+Ta carte est compatible, mais nvngx_latewarp.dll (signé NVIDIA) manque dans le dossier dlss. Nebula ne le télécharge plus : sa source n'est plus sûre.	Your card is compatible, but nvngx_latewarp.dll (signed by NVIDIA) is missing in the dlss folder. Nebula no longer downloads it: its source is no longer safe.
+Expérimental (Nebula Engine Beta) : tourne la vue 3D vers ta visée juste avant l'affichage, HUD intact. Demande un upscaler; marche seul ou avec la Frame Generation DLSS, pas avec celle de FSR/XeSS.	Experimental (Nebula Engine Beta): turns the 3D view towards your aim just before display, HUD intact. Needs an upscaler; works alone or with DLSS Frame Generation, not with FSR/XeSS.
+Reflex sur « Activé » au lieu de « Boost »	Reflex on "On" instead of "Boost"
+Frame Generation à 2x au lieu de 3x ou 4x	Frame Generation at 2x instead of 3x or 4x
+Commandes de dessin prioritaires sur le processeur	Draw commands given priority on the processor
+Shaders préparés avant de jouer	Shaders prepared before playing
+Garde anti-crash du jeu	Game crash guard
+: le même crash est revenu, correction retirée.	: the same crash came back, fix removed.
+partie(s) sans ce crash. Il en faut 3 pour la garder.	session(s) without this crash. It takes 3 to keep it.
+: la partie a crashé, essai à refaire.	: the session crashed, trial to be done again.
+: partie trop courte pour juger, essai à refaire.	: session too short to judge, trial to be done again.
+: ça n'aide pas (	: it does not help (
+Le réglage NVIDIA anti-crash a disparu : remets-le avec le bouton plus bas, avant d'essayer autre chose.	NVIDIA's anti-crash setting is gone: put it back with the button below before trying anything else.
+Le moteur installé maintenant corrige cette cause.	The engine installed now fixes this cause.
+Pas de correction automatique connue pour ce crash. Sa cause est détaillée plus bas.	No automatic fix known for this crash. Its cause is detailed below.
+Pas d'autre correction à essayer pour cette cause.	No other fix to try for this cause.
+Pas de correction automatique pour cette cause.	No automatic fix for this cause.
+la carte graphique ou son pilote a cessé de répondre.	the graphics card or its driver stopped responding.
+le jeu est resté bloqué trop longtemps.	the game was stuck for too long.
+un mod est en cause (	a mod is at fault (
+l'erreur vient du code du jeu.	the error comes from the game's code.
+le ray tracing du moteur a ouvert une donnée disparue.	the engine's ray tracing opened data that was gone.
+l'erreur vient de	the error comes from
+minutes de jeu.	minutes of play.
+minutes de jeu, à	minutes of play, at
+, surtout à cause de :	, mostly because of:
+Corrections de Nebula	Nebula's fixes
+Essayer à la prochaine partie :	To try in the next session:
+Tes réglages ne sont pas modifiés. Nebula compare ensuite les deux parties et retire la correction si elle n'aide pas. Pendant l'essai, cette option ne bouge pas dans F10.	Your settings are not changed. Nebula then compares both sessions and removes the fix if it does not help. During the trial, this option does not move in F10.
+: à l'essai à la prochaine partie.	: on trial in the next session.
+l'image attend son tour pour l'écran (V-Sync, Frame Generation, rythme de l'écran)	the frame waits its turn for the screen (V-Sync, Frame Generation, screen pacing)
+Une limite de FPS un peu sous la fréquence de l'écran ou G-Sync aide; ce n'est pas une question de VRAM.	An FPS limit a little under the screen's refresh rate, or G-Sync, helps; it is not about VRAM.
+Commandes de dessin	Draw commands
+le processeur traduit les commandes du jeu pour la carte, et l'image les attend	the processor translates the game's commands for the card, and the frame waits for them
+Plus il y a d'objets, plus c'est long : foule et trafic plus bas, et pas de programme lourd ouvert pendant le jeu.	The more objects, the longer it takes: lower crowds and traffic, and no heavy program open while playing.
+le processeur a mis trop longtemps à préparer l'image (scripts, trafic, piétons)	the processor took too long to prepare the frame (scripts, traffic, pedestrians)
+Foule et trafic plus bas, et pas de programme lourd ouvert pendant le jeu.	Lower crowds and traffic, and no heavy program open while playing.
+la carte graphique était encore occupée sur l'image d'avant	the graphics card was still busy with the previous frame
+NVIDIA Reflex a retenu l'image pour garder une latence basse	NVIDIA Reflex held the frame back to keep latency low
+Normal en petit nombre; si c'est fréquent, Reflex « on » au lieu de « boost ».	Normal in small numbers; if frequent, Reflex "on" instead of "boost".
+un shader se préparait (premier passage dans un lieu)	a shader was being prepared (first visit to a place)
+Disparaît en rejouant au même endroit; laisse la préparation des pipelines en Équilibré.	Goes away when playing in the same place again; leave pipeline preparation on Balanced.
+des données passaient vers la carte graphique	data was moving to the graphics card
+Signe de VRAM serrée : garde-fou VRAM ou textures un niveau plus bas.	Sign of tight VRAM: VRAM guard or textures one level lower.
+Mémoire de la carte	Card memory
+Nebula Engine réorganisait la mémoire de la carte	Nebula Engine was rearranging the card's memory
+Signe de VRAM serrée : garde-fou VRAM.	Sign of tight VRAM: VRAM guard.
+aucune partie de l'image n'a pris plus de 5 ms seule	no part of the frame took more than 5 ms by itself
+Rien de précis à régler.	Nothing specific to adjust.
+Ferme le jeu avant de changer le ray tracing.	Close the game before changing ray tracing.
+Ray tracing remis en « Matériel » pour la prochaine partie. Le reste de tes réglages ne change pas; la configuration d'avant est copiée dans config-backups.	Ray tracing is back on "Hardware" for the next session. The rest of your settings does not change; the previous configuration is copied to config-backups.
+pendant le ray tracing : le moteur a ouvert une donnée 3D qui n'existait plus	during ray tracing: the engine opened 3D data that no longer existed
+le jeu est resté bloqué trop longtemps et s'est fermé lui-même	the game was stuck for too long and closed itself
+la carte graphique ou son pilote a cessé de répondre	the graphics card or its driver stopped responding
+dans un mod (	in a mod (
+dans le code du jeu lui-même, aucun mod dans la pile	in the game's own code, no mod in the stack
+dans le moteur	in the engine
+dans	in
+Le moteur choisi corrige cette cause.	The chosen engine fixes this cause.
+Nebula Fusion corrige cette cause : page Moteur, « Utiliser ce moteur ».	Nebula Fusion fixes this cause: Engine page, "Use this engine".
+Coupe le MFG-Unlocker s'il est actif, et ferme les programmes lourds avant de jouer.	Turn off MFG-Unlocker if it is active, and close heavy programs before playing.
+Le réglage NVIDIA de mémoire des shaders a disparu : remets-le avec le bouton de l'accueil.	NVIDIA's shader memory setting is gone: put it back with the button on the home page.
+Ferme les programmes lourds avant de jouer. Si ça revient, coupe la Frame Generation pour une partie : on saura si elle est en cause.	Close heavy programs before playing. If it comes back, turn Frame Generation off for one session: that tells whether it is at fault.
+Retire ce mod pour une partie : on saura s'il est en cause.	Remove this mod for one session: that tells whether it is at fault.
+Note ce que tu faisais juste avant : cette cause n'a pas encore de correction connue.	Note what you were doing just before: this cause has no known fix yet.
+un mod est dans la pile du crash (	a mod is in the crash stack (
+dans Nebula Engine	in Nebula Engine
+Note ce que tu faisais dans le menu juste avant et dis-le : le mod en cause est connu.	Note what you were doing in the menu just before and report it: the mod at fault is known.
+Essaie la case « Garde anti-crash : liste d'instances » (Graphiques > Performances). Elle corrige un débordement connu du jeu 1.0.2.1, une des causes possibles de crash dans le code du jeu : ce n'est pas prouvé que ce soit le tien.	Try the "Crash guard: instance list" box (Graphics > Performance). It fixes a known overflow of game 1.0.2.1, one of the possible causes of crashes in the game's code: it is not proven to be yours.
+Le garde anti-crash est déjà actif : ce crash a une autre cause dans le jeu.	The crash guard is already active: this crash has another cause in the game.
+limitée par la mémoire de la carte	limited by the card's memory
+Mo) : bouton « Garde-fou » de Graphiques, ou textures un niveau en dessous.	MB): "Guard" button in Graphics, or textures one level lower.
+limitée par la carte graphique	limited by the graphics card
+Le GPU est le frein : upscaler en Équilibré (le ray tracing reste en Matériel : le couper casse l'éclairage des intérieurs), Ray Reconstruction coupée, sortie à la taille de l'écran.	The GPU is the limit: upscaler on Balanced (ray tracing stays on Hardware: turning it off breaks indoor lighting), Ray Reconstruction off, output at the screen's size.
+limitée par le processeur	limited by the processor
+Le processeur est le frein : densités de foule et de trafic à 75 %, distance de dessin à 90 %, workers en Auto. Le ray tracing coûte peu ici.	The processor is the limit: crowd and traffic density at 75%, draw distance at 90%, workers on Auto. Ray tracing costs little here.
+saccades notées par Nebula Engine : laisse la préparation des pipelines en Équilibré et évite d'ouvrir d'autres programmes lourds pendant le jeu.	stutters noted by Nebula Engine: leave pipeline preparation on Balanced and avoid opening other heavy programs while playing.
+DLSS 5 N'A PAS TOURNÉ : Nebula Engine l'a coupé pour toute la partie, « mémoire vidéo insuffisante ». Sur 8 Go, le modèle de DLSS 5 ne tient pas avec le jeu. Reviens à tes réglages d'avant ou utilise le profil Qualité.	DLSS 5 DID NOT RUN: Nebula Engine turned it off for the whole session, "not enough video memory". On 8 GB, the DLSS 5 model does not fit with the game. Go back to your previous settings or use the Quality profile.
+DLSS 5 N'A PAS TOURNÉ : Nebula Engine l'a mis en pause («	DLSS 5 DID NOT RUN: Nebula Engine paused it ("
+») sans le reprendre.	") without resuming it.
+Coupe la Frame Generation et le MFG-Unlocker pour l'avoir (le profil « Essai DLSS 5 » le fait).	Turn off Frame Generation and MFG-Unlocker to get it (the "DLSS 5 trial" profile does it).
+Libère de la VRAM (textures 1 niveau en moins).	Free some VRAM (textures 1 level lower).
+Les FPS de cette partie sont sans DLSS 5.	This session's FPS are without DLSS 5.
+DLSS 5 A TENU toute la partie	DLSS 5 HELD for the whole session
+vraies images par seconde en moyenne. En dessous de 30, reviens au profil « Net + fluide ».	real frames per second on average. Below 30, go back to the "Sharp + smooth" profile.
+le travail lui-même est long : foule et trafic plus bas	the work itself is long: lower crowds and traffic
+le travail attendait un cœur libre : ferme les programmes lourds	the work was waiting for a free core: close heavy programs
+le jeu n'avait pas fini de donner son travail : ça vient de lui	the game had not finished handing over its work: it comes from the game
+images ont attendu le processeur plus de 25 ms :	frames waited for the processor more than 25 ms:
+% de calcul,	% computing,
+% de file d'attente,	% queueing,
+% à attendre le jeu.	% waiting for the game.
+RAY TRACING COUPÉ pendant cette partie : Nebula Engine prévient que ça casse l'éclairage des intérieurs (zones noires avec des points blancs, objets qui brillent, bloom). Bouton « Remettre le ray tracing » juste en dessous.	RAY TRACING OFF during this session: Nebula Engine warns that it breaks indoor lighting (black areas with white dots, glowing objects, bloom). "Restore ray tracing" button just below.
+Mémoire du PC presque pleine (il restait	PC memory almost full (
+Mo) : Nebula Engine a ralenti la préparation des pipelines. Ferme le navigateur, Discord et les autres programmes lourds avant de jouer.	MB were left): Nebula Engine slowed down pipeline preparation. Close the browser, Discord and other heavy programs before playing.
+Frame Generation à	Frame Generation at
+× : la carte calcule	×: the card computes
+fausses images pour une vraie, ce qui lui prend du temps et fait baisser les vraies images. Sur RTX 40, 2× ou 3× donne un jeu plus réactif.	generated frames for one real frame, which takes its time and lowers the real frames. On RTX 40, 2× or 3× makes the game more responsive.
+Mémoire de Windows trop juste : il reste	Windows memory too tight:
+Go réservables sur	GB can still be reserved out of
+, et le jeu en prend environ 19 en ville. Risque de saccades et de fermeture du jeu.	, and the game takes about 19 in the city. Risk of stutter and of the game closing.
+Ce qui en prend le plus :	What takes the most:
+DLSS 5 Neural Rendering est activé mais ne peut pas tourner :	DLSS 5 Neural Rendering is on but cannot run:
+Reflex 2 Frame Warp est activé mais	Reflex 2 Frame Warp is on but
+Reflex 2 Frame Warp ne marche pas avec la Frame Generation	Reflex 2 Frame Warp does not work with
+: Nebula Engine le bloquera. Choisis la Frame Generation DLSS.	Frame Generation: Nebula Engine will block it. Choose DLSS Frame Generation.
+Windows affiche ton écran en	Windows shows your screen at
+alors qu'il est fait pour	although it is made for
+: le jeu sera étiré et flou. Paramètres Windows > Affichage > Résolution de l'écran.	: the game will be stretched and blurry. Windows Settings > Display > Display resolution.
+. Ferme-le avant de jouer.	. Close it before playing.
+Il ne reste que	Only
+Mo de mémoire libre sur le PC : ferme le navigateur, Discord et les programmes lourds, sinon Nebula Engine ralentit et le jeu saccade.	MB of memory left on the PC: close the browser, Discord and heavy programs, otherwise Nebula Engine slows down and the game stutters.
+Valeur que Nebula Engine ignorerait (Nebula la convertit au lancement) :	Value Nebula Engine would ignore (Nebula converts it at start):
+Expérimental : réseau neuronal NVIDIA appliqué à l'image finie. Demande un upscaler actif. Coûte des FPS et de la VRAM : sur une carte de 8 Go, à essayer avec la résolution neuronale à 75 % ou 50 %.	Experimental: NVIDIA neural network applied to the finished picture. Needs an active upscaler. Costs FPS and VRAM: on an 8 GB card, try it with neural resolution at 75% or 50%.
+Indisponible : DLSS 5 Neural Rendering demande une NVIDIA RTX.	Unavailable: DLSS 5 Neural Rendering needs an NVIDIA RTX.
+Sur RTX 20/30/40, il faut Nebula Engine Beta.	On RTX 20/30/40, Nebula Engine Beta is needed.
+demande 610.88 ou plus récent pour les RTX 20/30/40.	needs 610.88 or newer for RTX 20/30/40.
+RTX 20/30/40 via le chargeur openNR de	RTX 20/30/40 through the openNR loader of
+Ta carte et ton pilote sont compatibles (	Your card and driver are compatible (
+). Il manque dlss-nr-compat\nvngx_dlssnr.dll : bouton ci-dessous (archive de 711 Mo, empreintes fixées par Nebula Engine vérifiées).	). dlss-nr-compat\nvngx_dlssnr.dll is missing: button below (711 MB archive, checked against the hashes fixed by Nebula Engine).
+à installer avant de jouer	to install before playing
+FICHIERS DE SAUVEGARDE, DERNIER	SAVE FILES, LAST ONE
+TEMPÉRATURE PROCESSEUR  non disponible : Windows ne la donne pas sans pilote du fabricant	PROCESSOR TEMPERATURE  not available: Windows does not give it without the maker's driver
+Mo de RAM	MB of RAM
+Moniteur arrêté après 3 erreurs (détails dans nebula.log).	Monitor stopped after 3 errors (details in nebula.log).
+Style enregistré. Il s'appliquera au prochain démarrage de Nebula.	Style saved. It applies the next time Nebula starts.
+. Enregistre-le seulement si tu veux activer ce profil; Nebula crée une copie des réglages actuels lors de la sauvegarde.	. Save it only if you want to use this profile; Nebula copies the current settings when saving.
+Image nette sélectionnée : flou de mouvement, profondeur de champ, mirage de chaleur, vignettes et bords sombres désactivés; netteté RCAS 0.3; textures au LOD NVIDIA (mip bias auto). Si des blocs carrés apparaissent sur les bords, réactive « Bords sombres » (option partielle dans Nebula Engine). Rien n'est écrit avant « Appliquer ».	Sharp picture selected: motion blur, depth of field, heat haze, vignettes and dark edges off; RCAS sharpness 0.3; textures at NVIDIA's LOD (auto mip bias). If square blocks appear at the edges, turn "Dark edges" back on (partial option in Nebula Engine). Nothing is written before "Apply".
+Sortie	Output
+: les tampons de sortie, de génération d'images et de l'UI suivent cette taille.	: the output, frame generation and UI buffers follow this size.
+La sortie dépasse l'écran (	The output is larger than the screen (
+px pour un écran de	px for a
+px) : coût sans gain visible.	px screen): cost without visible gain.
+Upscaler du jeu (TAAU) : pas de DLSS/FSR actif.	The game's upscaler (TAAU): no DLSS/FSR active.
+DLAA / natif : rendu interne à pleine taille, le plus coûteux.	DLAA / native: internal rendering at full size, the most expensive.
+Textures complètes : chaque niveau en moins retire environ les trois quarts de la mémoire des textures proches (doc Nebula Engine).	Full textures: each level lower removes about three quarters of the memory of nearby textures (Nebula Engine documentation).
+Ray Reconstruction : modèle DLSS-RR chargé en plus du DLSS.	Ray Reconstruction: DLSS-RR model loaded on top of DLSS.
+Distance de dessin au-dessus de 100 % : plus d'objets et de textures chargés au loin.	Draw distance above 100%: more objects and textures loaded in the distance.
+textures « 1 niveau en moins »	textures "1 level lower"
+sortie à la taille de l'écran	output at the screen's size
+mode Quality au lieu de DLAA	Quality mode instead of DLAA
+réserve VRAM de 1 Go si un navigateur ou OBS reste ouvert	VRAM reserve of 1 GB if a browser or OBS stays open
+ou le bouton « Garde-fou	or the "Guard
+Go » qui fait tout ça en gardant le ray tracing	GB" button, which does all of this and keeps ray tracing
+Conseil pour	Advice for
+Risque VRAM	VRAM risk
+• sortie	• output
+• rendu interne ≈	• internal rendering ≈
+Le modèle DLSS 5 de Nebula Engine n'est pas installé : utilise d'abord « Graphismes DLSS 5 » sur l'accueil, qui le télécharge (même source et même empreinte que Nebula Engine).	Nebula Engine's DLSS 5 model is not installed: first use "DLSS 5 graphics" on the home page, which downloads it (same source and same hash as Nebula Engine).
+Essai DLSS 5 sélectionné : le vrai DLSS 5 de Nebula Engine avec son modèle à 25 %, ray tracing gardé (le couper casse l'éclairage des intérieurs) (au lieu de 100 % dans tes parties précédentes : moins de travail pour la carte, un peu moins de détails fins), DLSS Équilibré, Frame Generation et MFG-Unlocker coupés (avec eux, Nebula Engine met DLSS 5 en pause), textures 1 niveau en moins, Reflex. Ce n'est pas garanti : après la partie, l'accueil montre si DLSS 5 a tenu et tes vraies FPS. Rien n'est écrit avant « Appliquer ».	DLSS 5 trial selected: Nebula Engine's real DLSS 5 with its 25% model, ray tracing kept (turning it off breaks indoor lighting) (instead of 100% in your previous sessions: less work for the card, slightly less fine detail), DLSS Balanced, Frame Generation and MFG-Unlocker off (with them, Nebula Engine pauses DLSS 5), textures 1 level lower, Reflex. It is not guaranteed: after the session, the home page shows whether DLSS 5 held and your real FPS. Nothing is written before "Apply".
+Net + fluide sélectionné : ray tracing gardé en Matériel (le couper casse l'éclairage des intérieurs, d'après Nebula Engine), textures 1 niveau en moins au lieu de 2 (plus nettes), DLSS Quality gardé, netteté 0.3 au lieu de 1 (pas de halos ni de scintillement), Frame Generation 2× au lieu de 3× à 6× (moins de latence, MFG-Unlocker remis sur « Comme la Frame Generation »), DLSS 5 coupé, Reflex activé (Boost retenait l'image : 512 saccades sur 797 dans une partie d'une heure ici), foule 100 %, réserve 1 Go, flous coupés. Rien n'est écrit avant « Appliquer ».	Sharp + smooth selected: ray tracing kept on Hardware (turning it off breaks indoor lighting, according to Nebula Engine), textures 1 level lower instead of 2 (sharper), DLSS Quality kept, sharpness 0.3 instead of 1 (no halos or shimmer), Frame Generation 2× instead of 3× to 6× (less latency, MFG-Unlocker back on "Same as Frame Generation"), DLSS 5 off, Reflex on (Boost held frames back: 512 of 797 stutters in a one-hour session here), 100% crowds, 1 GB reserve, blurs off. Nothing is written before "Apply".
+Go sélectionné : textures 1 niveau en moins (≈ −75 % sur les textures proches selon Nebula Engine), sortie pas plus grande que l'écran, Quality au lieu de DLAA, Ray Reconstruction coupée, reflets ultra → élevés, budget VRAM du moteur abaissé de 1 Go (--card-budget), netteté des textures NVIDIA. Ray tracing et image nette gardés. Rien n'est écrit avant « Appliquer ».	GB selected: textures 1 level lower (≈ −75% on nearby textures according to Nebula Engine), output no larger than the screen, Quality instead of DLAA, Ray Reconstruction off, ultra reflections → high, engine VRAM budget lowered by 1 GB (--card-budget), NVIDIA texture sharpness. Ray tracing and sharp picture kept. Nothing is written before "Apply".
+(mesure à la prochaine partie)	(measured in the next session)
++ ta partie du	+ your session of
+Ajusté pour tenir en VRAM :	Adjusted to fit in VRAM:
+. « Annuler l'ajustement » remet les valeurs d'avant. Rien n'est écrit avant « Appliquer ».	. "Undo the adjustment" restores the previous values. Nothing is written before "Apply".
+Ajustement annulé : les valeurs d'avant sont de retour dans Nebula.	Adjustment undone: the previous values are back in Nebula.
+Go estimés sur	GB estimated of
+Go utilisables • source :	GB usable • source:
+Mémoire de la carte inconnue : pas d'estimation	Card memory unknown: no estimate
+Moins de 0,55 Go de marge : ça passe, mais un navigateur ou OBS ouvert peut faire déborder la carte.	Less than 0.55 GB of margin: it fits, but an open browser or OBS can overflow the card.
+De la marge : rien à couper.	Some margin: nothing to turn off.
+, images doublées par le DLSS	, frames doubled by DLSS
+. Rien n'est écrit avant « Appliquer ».	. Nothing is written before "Apply".
+Réglages enregistrés pour la prochaine partie. La configuration précédente a été copiée dans config-backups.	Settings saved for the next session. The previous configuration was copied to config-backups.
+Profil	Profile
+, flou de mouvement / profondeur de champ / mirage coupés. Rendu interne ≈	, motion blur / depth of field / haze off. Internal rendering ≈
+Plus de FPS :	More FPS:
+réglages baissés. Clique sur « Appliquer » pour les garder; reclique sur la carte pour revenir.	settings lowered. Click "Apply" to keep them; click the card again to go back.
+Valeurs neutres sélectionnées dans Nebula; aucun fichier ne sera écrit avant « Appliquer au prochain lancement ».	Neutral values selected in Nebula; no file is written before "Apply at next start".
+pas d'accélération graphique complète pour WPF	no full graphics acceleration for WPF
+Go de RAM	GB of RAM
+Passer du natif au classique	Switch from native to classic
+La mémoire de ta carte est pleine.	Your card's memory is full.
+Activer la Frame Generation 2×	Turn on 2× Frame Generation
+C'est ton processeur qui limite.	Your processor is the limit.
+C'est ta carte graphique qui limite.	Your graphics card is the limit.
+Couper les ombres en ray tracing	Turn off ray-traced shadows
+Ta carte a de la marge.	Your card has headroom.
+Activer les ombres en ray tracing	Turn on ray-traced shadows
+Nebula n'a plus de réglage utile à proposer pour cet objectif.	Nebula has no more useful setting to suggest for this goal.
+Une correction de Nebula est à l'essai : le réglage auto attend son résultat.	A Nebula fix is on trial: auto tuning waits for its result.
+La suite après ta prochaine partie.	More after your next session.
+» n'a pas aidé :	" did not help:
+Au dernier lancement, le natif n'a pas démarré et le classique a pris sa place :	At the last start, native did not start and classic took its place:
+Le compteur F9 et le panneau F10, dessinés par Nebula.	The F9 counter and the F10 panel, drawn by Nebula.
+Le travail du processeur mieux réparti, le rendu des cheveux et le mode Ray Reconstruction, au choix.	Better spread processor work, hair rendering and the Ray Reconstruction mode, as you choose.
+Ray tracing réglé pour les RTX 20, 30 et 40, mémoire des shaders surveillée.	Ray tracing tuned for RTX 20, 30 and 40, shader memory watched.
+Le socle	The foundation
+Moins de saccades et de mémoire vidéo, 50 shaders écrits à la main.	Less stutter and video memory, 50 hand-written shaders.
+Le cœur graphique	The graphics core
+La base ouverte sur laquelle tous ces moteurs sont construits.	The open base all these engines are built on.
+Une donnée 3D disparue est ignorée au lieu de fermer le jeu.	Lost 3D data is skipped instead of closing the game.
+Ray tracing réglé pour les RTX 20, 30 et 40, textures suivies en conduite.	Ray tracing tuned for RTX 20, 30 and 40, textures that keep up while driving.
+Tes réglages, tes mods et tes sauvegardes ne changent pas quand il est mis à jour.	Your settings, mods and saves do not change when it is updated.
+(un mineur de cryptomonnaie : si ce n'est pas toi qui l'as installé, fais une analyse avec Sécurité Windows)	(a cryptocurrency miner: if you did not install it yourself, run a scan with Windows Security)
+% du processeur	% of the processor
+Le jeu a besoin de ton processeur : ça donne des freezes et moins d'images par seconde. Ferme ce programme avant de jouer.	The game needs your processor: this causes freezes and fewer frames per second. Close this program before playing.
+. Nebula redémarre tout seul, tes réglages et tes sauvegardes ne changent pas.	. Nebula restarts by itself, your settings and saves do not change.
+Mise à jour vers la version	Updating to version
+Ferme d'abord le jeu, puis clique encore sur Oui.	Close the game first, then click Yes again.
+Ferme le jeu avant de changer de moteur de rendu.	Close the game before changing renderer.
+Moteur de rendu	Renderer
+Le natif demande 7,5 Go libres pour se préparer. Il reste	Native needs 7.5 GB free to prepare itself.
+Go sur ce disque.	GB left on this disk.
+La première fois, Nebula Engine prépare ton jeu avant de le lancer :	The first time, Nebula Engine prepares your game before starting it:
+• environ 10 minutes pour les shaders, plus sur un petit processeur;	• about 10 minutes for the shaders, more on a small processor;
+• puis de quelques minutes à une demi-heure pour les pipelines. Le bouton « Jouer maintenant » les laisse pour plus tard.	• then a few minutes to half an hour for the pipelines. The "Play now" button leaves them for later.
+Il faut 7,5 Go libres pendant la préparation. Ensuite, environ 1,5 Go reste utilisé, et jusqu'à 3 Go dans le cache.	7.5 GB must be free during preparation. Afterwards about 1.5 GB stays used, and up to 3 GB in the cache.
+Le dossier du jeu n'est pas modifié. Tes sauvegardes et tes réglages sont les mêmes. Si le natif ne peut pas démarrer, le classique prend sa place.	The game folder is not modified. Your saves and settings are the same. If native cannot start, classic takes its place.
+Choisir le natif ?	Choose native?
+Ferme le jeu avant.	Close the game first.
+cette version du jeu n'est pas celle que le natif connaît (1.0.2.1).	this version of the game is not the one native knows (1.0.2.1).
+il manque de la place sur le disque.	there is not enough disk space.
+la carte graphique ou son pilote ne permet pas le natif. Détail :	the graphics card or its driver does not allow native. Detail:
+Une mise à jour du pilote peut l'effacer. Sans lui, NVIDIA garde peu de mémoire pour les shaders du jeu et la carte peut décrocher en pleine partie. Le bouton le remet pour ce jeu seulement; Windows te demandera l'autorisation.	A driver update can erase it. Without it, NVIDIA keeps little memory for the game's shaders and the card can drop out in the middle of a session. The button puts it back for this game only; Windows will ask for your permission.
+Windows l'affiche en	Windows shows it at
+. Le jeu sort alors à cette taille et l'écran l'étire : image floue et déformée. Remets	. The game then outputs at that size and the screen stretches it: blurry, distorted picture. Set
+(recommandé) dans les paramètres d'affichage.	(recommended) in the display settings.
+ANALYSE DE TA DERNIÈRE SESSION  •	ANALYSIS OF YOUR LAST SESSION  •
+Images calculées par le jeu (avant Frame Generation) :	Frames rendered by the game (before Frame Generation):
+ms par image, attente GPU dans les saccades ≈	ms per frame, GPU wait in stutters ≈
+ms). Lu dans le journal de Nebula Engine, qui ne fait pas ce bilan lui-même.	ms). Read in the log of Nebula Engine, which does not draw up this summary itself.
+• dernier le	• last on
+Nebula a relu tes réglages comme Nebula Engine le fera. Nebula Engine ne le signale que dans son journal, une fois le jeu lancé :	Nebula read your settings again the way Nebula Engine will. Nebula Engine only reports this in its log, once the game is running:
+fichier(s) de liaison manquent dans shader-replace (mise à jour faite depuis l'updater 0.7.1). Nebula Engine utilise alors des shaders traduits à la place de ses 4 shaders optimisés : moins de FPS (Nebula Engine annonce +8 à +15 % avec eux). Nebula ajoute seulement les fichiers manquants, depuis la publication officielle vérifiée par SHA-256.	binding file(s) are missing in shader-replace (updated from updater 0.7.1). Nebula Engine then uses translated shaders in place of its 4 optimized shaders: fewer FPS (Nebula Engine states +8 to +15% with them). Nebula adds only the missing files, from the official release checked by SHA-256.
+Ton settings.ini contient des valeurs d'une ancienne couche que	Your settings.ini contains values from an older layer that
+ne lit pas. Au lancement, Nebula leur applique déjà l'équivalent qui marche (sans modifier le fichier). « Convertir » les écrit pour de bon, avec une copie de sécurité :	does not read. At start, Nebula already applies the equivalent that works (without changing the file). "Convert" writes them for good, with a safety copy:
+. Ouvre Réglages graphiques puis Appliquer pour les remplacer.	. Open Graphics settings then Apply to replace them.
+Nebula et le launcher Nebula Engine officiel utilisent deux dossiers de données différents (réglages et sauvegardes séparés). Voir Outils > Dossier de données.	Nebula and the official Nebula Engine launcher use two different data folders (separate settings and saves). See Tools > Data folder.
+× : il faut MFG-Unlocker (RTX 20/30/40 avec le fichier mfg\MFGUnlocker.dll de Nebula Engine) ou une RTX 50. Ce PC ne l'a pas.	×: MFG-Unlocker is needed (RTX 20/30/40 with Nebula Engine's mfg\MFGUnlocker.dll file) or an RTX 50. This PC does not have it.
+Frame Generation coupée dans Nebula. Rien n'est écrit avant « Appliquer ».	Frame Generation turned off in Nebula. Nothing is written before "Apply".
+: PAS DE MFG	: NO MFG
+PAS NÉCESSAIRE SUR RTX 50	NOT NEEDED ON RTX 50
+PRÊT  •  PAS UTILISÉ AVEC CES RÉGLAGES	READY  •  NOT USED WITH THESE SETTINGS
+INDISPONIBLE SUR CE PC	UNAVAILABLE ON THIS PC
+fois plus d'images affichées. La réactivité suit les vraies images : garde au moins 30 vraies images par seconde, sinon le mouvement se dégrade.	times more displayed frames. Responsiveness follows the real frames: keep at least 30 real frames per second, otherwise motion gets worse.
+Pas de Frame Generation : chaque image affichée est une vraie image (latence la plus basse).	No Frame Generation: every displayed frame is a real frame (lowest latency).
+DLSS 5 est activé avec la Frame Generation : sur RTX 20/30/40, Nebula Engine met DLSS 5 en pause au-dessus de 2× (sur RTX 40), car la carte peut planter. Mets 2× pour voir DLSS 5.	DLSS 5 is on with Frame Generation: on RTX 20/30/40, Nebula Engine pauses DLSS 5 above 2× (on RTX 40), because the card can crash. Set 2× to see DLSS 5.
+Module tiers (dashdogy/MFG-Unlocker) livré avec Nebula Engine : DLSS Frame Generation 3× à 6× sur RTX 20/30/40. Non officiel NVIDIA : plus d'images affichées, parfois plus d'artefacts.	Third-party module (dashdogy/MFG-Unlocker) shipped with Nebula Engine: 3× to 6× DLSS Frame Generation on RTX 20/30/40. Not official NVIDIA: more displayed frames, sometimes more artifacts.
+Activé en 2× pour le profil RTX 3070 si XeMFG est vérifié; les autres RTX 30 le gardent désactivé par défaut.	On at 2× for the RTX 3070 profile if XeMFG is verified; other RTX 30 cards keep it off by default.
+Nebula Engine charge mfg\MFGUnlocker.dll avec Streamline. Nécessaire pour 3×/4× sur RTX 40 et pour toute DLSS Frame Generation sur RTX 20/30.	Nebula Engine loads mfg\MFGUnlocker.dll with Streamline. Needed for 3×/4× on RTX 40 and for any DLSS Frame Generation on RTX 20/30.
+Nebula Engine s'arrête à 4×; MFG-Unlocker va jusqu'à 6× (5 images générées pour 1 vraie). Demande « DLSS » comme générateur et une Frame Generation de 2× à 4×. Choisis-le avant de lancer : MFG-Unlocker ne garde pas un changement fait en pleine partie.	Nebula Engine stops at 4×; MFG-Unlocker goes up to 6× (5 generated frames for 1 real one). Needs "DLSS" as the generator and a Frame Generation of 2× to 4×. Choose it before starting: MFG-Unlocker does not keep a change made during play.
+Comme la Frame Generation	Same as Frame Generation
+Fichier RTXMFG-Universal.json du moteur : absent (Nebula le crée avec le multiplicateur choisi quand tu appliques les réglages).	The engine's RTXMFG-Universal.json file: missing (Nebula creates it with the chosen multiplier when you apply the settings).
+Fichier RTXMFG-Universal.json du moteur : mode	The engine's RTXMFG-Universal.json file: mode
+×. « Appliquer » le synchronise avec le choix du panneau.	×. "Apply" syncs it with the choice in this panel.
+Fichier RTXMFG-Universal.json du moteur illisible : vérifie-le avant de le modifier.	The engine's RTXMFG-Universal.json file cannot be read: check it before changing it.
+DLSS 5 activé avec le modèle à	DLSS 5 on with the model at
+moitié de la sortie	half of the output
+au lieu de	instead of
+à 25 %), soit 4 fois plus de pixels pour le réseau, et rendu DLSS 5 « Visible » (ton local à la valeur NVIDIA) : l'effet sur l'éclairage, les matières et la peau se voit davantage. Frame Generation et MFG-Unlocker coupés (avec eux, Nebula Engine met DLSS 5 en pause sur RTX 40). Le coût à 50 % n'est pas encore mesuré sur ton PC : le rapport de session le donnera. Rien n'est écrit avant « Appliquer ».	at 25%), so 4 times more pixels for the network, and DLSS 5 rendering on "Visible" (local tone at NVIDIA's value): the effect on lighting, materials and skin shows more. Frame Generation and MFG-Unlocker off (with them, Nebula Engine pauses DLSS 5 on RTX 40). The cost at 50% has not been measured on your PC yet: the session report will show it. Nothing is written before "Apply".
+Mode RTX 4060 sélectionné : DLSS 5 à 50 % avec le rendu « Très visible », DLSS Performance,	RTX 4060 mode selected: DLSS 5 at 50% with "Very visible" rendering, DLSS Performance,
+, MFG-Unlocker coupé (avec 3× à 6×, le moteur met DLSS 5 en pause), textures 1 niveau en moins pour la mémoire vidéo, flous coupés. Rien n'est écrit avant « Appliquer ».	, MFG-Unlocker off (with 3× to 6×, the engine pauses DLSS 5), textures 1 level lower for video memory, blurs off. Nothing is written before "Apply".
+activé en même temps. Sur RTX 20/30/40, Nebula Engine met alors DLSS 5 en pause : l'effet ne se verra pas. Sur RTX 40, 2× marche avec DLSS 5.	turned on at the same time. On RTX 20/30/40, Nebula Engine then pauses DLSS 5: the effect will not show. On RTX 40, 2× works with DLSS 5.
+Le réseau neuronal de NVIDIA retouche l'image finale (éclairage, matières, peau). Expérimental dans Nebula Engine. Plus le modèle est grand, plus l'effet se voit, et plus il coûte.	NVIDIA's neural network retouches the final picture (lighting, materials, skin). Experimental in Nebula Engine. The larger the model, the more the effect shows, and the more it costs.
+PAS PRÊT	NOT READY
+DERNIÈRE PARTIE AVEC DLSS 5 (JOURNAL Nebula Engine)	LAST SESSION WITH DLSS 5 (Nebula Engine LOG)
+DERNIÈRE PARTIE AVEC DLSS 5	LAST SESSION WITH DLSS 5
+AUCUNE DANS LES 8 DERNIERS JOURNAUX	NONE IN THE LAST 8 LOGS
+le plus sûr	the safest
+le plus lourd	the heaviest
+déconseillé sur	not advised on
+Sur ta	On your
+Go) : 25 % est le réglage qui a tenu dans tes parties; 50 % rend l'effet nettement plus visible (4 fois plus de pixels pour le réseau) pour un coût GPU plus élevé, à vérifier dans le rapport de session. 100 % a donné 6 à 9 vraies images par seconde en 1440p sur une RTX 4060.	GB): 25% is the setting that held in your sessions; 50% makes the effect clearly more visible (4 times more pixels for the network) for a higher GPU cost, to be checked in the session report. 100% gave 6 to 9 real frames per second at 1440p on an RTX 4060.
+Force du « ton local » du modèle DLSS 5 : c'est elle qui retouche la lumière et les contrastes par zone. Nebula Engine Beta utilise 1, la valeur par défaut du kit NVIDIA (l'ancien moteur mettait 0, effet discret). Plus haut = effet DLSS 5 plus visible, image plus éloignée de l'étalonnage d'origine du jeu.	Strength of the DLSS 5 model's "local tone": it retouches light and contrast by area. Nebula Engine Beta uses 1, the default of NVIDIA's kit (the old engine used 0, a subtle effect). Higher = more visible DLSS 5 effect, picture further from the game's original grading.
+Le moteur utilisé ne lit pas encore ce réglage (il faut le moteur Nebula avec réglage DLSS 5) : il est enregistré mais sans effet pour l'instant.	The engine in use does not read this setting yet (the Nebula engine with the DLSS 5 setting is needed): it is saved but has no effect for now.
+Équilibré (ton local 0,5)	Balanced (local tone 0.5)
+Demande une NVIDIA RTX.	Needs an NVIDIA RTX.
+Compatible. Coûte de la VRAM : déconseillé sur 8 Go.	Compatible. Costs VRAM: not advised on 8 GB.
+Officiel NVIDIA sur ta carte.	Official NVIDIA on your card.
+Via MFG-Unlocker (non officiel) sur RTX 20/30.	Through MFG-Unlocker (unofficial) on RTX 20/30.
+Pas de DLSS Frame Generation ici (FSR / XeSS 2× possibles).	No DLSS Frame Generation here (FSR / XeSS 2× possible).
+Natif sur RTX 50.	Native on RTX 50.
+Indisponible sur ce PC.	Unavailable on this PC.
+Via le chargeur openNR de Nebula Engine (expérimental). Pas avec la Frame Generation.	Through Nebula Engine's openNR loader (experimental). Not with Frame Generation.
+Prêt (expérimental dans Nebula Engine).	Ready (experimental in Nebula Engine).
+Disponible sur toute carte.	Available on any card.
+Go de VRAM  •  pilote	GB of VRAM  •  driver
+. Calculé d'après ta carte et les fichiers que Nebula Engine a vraiment.	. Worked out from your card and the files Nebula Engine really has.
+Vert : officiel et prêt.  Orange : possible via un module tiers ou expérimental.  Rouge : pas sur ce PC.	Green: official and ready.  Orange: possible through a third-party module or experimental.  Red: not on this PC.
+Chaque option ci-dessous est lue par le moteur	Each option below is read by the engine
+. Rien n'est écrit avant « Appliquer », et une copie de sécurité est faite à chaque fois.	. Nothing is written before "Apply", and a safety copy is made every time.
+Dans le fichier :	In the file:
+Avant Nebula 1.3.8, le DLSS / FSR n'était donc pas actif. Maintenant Nebula lance le jeu avec l'équivalent valide, déjà sélectionné ci-dessous (	Before Nebula 1.3.8, DLSS / FSR was therefore not active. Now Nebula starts the game with the valid equivalent, already selected below (
+) : « Appliquer » ou « Convertir » sur l'accueil l'écrit dans le fichier.	): "Apply", or "Convert" on the home page, writes it to the file.
+Toutes les valeurs du fichier sont acceptées par	All the values in the file are accepted by
+Fichier lu par le jeu quand Nebula le lance :	File read by the game when Nebula starts it:
+Attention : le launcher Nebula Engine officiel utilise un autre dossier (	Warning: the official Nebula Engine launcher uses another folder (
+). Voir Outils > Dossier de données.	). See Tools > Data folder.
+Un clic règle les contrôles ci-dessous; rien n'est écrit avant « Appliquer ».	One click sets the controls below; nothing is written before "Apply".
+Calculés pour	Worked out for
+. Sortie à la taille de l'écran + DLSS : plus net qu'une sortie 1080p étirée. Tous coupent flou de mouvement, profondeur de champ et mirage.	. Output at the screen's size + DLSS: sharper than a stretched 1080p output. All of them turn off motion blur, depth of field and haze.
+Le plus de FPS : upscaler plus agressif, textures et reflets baissés, distance de dessin 80 %, foule et trafic 65 %.	Most FPS: more aggressive upscaler, lower textures and reflections, draw distance 80%, crowds and traffic 65%.
+Textures un niveau plus bas pour	Textures one level lower for
+RECOMMANDÉ POUR TA CARTE	RECOMMENDED FOR YOUR CARD
+Ray Reconstruction sur RTX.	Ray Reconstruction on RTX.
+Le plus beau que ta carte tient	The best look your card can hold
+: DLSS Qualité, Ray Reconstruction sur RTX.	: DLSS Quality, Ray Reconstruction on RTX.
+: rendu natif (DLAA), reflets ultra, Ray Reconstruction sur RTX.	: native rendering (DLAA), ultra reflections, Ray Reconstruction on RTX.
+DLSS Qualité, netteté RCAS, Reflex activé, réserve VRAM de 1 Go, Frame Generation limitée à 2×, sans DLSS 5 ni Ray Reconstruction.	DLSS Quality, RCAS sharpness, Reflex on, 1 GB VRAM reserve, Frame Generation limited to 2×, without DLSS 5 or Ray Reconstruction.
+DLSS 5 bien visible à 50 %, DLSS Performance et Frame Generation NVIDIA 2× ensemble, réglés pour 8 Go.	Clearly visible DLSS 5 at 50%, DLSS Performance and NVIDIA 2× Frame Generation together, tuned for 8 GB.
+Le vrai DLSS 5 de Nebula Engine avec un modèle de 4 fois plus de pixels que l'essai à 25 %. Frame Generation et MFG-Unlocker coupés.	Nebula Engine's real DLSS 5 with a model of 4 times more pixels than the 25% trial. Frame Generation and MFG-Unlocker off.
+DLSS 5 avec le plus petit modèle : effet léger, le réglage qui a tenu sur 8 Go.	DLSS 5 with the smallest model: light effect, the setting that held on 8 GB.
+Un clic : installe DLSS 5 s'il manque puis règle tout. Sous 16 Go, Nebula te propose une image nette sans DLSS 5.	One click: installs DLSS 5 if it is missing, then sets everything. Under 16 GB, Nebula offers you a sharp picture without DLSS 5.
+Remet les réglages copiés avant DLSS 5.	Restores the settings copied before DLSS 5.
+Coupe flou de mouvement, profondeur de champ, mirage de chaleur et vignettes; netteté RCAS et textures nettes sous DLSS.	Turns off motion blur, depth of field, heat haze and vignettes; RCAS sharpness and sharp textures under DLSS.
+Textures un niveau plus bas, sortie limitée à ton écran, sans Ray Reconstruction ni DLSS 5, réserve VRAM de 1 Go.	Textures one level lower, output limited to your screen, without Ray Reconstruction or DLSS 5, 1 GB VRAM reserve.
+Les profils changent seulement les contrôles ci-dessous. « Appliquer » écrit les fichiers après une copie de sécurité.	Profiles only change the controls below. "Apply" writes the files after a safety copy.
+Estimation du launcher	Launcher estimate
+: chaque réglage lourd coûte un nombre fixe de Go (base console, taille de sortie, Ray Reconstruction, DLSS 5, Frame Generation, Frame Warp, mode DLSS), comparé à 88 % de la mémoire de la carte. Le détail par facteur suit.	: each heavy setting costs a fixed number of GB (console base, output size, Ray Reconstruction, DLSS 5, Frame Generation, Frame Warp, DLSS mode), compared with 88% of the card's memory. The detail by factor follows.
+Comment c'est calculé : Nebula additionne les facteurs lourds choisis (taille de sortie, DLAA, ray tracing matériel, textures complètes, Frame Generation, Ray Reconstruction, reflets ultra) et les compare à la VRAM détectée. C'est une estimation, pas une mesure : Nebula Engine n'a pas de plafond VRAM et Nebula ne promet aucune économie chiffrée. La mesure réelle est dans le panneau F9 en jeu (et le panneau Zenix sur Insert).	How it is worked out: Nebula adds up the heavy factors chosen (output size, DLAA, hardware ray tracing, full textures, Frame Generation, Ray Reconstruction, ultra reflections) and compares them with the detected VRAM. It is an estimate, not a measurement: Nebula Engine has no VRAM cap and Nebula promises no savings in figures. The real measurement is in the F9 panel in game (and the Zenix panel on Insert).
+Fenêtre, luminosité HDR et champ de vision.	Window, HDR brightness and field of view.
+Taille de sortie, upscaler et modèle DLSS.	Output size, upscaler and DLSS model.
+. Series S est la référence testée par Nebula Engine.	. Series S is the reference tested by Nebula Engine.
+Upscaler du jeu (TAAU)	The game's upscaler (TAAU)
+Défaut du fichier	File default
+. Le DLSS donne une image plus stable et plus nette que l'upscaler du jeu à coût égal.	. DLSS gives a steadier and sharper picture than the game's upscaler at equal cost.
+Facteur de rendu interne par côté (valeurs du moteur Nebula Engine). Quality = le meilleur compromis netteté / FPS sur 8 Go en 1440p. À choisir ici, avant de jouer : changé en pleine partie avec F10, il garde environ 700 Mo de mémoire vidéo occupés jusqu'au redémarrage du jeu (mesuré sur RTX 4060).	Internal rendering factor per side (Nebula Engine's values). Quality = the best sharpness / FPS balance on 8 GB at 1440p. Choose it here, before playing: changed during play with F10, it keeps about 700 MB of video memory in use until the game restarts (measured on an RTX 4060).
+LARP_MIP_BIAS de Nebula Engine. Auto applique la formule NVIDIA log2(rendu/sortie) − 1 : les textures restent aussi fines qu'en natif malgré le rendu interne réduit. Auto doux : log2(rendu/sortie). Sans upscaler, aucun effet. Peut ajouter un léger scintillement sur les grilles fines.	Nebula Engine's LARP_MIP_BIAS. Auto applies NVIDIA's formula log2(render/output) − 1: textures stay as fine as in native despite the reduced internal rendering. Soft auto: log2(render/output). Without an upscaler, no effect. Can add slight shimmer on fine grids.
+Rend nets les sols, routes et murs vus de biais (au loin) : le moteur passe à 16× les filtres de textures répétées du jeu. Les ombres, filtres « pixel » et shaders de remplacement gardent les leurs. Coût en FPS très faible sur les cartes récentes. À la première partie en 16×, les pipelines concernés sont recompilés une fois (quelques saccades), puis gardés en cache. Repris d'une proposition open source (#4136) non encore intégrée au moteur d'origine.	Makes floors, roads and walls seen at an angle (in the distance) sharp: the engine raises the game's repeated-texture filters to 16×. Shadows, "pixel" filters and replacement shaders keep theirs. Very low FPS cost on recent cards. In the first session at 16×, the pipelines concerned are compiled again once (a few stutters), then kept in the cache. Taken from an open source proposal (#4136) not yet merged in the original engine.
+Le moteur utilisé ne lit pas encore ce réglage (il faut le moteur Nebula avec filtrage 16×) : enregistré mais sans effet pour l'instant.	The engine in use does not read this setting yet (the Nebula engine with 16× filtering is needed): saved but without effect for now.
+Filtres d'origine du jeu	The game's original filters
+DLSS Ray Reconstruction remplace les débruiteurs du jeu pour les reflets et ombres RT : plus de détails, coût GPU en plus. Utile seulement avec le ray tracing matériel.	DLSS Ray Reconstruction replaces the game's denoisers for RT reflections and shadows: more detail, extra GPU cost. Only useful with hardware ray tracing.
+nvngx_dlssd.dll absent du dossier dlss : Ray Reconstruction indisponible.	nvngx_dlssd.dll missing from the dlss folder: Ray Reconstruction unavailable.
+Mets la luminosité maximale de ton écran (fiche technique, souvent 400 à 1000 nits). Seulement avec HDR10 activé; réglable aussi en direct dans F10 > HDR & FX.	Set your screen's maximum brightness (data sheet, often 400 to 1000 nits). Only with HDR10 on; can also be set live in F10 > HDR & FX.
+Défaut du jeu	Game default
+Option de Nebula Engine Beta (build 1.0.2.1). Degrés horizontaux en 16:9; le zoom reste actif. Réglable aussi en jeu avec F10; F7 bascule la vue 1re personne.	Option of Nebula Engine Beta (build 1.0.2.1). Horizontal degrees in 16:9; zoom stays active. Can also be set in game with F10; F7 switches to first person.
+DLSS (Streamline) sur RTX 40/50, ou RTX 20/30 via MFG-Unlocker; FSR et XeSS 2× sur toute carte compatible.	DLSS (Streamline) on RTX 40/50, or RTX 20/30 through MFG-Unlocker; FSR and XeSS 2× on any compatible card.
+Nebula Engine accepte 2× à 4×. Les images générées doublent ou triplent le compteur, pas la réactivité : vise au moins 50-60 FPS natifs avant de l'activer.	Nebula Engine accepts 2× to 4×. Generated frames double or triple the counter, not the responsiveness: aim at 50-60 native FPS at least before turning it on.
+RTX 40 : 2× est le mode officiel NVIDIA. 3×/4× passent par MFG-Unlocker (tiers, non officiel) : plus d'artefacts possibles.	RTX 40: 2× is NVIDIA's official mode. 3×/4× go through MFG-Unlocker (third party, unofficial): more artifacts possible.
+Au-dessus de 60, la limite ne sert que si ta carte dépasse vraiment 60. 80, 100, 144 et 240 demandent Nebula Engine Beta 1.7. « Défaut » plafonne à 30 images calculées. Avec Frame Generation 2×, 60 natifs donnent jusqu'à 120 images affichées sur ton écran 144 Hz.	Above 60, the limit only helps if your card really goes beyond 60. 80, 100, 144 and 240 need Nebula Engine Beta 1.7. "Default" caps at 30 rendered frames. With 2× Frame Generation, 60 native gives up to 120 displayed frames on your 144 Hz screen.
+Nebula Engine va de 20 % à 150 %. Au-dessus de 100 % : plus de détails au loin, plus de charge CPU/GPU. En dessous : moins d'appels de rendu (réglable aussi avec F10).	Nebula Engine goes from 20% to 150%. Above 100%: more detail in the distance, more CPU/GPU load. Below: fewer draw calls (can also be set with F10).
+Nebula Engine --card-budget : le moteur se règle sur un budget VRAM plus bas pour laisser de la place au navigateur, à Discord ou à OBS. N'agit que si la valeur est inférieure au budget que Windows donne déjà au jeu. Textures un peu plus basses possibles, moins de risque de saccades quand la carte est pleine.	Nebula Engine --card-budget: the engine works to a lower VRAM budget to leave room for the browser, Discord or OBS. Only acts if the value is below the budget Windows already gives the game. Textures may be a little lower, less risk of stutter when the card is full.
+Carte de	Card of
+Option propre à Nebula : règle la priorité Windows du processus Nebula Engine juste après le lancement. N'affecte que cette session de jeu; aucun réglage système n'est modifié.	Nebula's own option: sets the Windows priority of the Nebula Engine process right after start. Only affects this game session; no system setting is changed.
+Supérieure à la normale	Above normal
+Réglages du moteur, aussi dans F10. « En direct » : change pendant la partie. « Au lancement » : pris en compte au prochain démarrage du jeu.	Engine settings, also in F10. "Live": changes during play. "At start": taken into account the next time the game starts.
+Netteté des textures	Texture sharpness
+Au lancement. Nette : toute la finesse voulue par le jeu avec DLSS. Douce : si des grilles ou tissus scintillent.	At start. Sharp: all the detail the game wants with DLSS. Soft: if grids or fabrics shimmer.
+Filtrage 16x des sols	16x filtering of floors
+Au lancement. Routes, sols et murs nets vus de biais.	At start. Roads, floors and walls sharp at an angle.
+Au lancement. Reflets plus nets dans l'eau et le verre, coûte quelques FPS.	At start. Sharper reflections in water and glass, costs a few FPS.
+Au lancement, avec Ray Reconstruction. Reflets plus riches, surtout sur l'eau la nuit; environ 200 Mo de mémoire vidéo en plus.	At start, with Ray Reconstruction. Richer reflections, mostly on water at night; about 200 MB more video memory.
+Filtre du voile jaune	Yellow haze filter
+En direct. Réduit la teinte jaune de l'image : 0 % n'y touche pas, 100 % corrige le plus.	Live. Reduces the yellow tint of the picture: 0% leaves it alone, 100% corrects the most.
+100 % — comme le jeu	100% — like the game
+A : le principal. B : plus léger et plus rapide, choisi par Nebula sur 8 Go.	A: the main one. B: lighter and faster, chosen by Nebula on 8 GB.
+Une carte de 8 Go reste à 1 passe, même si tu en choisis plus.	An 8 GB card stays at 1 pass, even if you choose more.
+Naturel garde les couleurs du jeu. Standard et Cinéma ajoutent du contraste.	Natural keeps the game's colors. Standard and Cinematic add contrast.
+En direct. Mélange avec l'image du jeu : plus haut = effet plus visible.	Live. Blend with the game's picture: higher = more visible effect.
+En direct. Force du nouvel éclairage : c'est ce qui se voit le plus.	Live. Strength of the new lighting: this is what shows the most.
+En direct. Détail de la peau des personnages.	Live. Skin detail of characters.
+En direct. Traite à part les personnages et le premier plan.	Live. Treats characters and the foreground separately.
+Moteur 0.9.2 : gâchettes, vibrations, haut-parleur et barre lumineuse, en USB comme en Bluetooth. Aussi dans F10, page Controller, avec le changement des boutons.	Engine 0.9.2: triggers, vibration, speaker and light bar, over USB and Bluetooth. Also in F10, Controller page, with button remapping.
+10 — comme sur PS5	10 — as on PS5
+Auto : le câble s'il est branché, sinon Bluetooth.	Auto: the cable if plugged in, otherwise Bluetooth.
+Force des vibrations	Vibration strength
+S'ajoute au réglage du jeu : coupé dans le jeu, c'est coupé ici.	Adds to the game's setting: off in the game means off here.
+Plus fortes que sur PS5; au maximum, proche d'une manette Xbox.	Stronger than on PS5; at maximum, close to an Xbox controller.
+Force des gâchettes	Trigger strength
+10 = comme sur PS5. Au-dessus : plus dur, et la batterie part plus vite.	10 = as on PS5. Above: stiffer, and the battery drains faster.
+Gâchette de visée (L2)	Aim trigger (L2)
+À pied. Défaut : suit la force des gâchettes.	On foot. Default: follows the trigger strength.
+Gâchette de tir (R2)	Fire trigger (R2)
+Au volant. Défaut : suit la force des gâchettes.	Driving. Default: follows the trigger strength.
+Haut-parleur de la manette	Controller speaker
+Téléphone, GPS et radio de la police. Coupé si un casque est branché sur la manette.	Phone, GPS and police radio. Off if a headset is plugged into the controller.
+Volume du haut-parleur	Speaker volume
+De 1 à 10.	From 1 to 10.
+Téléphone et GPS dans la manette	Phone and GPS in the controller
+Il faut le haut-parleur activé.	The speaker must be on.
+Radio de la police dans la manette	Police radio in the controller
+Gyrophares sur la barre lumineuse	Police lights on the light bar
+Rouge et bleu quand la police te poursuit.	Red and blue when the police chase you.
+Couleur de la barre	Bar color
+Couleur avec Jason	Color with Jason
+Remplace la couleur de la barre avec Jason.	Replaces the bar color with Jason.
+Couleur avec Lucia	Color with Lucia
+Remplace la couleur de la barre avec Lucia.	Replaces the bar color with Lucia.
+Étoiles sur les voyants	Stars on the player lights
+Les petits voyants montrent ton niveau de recherche.	The small lights show your wanted level.
+Un doigt déplace la carte, deux doigts zooment. Hors carte, glisser = flèches.	One finger moves the map, two fingers zoom. Off the map, swipe = arrows.
+Sensibilité du pavé	Touchpad sensitivity
+Inverser le pavé sur la carte	Invert the touchpad on the map
+Activé : ton doigt tire la carte.	On: your finger pulls the map.
+Tous désactivables. « Image nette » les coupe d'un coup.	All can be turned off. "Sharp picture" turns them off at once.
+Flou de mouvement	Motion blur
+Flou du jeu lors des mouvements rapides.	The game's blur during fast motion.
+Profondeur de champ	Depth of field
+Flou d'arrière-plan (expérimental dans Nebula Engine, au prochain lancement).	Background blur (experimental in Nebula Engine, at next start).
+Mirage de chaleur	Heat haze
+Ondulation de chaleur; le ciel reste intact.	Heat shimmer; the sky stays intact.
+Option partielle : si des blocs carrés apparaissent, réactive-la.	Partial option: if square blocks appear, turn it back on.
+Champs graphiques du jeu que Nebula Engine écrit mais classe « non testés » : leur effet exact sur PC n'est pas vérifié. Défaut = valeur du jeu. Le launcher officiel ne les montre pas.	The game's graphics fields that Nebula Engine writes but lists as "untested": their exact effect on PC is not verified. Default = the game's value. The official launcher does not show them.
+Qualité des reflets (appliquée au démarrage : un crash a été signalé en la changeant en jeu).	Reflection quality (applied at start: a crash was reported when changing it in game).
+Ombres du soleil	Sun shadows
+Qualité des ombres directionnelles.	Quality of directional shadows.
+Ombres des lumières	Light shadows
+Ombres des lampes et phares.	Shadows of lamps and headlights.
+Brouillard et rayons de lumière.	Fog and light shafts.
+Qualité de l'eau.	Water quality.
+Lumière indirecte. Nebula Engine Beta/0.7.1 a corrigé les reflets rayés et l'eau en Ultra.	Indirect light. Nebula Engine Beta/0.7.1 fixed striped reflections and water on Ultra.
+Qualité de l'éclairage du jeu.	Quality of the game's lighting.
+Plus haut = moins de changements de détail visibles au loin, plus de charge CPU/GPU.	Higher = fewer visible detail changes in the distance, more CPU/GPU load.
+TOUS LES CHAMPS DU JEU EXPOSÉS PAR	ALL THE GAME FIELDS EXPOSED BY
+) — distances de textures, eau, ombres RT, arbres, cheveux, biais de texture…	) — texture distances, water, RT shadows, trees, hair, texture bias…
+(le moteur reconstruit ses ressources)	(the engine rebuilds its resources)
+Options de lancement passées au moteur.	Start options passed to the engine.
+workers pour	workers for
+Auto (Nebula Engine selon le processeur)	Auto (Nebula Engine, by processor)
+Équilibré prépare les pipelines déjà utilisés; Complet en prépare davantage avant de jouer (moins de saccades de première visite); Rapide compile en jeu. Le cache n'est jamais vidé.	Balanced prepares the pipelines already used; Full prepares more of them before playing (less first-visit stutter); Fast compiles in game. The cache is never emptied.
+Activé en MFG 2× pour le profil RTX 3070 si XeMFG est vérifié; les autres RTX 30 le gardent désactivé par défaut.	On at MFG 2× for the RTX 3070 profile if XeMFG is verified; other RTX 30 cards keep it off by default.
+Option tierce (dashdogy/MFG-Unlocker) intégrée par Nebula Engine; nécessaire pour 3×/4× sur RTX 40.	Third-party option (dashdogy/MFG-Unlocker) built in by Nebula Engine; needed for 3×/4× on RTX 40.
+Quand ta carte graphique est à fond, espace les images de façon plus régulière. Peut baisser un peu les FPS, donc coupé par défaut. Sans effet avec la Frame Generation. Pas encore mesuré en jeu : essaie avec et sans.	When your graphics card is at full load, spaces frames more evenly. Can lower FPS a little, so off by default. No effect with Frame Generation. Not measured in game yet: try with and without.
+Les passants, les voitures et les sons loin ou hors de l'image sont calculés moins souvent, pour soulager le processeur. Il faut Nebula Engine Beta 1.10. Expérimental, donc coupé par défaut. Gain pas encore mesuré.	Pedestrians, cars and sounds that are far away or off screen are computed less often, to relieve the processor. Needs Nebula Engine Beta 1.10. Experimental, so off by default. Gain not measured yet.
+Utiliser les files de calcul GPU en parallèle.	Use the GPU's compute queues in parallel.
+Accélère la préparation mais crée des saccades quand un nouveau pipeline arrive; désactivé conseillé.	Speeds up preparation but creates stutter when a new pipeline arrives; off is advised.
+Synchroniser la présentation à l'écran.	Sync presentation with the screen.
+Autoriser le tearing	Allow tearing
+Un seul chiffre en haut à droite de l'écran : les images que tu vois, Frame Generation comprise (sans Frame Generation : les vraies). Calculé depuis le journal Nebula Engine (vraies images × images affichées par vraie image), mis à jour toutes les 5 secondes. Les clics passent au travers.	A single number at the top right of the screen: the frames you see, Frame Generation included (without Frame Generation: the real ones). Worked out from the Nebula Engine log (real frames × displayed frames per real frame), updated every 5 seconds. Clicks pass through it.
+Nebula ne dessine plus rien pendant le jeu.	Nebula draws nothing during the game.
+VI-Ultrawide intégré à Nebula Engine : sortie à la taille réelle de l'écran.	VI-Ultrawide built into Nebula Engine: output at the screen's real size.
+Option de compatibilité Nebula Engine.	Nebula Engine compatibility option.
+Passer la séquence de démarrage.	Skip the startup sequence.
+LARP_PARACHUTE_GUARD (Nebula Engine Beta) : protection facultative contre un crash connu de la mission en parachute, build Series X 1.0.2.1.	LARP_PARACHUTE_GUARD (Nebula Engine Beta): optional protection against a known crash of the parachute mission, Series X build 1.0.2.1.
+Priorité des threads de rendu (test)	Render thread priority (test)
+LARP_RECORD_PRIORITY (Nebula Engine Beta, expérimental) : priorité plus haute pendant l'enregistrement du rendu, dans la limite du jeu. À mesurer avec F9.	LARP_RECORD_PRIORITY (Nebula Engine Beta, experimental): higher priority while recording rendering, within the game's limit. Measure it with F9.
+LARP_INSTANCE_LIST_GUARD=1 (coupé par défaut) : le jeu 1.0.2.1 remplit une liste de taille fixe sans vérifier sa capacité; au-delà de 47 500 entrées il écrase sa propre mémoire et plante (crash reproductible à la fin du chapitre 1, hôpital). Ce garde l'empêche. Rien n'est accroché sans cette case.	LARP_INSTANCE_LIST_GUARD=1 (off by default): game 1.0.2.1 fills a fixed-size list without checking its capacity; beyond 47,500 entries it overwrites its own memory and crashes (crash reproducible at the end of chapter 1, hospital). This guard prevents it. Nothing is hooked without this box.
+Mesurer ce qui coûte des FPS (diagnostic)	Measure what costs FPS (diagnostic)
+LARP_CARD_TIMES=1 (coupé par défaut) : le moteur note dans son journal le temps de carte graphique pris par chaque effet. Active-le pour une partie de 5 minutes, puis coupe-le : la mesure elle-même coûte un peu.	LARP_CARD_TIMES=1 (off by default): the engine writes in its log the graphics card time taken by each effect. Turn it on for a 5-minute session, then off: the measurement itself costs a little.
+LARP_P11_SPLIT=0 (coupé par défaut) : la découpe « phase 11 » de Nebula Engine peut laisser des rayures dans les reflets sur certaines cartes NVIDIA; la couper les enlève, pour un léger coût CPU. La découpe de l'éclairage (LARP_LIGHTING_SPLIT) est déjà coupée par défaut depuis 0.7.7.	LARP_P11_SPLIT=0 (off by default): Nebula Engine's "phase 11" split can leave stripes in reflections on some NVIDIA cards; turning it off removes them, for a small CPU cost. The lighting split (LARP_LIGHTING_SPLIT) has already been off by default since 0.7.7.
+LARP_ADAPTIVE_MIP_LIMITS (Nebula Engine, expérimental, coupé par défaut) : après deux images lentes, jusqu'à 4× plus de demandes de textures par image pour rattraper le flou; garde le budget de pages du jeu et revient à la normale sous pression RAM ou VRAM.	LARP_ADAPTIVE_MIP_LIMITS (Nebula Engine, experimental, off by default): after two slow frames, up to 4× more texture requests per frame to catch up with blur; keeps the game's page budget and goes back to normal under RAM or VRAM pressure.
+Priorité du chargement disque (test)	Disk loading priority (test)
+LARP_DSTORAGE_PRIORITY=match (Nebula Engine, coupé par défaut) : les workers de stockage prennent la priorité des traducteurs de commandes, pour que la ville charge plus tôt quand ça saccade en « Chargement du monde ».	LARP_DSTORAGE_PRIORITY=match (Nebula Engine, off by default): storage workers take the priority of the command translators, so that the city loads sooner when it stutters on "Loading the world".
+Cache de textures par worker (test)	Per-worker texture cache (test)
+LARP_TEXTURE_AT_CACHE (Nebula Engine Beta, expérimental) : chaque worker réutilise ses recherches de textures récentes. À mesurer avec F9.	LARP_TEXTURE_AT_CACHE (Nebula Engine Beta, experimental): each worker reuses its recent texture look-ups. Measure it with F9.
+Diagnostic de crash GPU	GPU crash diagnostic
+LARP_D3D12_DRED : détails supplémentaires dans les journaux si la carte plante. Un peu de coût CPU; à activer pour enquêter sur un crash.	LARP_D3D12_DRED: extra detail in the logs if the card crashes. A little CPU cost; turn it on to investigate a crash.
+Décompression des textures par vagues (test)	Texture decompression in waves (test)
+décompression groupée (Nebula Engine Beta, optionnel) : regroupe le détuilage GPU des textures en streaming. À comparer avec F9 en roulant vite.	batched decompression (Nebula Engine Beta, optional): groups the GPU detiling of streamed textures. Compare with F9 while driving fast.
+LARP_RAIN_FIX : rend la pluie qui manquait en balade libre (préréglages météo humides remplacés par des pluvieux). Missions et cinématiques gardent leur météo. F10 peut le changer en direct.	LARP_RAIN_FIX: brings back the rain missing in free roam (wet weather presets replaced by rainy ones). Missions and cutscenes keep their weather. F10 can change it live.
+LARP_HEAP_DIRECT (Nebula Engine Beta, optionnel) : chemin d'envoi direct vers la carte. À comparer avec F9; à couper en cas de souci.	LARP_HEAP_DIRECT (Nebula Engine Beta, optional): direct path to the card. Compare with F9; turn it off in case of trouble.
+barrières GPU ciblées (Nebula Engine Beta, optionnel) : attentes GPU limitées aux ressources concernées. À comparer avec F9; à couper en cas de souci.	targeted GPU barriers (Nebula Engine Beta, optional): GPU waits limited to the resources concerned. Compare with F9; turn it off in case of trouble.
+Variée (Nebula Engine Beta, venue de larp-more-better 0.8.1 et Beer 0.13.0) : plus de pluie, de brouillard, de nuages et d'orages en balade, par épisodes de 4 à 48 heures de jeu; 40 % du temps, le jeu garde sa propre météo. Les missions gardent la leur. Rien ne coûte en FPS. Remplace la météo corrigée pendant la partie.	Varied (Nebula Engine Beta, from larp-more-better 0.8.1 and Beer 0.13.0): more rain, fog, clouds and storms in free roam, in spells of 4 to 48 game hours; 40% of the time the game keeps its own weather. Missions keep theirs. Costs no FPS. Replaces the fixed weather during the session.
+Le moteur utilisé n'a pas encore la météo variée (il faut Nebula Engine Beta) : le choix est enregistré mais sans effet.	The engine in use does not have varied weather yet (Nebula Engine Beta is needed): the choice is saved but has no effect.
+Corrigée (selon la case Correction météo, par défaut)	Fixed (follows the Weather fix box, default)
+Variée (plus de pluie et d'orages)	Varied (more rain and storms)
+Simple : FPS, images générées, temps par image, 1 % bas. Complet : graphe, GPU, CPU, RAM, détail VRAM, pipelines. F9 passe de l'un à l'autre en jeu.	Simple: FPS, generated frames, time per frame, 1% low. Full: graph, GPU, CPU, RAM, VRAM detail, pipelines. F9 switches between them in game.
+Auto (défaut Nebula Engine) : HID natif, SDL en secours. Natif : lecture HID directe. SDL : si la manette ne répond plus en Auto (SDL3 à installer dans les runtimes Nebula Engine). Sans effet sur une manette Xbox.	Auto (Nebula Engine default): native HID, SDL as a fallback. Native: direct HID reading. SDL: if the controller stops responding in Auto (SDL3 to install in the Nebula Engine runtimes). No effect on an Xbox controller.
+Auto : un bandeau seulement quand la mémoire vidéo, la mémoire du PC ou la compilation des shaders font vraiment baisser les FPS (F11 le cache). Toujours : montre en haut ce qui limite les FPS. Désactivé : rien. F9/F10 affichent aussi une ligne « Limiter: ».	Auto: a banner only when video memory, PC memory or shader compilation really lower the FPS (F11 hides it). Always: shows at the top what limits the FPS. Off: nothing. F9/F10 also show a "Limiter:" line.
+•  Insert panneau de performances Zenix  •  R1 + flèche gauche menu Zenix (manette)  •  Alt+Entrée fenêtre	•  Insert Zenix performance panel  •  R1 + left arrow Zenix menu (controller)  •  Alt+Enter windowed
+Réglages enregistrés. La configuration précédente a été copiée dans config-backups.	Settings saved. The previous configuration was copied to config-backups.
+Nom du profil graphique :	Name of the graphics profile:
+Profil «	Profile "
+» enregistré dans Nebula.	" saved in Nebula.
+Le jeu tourne encore. Termine ta session avant d'appliquer des paramètres.	The game is still running. End your session before applying settings.
+Estimation Nebula (pas une mesure) : en ville, cette combinaison peut provoquer des saccades, des textures tardives ou une chute de FPS. Continuer quand même ?	Nebula estimate (not a measurement): in the city, this combination can cause stutter, late textures or an FPS drop. Continue anyway?
+Ray tracing « Désactivé » : Nebula Engine prévient que le jeu compte sur son ray tracing matériel pour l'éclairage et les reflets. Coupé, l'éclairage des intérieurs se casse (zones noires avec des points blancs, portes et meubles qui brillent) et le bloom brûle l'image (CHANGELOG de Nebula Engine, 0.4.5).	Ray tracing "Off": Nebula Engine warns that the game relies on its hardware ray tracing for lighting and reflections. Without it, indoor lighting breaks (black areas with white dots, glowing doors and furniture) and bloom burns the picture (Nebula Engine CHANGELOG, 0.4.5).
+Oui : le couper quand même.	Yes: turn it off anyway.
+Non : garder le ray tracing matériel.	No: keep hardware ray tracing.
+Échec de l'application :	Applying failed:
+Erreur de configuration	Configuration error
+À fermer toi-même après avoir enregistré ton travail :	Close these yourself after saving your work:
+. Ouvert pendant le jeu, il prend la mémoire des textures : flou et saccades.	. Open during the game, it takes the textures' memory: blur and stutter.
+Annuler : revenir pour fermer un programme.	Cancel: go back to close a program.
+Mémoire de Windows	Windows memory
+Annuler : revenir pour le fermer.	Cancel: go back to close it.
+Libérer la mémoire vidéo	Free video memory
+Ces programmes gardent de la mémoire de ta carte graphique (	These programs hold memory of your graphics card (
+Ferme ton navigateur avant de jouer : le jeu aura plus de mémoire vidéo, moins de saccades.	Close your browser before playing: the game gets more video memory, less stutter.
+Go occupés avant le jeu. Programmes ouverts qui en utilisent :	GB in use before the game. Open programs using it:
+Annuler : ne pas lancer.	Cancel: do not start.
+Ton navigateur n'est pas fermé (tu perdrais tes onglets) : ferme-le toi-même pour encore plus de mémoire.	Your browser is not closed for you (you would lose your tabs): close it yourself for even more memory.
+Préparation Nebula Engine des pipelines prête.	Nebula Engine pipeline preparation ready.
+Cache Nebula Engine introuvable; compilation à la demande.	Nebula Engine cache not found; compiling on demand.
+Cache Nebula Engine inaccessible; compilation à la demande.	Nebula Engine cache not accessible; compiling on demand.
+Pipelines déjà préparés pour ce GPU, ce pilote et cette version du jeu.	Pipelines already prepared for this GPU, this driver and this version of the game.
+Cache Nebula Engine existant détecté le	Existing Nebula Engine cache found on
+Cache Nebula Engine existant réutilisé; seuls les éléments manquants seront compilés.	Existing Nebula Engine cache reused; only what is missing will be compiled.
+Préparation ignorée car le jeu tourne déjà; compilation à la demande.	Preparation skipped because the game is already running; compiling on demand.
+Nebula - Préparation des pipelines	Nebula - Preparing pipelines
+du cache shaders/pipelines. Le premier passage peut être long; le cache sera réutilisé ensuite.	of the shader/pipeline cache. The first pass can be long; the cache is reused afterwards.
+Shaders traduits; les pipelines non préparés seront compilés à la demande.	Shaders translated; pipelines not prepared will be compiled on demand.
+Précompilation indisponible; Nebula Engine compilera les pipelines à la demande.	Precompilation unavailable; Nebula Engine will compile pipelines on demand.
+Le jeu tourne déjà. Ferme la session avant d'en démarrer une autre.	The game is already running. Close the session before starting another.
+L'ancien launcher Vodka est ouvert. Son site est abandonné et pourrait être repris par quelqu'un d'autre : ferme-le et supprime-le. Nebula n'en a pas besoin.	The old Vodka launcher is open. Its site is abandoned and could be taken over by someone else: close it and delete it. Nebula does not need it.
+Le jeu a besoin d'un moteur pour démarrer.	The game needs an engine to start.
+Le moteur est en cours de mise à jour. Attends la fin, puis réessaie.	The engine is being updated. Wait until it is done, then try again.
+Exécutable du jeu introuvable :	Game executable not found:
+Runtime Direct3D 12 Nebula Engine manquant. Le lancement est arrêté pour éviter un échec immédiat.	Nebula Engine's Direct3D 12 runtime is missing. Start stopped to avoid an immediate failure.
+Le dossier shader-replace Nebula Engine manque. Réinstalle les fichiers du runtime avant de lancer.	Nebula Engine's shader-replace folder is missing. Reinstall the runtime files before starting.
+Le dossier de mods externe n'existe plus. Corrige-le dans la page Mods.	The external mods folder no longer exists. Fix it on the Mods page.
+Runtime DLSS absent du dossier Nebula Engine. Vérifie les runtimes avant de lancer.	DLSS runtime missing from the Nebula Engine folder. Check the runtimes before starting.
+Streamline est absent. Installe ce runtime ou désactive Frame Generation avant de lancer.	Streamline is missing. Install this runtime or turn Frame Generation off before starting.
+Ce générateur ou ses runtimes ne sont pas confirmés pour cette carte et cette version de Nebula Engine. Nebula le désactive pour éviter un échec au démarrage.	This generator or its runtimes are not confirmed for this card and this version of Nebula Engine. Nebula turns it off to avoid a failure at start.
+Le mode multi-images choisi nécessite le MFG-Unlocker compatible ou une RTX 50 native. Nebula limite ce PC à 2×.	The multi-frame mode chosen needs a compatible MFG-Unlocker or a native RTX 50. Nebula limits this PC to 2×.
+DLSS 5 est activé, mais la Frame Generation (	DLSS 5 is on, but Frame Generation (
+et le MFG-Unlocker sont	and MFG-Unlocker are
+aussi activés. Sur ta carte, Nebula Engine Beta met alors DLSS 5 en pause pour toute la partie (« paused for openNR with DLSS FG and MFG Unlocker ») : tu n'aurais pas DLSS 5.	also on. On your card, Nebula Engine Beta then pauses DLSS 5 for the whole session ("paused for openNR with DLSS FG and MFG Unlocker"): you would not get DLSS 5.
+Oui : couper Frame Generation et MFG-Unlocker pour avoir DLSS 5.	Yes: turn off Frame Generation and MFG-Unlocker to get DLSS 5.
+au-dessus de la normale	above normal
+Nebula a démarré le jeu directement avec le cœur Nebula Engine. PID	Nebula started the game directly with the Nebula Engine core. PID
+Échec du lancement direct :	Direct start failed:
+Ferme le jeu avant de créer une archive pour garantir un point de sauvegarde cohérent.	Close the game before creating an archive, so that the backup is consistent.
+Aucune sauvegarde trouvée dans le dossier Nebula Engine.	No save found in the Nebula Engine folder.
+Point de sauvegarde créé :	Backup created:
+Échec de la sauvegarde :	Backup failed:
+Choisis une archive à restaurer.	Choose an archive to restore.
+Ferme le jeu avant de restaurer une sauvegarde.	Close the game before restoring a save.
+La progression actuelle sera remplacée. Nebula va d'abord créer une copie de sécurité. Continuer ?	Your current progress will be replaced. Nebula makes a safety copy first. Continue?
+Confirmer la restauration	Confirm the restore
+Sauvegarde restaurée. L'état précédent reste dans une archive et un dossier de retour.	Save restored. The previous state stays in an archive and a return folder.
+Échec de restauration :	Restore failed:
+Une restauration est bloquée pendant que le jeu tourne. Avant le remplacement, Nebula crée une archive de sécurité.	Restoring is blocked while the game is running. Before replacing, Nebula creates a safety archive.
+Aucun dossier mods trouvé; il sera créé à la demande.	No mods folder found; it will be created when needed.
+Le paquet autonome n'est pas inclus dans cette version de Nebula.	The standalone package is not included in this version of Nebula.
+de version inconnue	of unknown version
+est installé; Nebula contient Zenix	is installed; Nebula contains Zenix
+. Le bouton ci-dessous le remplace après sauvegarde.	. The button below replaces it after a backup.
+Zenix est présent; la vérification SHA-256 a échoué.	Zenix is present; the SHA-256 check failed.
+Pas encore installé dans le dossier mods de Nebula Engine.	Not installed yet in Nebula Engine's mods folder.
+Cette compilation Nebula ne contient pas le paquet Zenix autonome.	This Nebula build does not contain the standalone Zenix package.
+Le chargement des mods est désactivé dans Nebula. Aucun fichier n'a été installé; active-le puis réessaie.	Mod loading is turned off in Nebula. No file was installed; turn it on, then try again.
+Ferme le jeu et Nebula Engine avant d'installer Zenix. Aucun fichier n'a été modifié.	Close the game and Nebula Engine before installing Zenix. No file was changed.
+Zenix s'installe dans le dossier du moteur.	Zenix installs into the engine's folder.
+Le paquet Zenix intégré est incomplet. Mets à jour Nebula puis réessaie.	The built-in Zenix package is incomplete. Update Nebula, then try again.
+Le contrôle SHA-256 du paquet Zenix a échoué. Aucun fichier du jeu n'a été modifié.	The SHA-256 check of the Zenix package failed. No game file was changed.
+Impossible d'ouvrir le paquet Zenix :	Could not open the Zenix package:
+Le contenu du paquet Zenix ne correspond pas à ses empreintes. Aucun fichier du jeu n'a été modifié.	The contents of the Zenix package do not match its hashes. No game file was changed.
+Un ancien Kerosene.asi est encore dans le dossier mods. Mets ce fichier de côté avant installation de Zenix, pour éviter deux menus basés sur la même base.	An old Kerosene.asi is still in the mods folder. Move this file away before installing Zenix, to avoid two menus built on the same base.
+La vérification après copie a échoué. Les sauvegardes sont conservées.	The check after copying failed. The backups are kept.
+Zenix autonome est installé dans le dossier mods du jeu. En jeu : F4 au clavier ou R1 + flèche gauche sur la manette; Insert ouvre le panneau de performances Zenix et F10 le panneau graphique Nebula. Au premier lancement Zenix, ViceHook.ini sera sauvegardé et son rechargement clavier Insert désactivé; le combo manette reste actif. Aucun réglage graphique ni fichier Menyoo n'a été modifié.	Standalone Zenix is installed in the game's mods folder. In game: F4 on the keyboard or R1 + left arrow on the controller; Insert opens the Zenix performance panel and F10 the Nebula graphics panel. At the first Zenix start, ViceHook.ini is backed up and its Insert keyboard reload turned off; the controller combination stays active. No graphics setting or Menyoo file was changed.
+Zenix est un menu de jeu autonome pour le mode histoire, sans Menyoo. Il se charge depuis le dossier mods du moteur Nebula. Ouverture : F4 au clavier (ou la touche choisie dans mods\Zenix\settings.ini), R1 + flèche gauche à la manette. Insert affiche le panneau de performances Zenix, F10 ouvre le panneau graphique Nebula.	Zenix is a standalone game menu for story mode, without Menyoo. It loads from the Nebula engine's mods folder. To open: F4 on the keyboard (or the key chosen in mods\Zenix\settings.ini), R1 + left arrow on the controller. Insert shows the Zenix performance panel, F10 opens the Nebula graphics panel.
+Nebula Engine charge les fichiers .dll et .asi depuis :	Nebula Engine loads .dll and .asi files from:
+Autoriser le chargement des mods	Allow mods to load
+Désactiver pour lancer le jeu sans le chargeur de mods.	Turn off to start the game without the mod loader.
+Choisis un dossier supplémentaire pour les mods Nebula Engine.	Choose an extra folder for Nebula Engine mods.
+Le dossier externe indiqué est introuvable. Vérifie le chemin avant de sauvegarder.	The external folder given cannot be found. Check the path before saving.
+Options des mods enregistrées pour le prochain lancement.	Mod options saved for the next start.
+Zenix agit uniquement en mode histoire. La DLL Menyoo installée par une ancienne version de Nebula sera sauvegardée uniquement si son empreinte correspond exactement; tes configurations restent intactes.	Zenix only works in story mode. The Menyoo DLL installed by an old version of Nebula is backed up only if its hash matches exactly; your configurations stay intact.
+fichier(s) de sauvegarde, dernier le	save file(s), last on
+Ce dossier est introuvable. Rien n'a été changé.	This folder cannot be found. Nothing was changed.
+Dossier de données	Data folder
+Ferme le jeu avant de changer de dossier de données.	Close the game before changing the data folder.
+Sauvegardes de ce dossier :	Saves in this folder:
+Aucun fichier n'est copié, déplacé ni supprimé. Continuer ?	No file is copied, moved or deleted. Continue?
+Changer de dossier de données	Change the data folder
+. L'ancien dossier est intact; le bouton « Revenir » de la page Outils le rétablit.	. The old folder is intact; the "Go back" button on the Tools page restores it.
+Nebula choisit un profil de lancement adapté au GPU détecté. Le jeu garde ses autres options; les changements sont sauvegardés avec retour arrière.	Nebula chooses a start profile suited to the detected GPU. The game keeps its other options; changes are backed up and can be undone.
+Mis à jour toutes les 2 secondes, seulement tant que cette page est ouverte : il s'arrête quand tu changes de page ou réduis la fenêtre.	Updated every 2 seconds, only while this page is open: it stops when you change page or minimize the window.
+Dans le mode photo du jeu, l'action de capture enregistre un PNG en pleine taille (converti en SDR si tu joues en HDR). Dossier :	In the game's photo mode, the capture action saves a full-size PNG (converted to SDR if you play in HDR). Folder:
+Aucune photo pour l'instant : prends-en une avec l'action de capture du mode photo, le dossier sera créé par Nebula Engine.	No photo yet: take one with the photo mode's capture action, Nebula Engine will create the folder.
+Contrôlés avec les empreintes SHA-256 fixées par	Checked against the SHA-256 hashes fixed by
+. « Autre version » : fichier gardé tel quel, Nebula ne le remplace jamais.	. "Other version": file kept as it is, Nebula never replaces it.
+Les deux launchers utilisent des dossiers différents : le jeu lit donc d'autres réglages et d'autres sauvegardes selon le launcher utilisé. Tu peux faire pointer Nebula vers le dossier du launcher officiel. Aucune sauvegarde n'est déplacée ni supprimée; le dossier actuel reste intact et tu peux revenir en arrière.	The two launchers use different folders: the game therefore reads other settings and other saves depending on the launcher used. You can point Nebula to the official launcher's folder. No save is moved or deleted; the current folder stays intact and you can go back.
+Nebula et le launcher Nebula Engine officiel partagent le même dossier, ou le launcher officiel n'est pas configuré.	Nebula and the official Nebula Engine launcher share the same folder, or the official launcher is not set up.
+Exécutable du jeu	Game executable
+Dossier de progression	Progress folder
+Cette vérification contrôle les chemins, pas l'intégrité du jeu. Elle ne peut pas garantir zéro crash ni un nombre fixe de FPS.	This check looks at the paths, not at the game's integrity. It cannot guarantee zero crashes or a fixed number of FPS.
+Nebula utilise son moteur Nebula Engine, conserve les caches et lance directement le jeu.	Nebula uses its Nebula Engine, keeps the caches and starts the game directly.
+AMD Radeon RDNA 2+ : support expérimental dans Nebula Engine Beta. Profil FSR, Frame Generation FSR/XeSS 2× facultative; DLSS et Reflex restent indisponibles.	AMD Radeon RDNA 2+: experimental support in Nebula Engine Beta. FSR profile, optional FSR/XeSS 2× Frame Generation; DLSS and Reflex stay unavailable.
+. DLSS 5 Neural Rendering (expérimental) : RTX 50 avec dlss\nvngx_dlssnr.dll signé NVIDIA, RTX 20/30/40 avec dlss-nr-compat\nvngx_dlssnr.dll (openNR, pilote 610.88+)	. DLSS 5 Neural Rendering (experimental): RTX 50 with dlss\nvngx_dlssnr.dll signed by NVIDIA, RTX 20/30/40 with dlss-nr-compat\nvngx_dlssnr.dll (openNR, driver 610.88+)
+. Nebula ne remplace aucune DLL; il propose seulement les modes que Nebula Engine accepte (DLSS, préréglages K/L/M, Ray Reconstruction, Frame Generation 2× officielle sur RTX 40, 3×/4× via MFG-Unlocker non officiel).	. Nebula replaces no DLL; it only offers the modes Nebula Engine accepts (DLSS, K/L/M presets, Ray Reconstruction, official 2× Frame Generation on RTX 40, 3×/4× through the unofficial MFG-Unlocker).
+Cache Nebula Engine vide; préparation des shaders avant la première session.	Nebula Engine cache empty; preparing shaders before the first session.
+Impossible d'ouvrir le lien Discord.	Could not open the Discord link.
+Nebula ne peut pas démarrer :	Nebula cannot start:
+La langue sera appliquée au prochain démarrage de Nebula.	The language will apply next time Nebula starts.
+(actif dès le lancement)	(active from the start)
+(le maximum de Nebula Engine)	(Nebula Engine's maximum)
+(sinon le moteur plafonne à 30)	(otherwise the engine caps at 30)
+(le moteur utilisé ne connaît pas encore cette limite)	(the engine in use does not know this limit yet)
+ray tracing coupé (LARP_RT=off)	ray tracing off (LARP_RT=off)
+ray tracing matériel (LARP_RT=hardware)	hardware ray tracing (LARP_RT=hardware)
+ombres RT allégées (rt_directional_shadows / rt_local_shadows bas, ombres RT mobiles et lointaines coupées)	lighter RT shadows (rt_directional_shadows / rt_local_shadows low, moving and distant RT shadows off)
+fenêtre sans bordure plein écran	borderless full screen window
+fenêtré	windowed
+Session en cours	Session running
+Réglages convertis	Settings converted
+Shaders réparés	Shaders repaired
+Réparation impossible :	Repair failed:
+Étape	Step
+sur	of
+Préparation	Preparation
+Préparation...	Preparing...
+Non installé :	Not installed:
+Réessayer	Try again
+Installer	Install
+Installer Nebula Engine Beta maintenant ?	Install Nebula Engine Beta now?
+Rien n'a été changé. Vérifie ta connexion, puis réessaie. Détail :	Nothing was changed. Check your connection, then try again. Detail:
+XeMFG prêt — runtimes Intel vérifiés.	XeMFG ready — Intel runtimes checked.
+Nebula — préparation XeMFG	Nebula — preparing XeMFG
+XeMFG prêt — DLL Intel et licence vérifiées.	XeMFG ready — Intel DLLs and licence checked.
+XeMFG prêt	XeMFG ready
+XeMFG indisponible :	XeMFG unavailable:
+copie incomplète	incomplete copy
+installation interrompue	installation interrupted
+Réglage NVIDIA	NVIDIA setting
+Carte graphique non détectée	Graphics card not detected
+Processeur non détecté	Processor not detected
+VRAM inconnue	VRAM unknown
+RAM inconnue	RAM unknown
+Valeur refusée par Nebula Engine :	Value refused by Nebula Engine:
+Rien n'a été écrit.	Nothing was written.
+ignoré par Nebula Engine :	ignored by Nebula Engine:
+DLSS 5 Neural Rendering 310.9.16 (RTX 50, signé NVIDIA)	DLSS 5 Neural Rendering 310.9.16 (RTX 50, signed by NVIDIA)
+Télécharger	Download
+déjà présent :	already there:
+installé :	installed:
+: échec, rien n'a été écrit.	: failed, nothing was written.
+: échec.	: failed.
+Moteur Direct3D 12 récent utilisé par Nebula Engine.	Recent Direct3D 12 runtime used by Nebula Engine.
+Upscaler DLSS et DLAA.	DLSS and DLAA upscaler.
+Frame Generation DLSS et Reflex.	DLSS Frame Generation and Reflex.
+Upscaler et Frame Generation AMD (toutes cartes).	AMD upscaler and Frame Generation (any card).
+Upscaler et Frame Generation Intel (toutes cartes).	Intel upscaler and Frame Generation (any card).
+SDL3 (fenêtre et manettes)	SDL3 (window and controllers)
+Manettes non Xbox et entrée SDL.	Non-Xbox controllers and SDL input.
+vérifié	checked
+autre version	other version
+Installer depuis leurs éditeurs (NVIDIA, AMD, Intel, Microsoft, SDL) :	Install from their publishers (NVIDIA, AMD, Intel, Microsoft, SDL):
+Runtimes Nebula Engine	Nebula Engine runtimes
+lancée en arrière-plan.	started in the background.
+Graphismes DLSS 5	DLSS 5 graphics
+Appliquer ?	Apply?
+DLSS 5 Neural Rendering activé (intensité	DLSS 5 Neural Rendering on (strength
+Nebula va tout faire seul :	Nebula will do everything by itself:
+1. télécharger DLSS 5 Neural Rendering (~711 Mo, même source et même empreinte SHA-256 que Nebula Engine), en arrière-plan;	1. download DLSS 5 Neural Rendering (~711 MB, same source and same SHA-256 as Nebula Engine), in the background;
+2. puis appliquer :	2. then apply:
+Aucune sauvegarde d'avant DLSS 5.	No backup from before DLSS 5.
+Retour impossible :	Could not go back:
+Frame Generation coupée	Frame Generation off
+Partie sans aucun mod	Session without any mod
+: 3 parties sans ce crash, correction gardée.	: 3 sessions without this crash, fix kept.
+saccades par minute avant,	stutters per minute before,
+vraies images par seconde avant,	real frames per second before,
+: ça aide (	: it helps (
+), correction gardée.	), fix kept.
+), correction retirée.	), fix removed.
+Ta dernière partie a crashé :	Your last session crashed:
+Ta dernière partie était propre :	Your last session was clean:
+Ta dernière partie :	Your last session:
+saccades en	stutters in
+vraies images par seconde	real frames per second
+, sans cause principale.	, without a main cause.
+: gardée, active à chaque partie.	: kept, active in every session.
+Corriger tout seul, sans me demander	Fix by itself, without asking me
+DLSS en Équilibré, reflets ou ombres un cran plus bas.	DLSS on Balanced, reflections or shadows one step lower.
+Affichage	Display
+Processeur	Processor
+Carte graphique	Graphics card
+Copies mémoire	Memory copies
+Autre	Other
+Ancien moteur	Old engine
+équilibrée	balanced
+VRAM presque pleine (	VRAM almost full (
+(modèle	(model
+modèle	model
+DLSS 5 Neural Rendering demande un upscaler (DLSS, FSR ou XeSS) : il restera éteint.	DLSS 5 Neural Rendering needs an upscaler (DLSS, FSR or XeSS): it will stay off.
+sans RTX 50 et sans MFG-Unlocker : le pilote la limitera à 2×.	without an RTX 50 or MFG-Unlocker: the driver will limit it to 2×.
+sur une carte sans génération multiple native : chaque fausse image coûte du temps à la carte, donc moins de vraies images et plus de latence. 2× ou 3× est plus fluide en vrai.	on a card without native multi frame generation: each generated frame costs the card time, so fewer real frames and more latency. 2× or 3× really is smoother.
+RTX 50 : il manque dlss\nvngx_dlssnr.dll (signé NVIDIA) : bouton ci-dessous, empreinte vérifiée.	RTX 50: dlss\nvngx_dlssnr.dll (signed by NVIDIA) is missing: button below, hash checked.
+(empreinte fixée par Nebula Engine).	(hash fixed by Nebula Engine).
+FPS AFFICHÉS  ·  RENDU	DISPLAYED FPS  ·  RENDERED
+jeu en cours	game running
+Jeu en cours	Game running
+Jeu fermé	Game closed
+prêt à jouer	ready to play
+MODE LÉGER (	LIGHT MODE (
+ZENIX NON INSTALLÉ	ZENIX NOT INSTALLED
+PROCESSEUR  non disponible (compteur Windows absent)	PROCESSOR  not available (Windows counter missing)
+PROCESSEUR	PROCESSOR
+CARTE GRAPHIQUE  non disponible (nvidia-smi absent ou carte non NVIDIA)	GRAPHICS CARD  not available (nvidia-smi missing or not an NVIDIA card)
+CARTE GRAPHIQUE  lecture en cours…	GRAPHICS CARD  reading…
+CARTE GRAPHIQUE	GRAPHICS CARD
+JEU  en cours (	GAME  running (
+JEU  fermé	GAME  closed
+vraies images/s	real FPS
+Cette action a échoué :	This action failed:
+Action échouée	Action failed
+(valeur actuelle)	(current value)
+Profil net/stable adapté à	Sharp/stable profile for
+Profil matériel Nebula	Nebula hardware profile
+Qualité maximale	Maximum quality
+Upscaler non choisi : Nebula Engine garde sa valeur par défaut.	No upscaler chosen: Nebula Engine keeps its default value.
+Ray tracing matériel actif : structures BVH en VRAM et coût GPU important en ville.	Hardware ray tracing on: BVH structures in VRAM and a high GPU cost in the city.
+: tampons supplémentaires; images affichées en plus, pas d'images calculées.	: extra buffers; more displayed frames, not rendered ones.
+DLSS 5 Neural Rendering : modèle neuronal en plus, Nebula Engine prévient qu'il coûte FPS et VRAM.	DLSS 5 Neural Rendering: an extra neural model, Nebula Engine warns that it costs FPS and VRAM.
+sans RTX 50 : passe par MFG-Unlocker (tiers); le pilote peut limiter à 2×.	without an RTX 50: goes through MFG-Unlocker (third party); the driver may limit it to 2×.
+Réserve active : Nebula Engine vise au plus	Reserve on: Nebula Engine aims at no more than
+Mo laissés aux autres programmes.	MB left to other programs.
+MB laissés aux autres programmes.	MB left to other programs.
+ray tracing désactivé	ray tracing off
+Ray Reconstruction désactivée	Ray Reconstruction off
+Mesuré en plus (textures	Also measured (textures
+Mo mesurés)	MB measured)
+Essai DLSS 5	DLSS 5 trial
+Garde-fou	Safeguard
+Mode DLSS	DLSS mode
+Mode DLSS Performance	DLSS Performance mode
+Ville (moyenne)	City (average)
+Base Series S	Series S base
+Base Series X	Series X base
+Profil Series S	Series S profile
+Libre	Free
+Limite utilisable (88 %)	Usable limit (88%)
+Ajuster couperait :	Adjusting would cut:
+DÉPASSE	OVER
+JUSTE	TIGHT
+TIENT	FITS
+Aucun facteur lourd sélectionné.	No heavy setting selected.
+sélectionné, adapté à	selected, adapted to
+Image calculée en	Picture rendered at
+, affichée en	, displayed at
+ACTIF	ACTIVE
+Actif	Active
+NOUVEAU	NEW
+ray tracing coupé	ray tracing off
+ray tracing matériel	hardware ray tracing
+Frame Generation DLSS 2× (images affichées doublées, latence un peu plus élevée)	DLSS Frame Generation 2× (displayed frames doubled, slightly higher latency)
+Frame Generation désactivée	Frame Generation off
+sélectionné :	selected:
+flou de mouvement / profondeur de champ / mirage coupés. Rendu interne ≈	motion blur / depth of field / heat haze off. Internal rendering ≈
+Rien n'est écrit avant « Appliquer ».	Nothing is written before "Apply".
+forcé (NEBULA_LIGHT_UI=1)	forced (NEBULA_LIGHT_UI=1)
+animations Windows désactivées	Windows animations off
+Couper DLSS 5	Turn off DLSS 5
+Couper Ray Reconstruction	Turn off Ray Reconstruction
+Textures un niveau plus bas	Textures one level lower
+Foule et trafic à 75 %	Crowds and traffic at 75%
+Lumière indirecte en qualité moyenne	Indirect light at medium quality
+Lumière indirecte en qualité haute	Indirect light at high quality
+Reflets en qualité moyenne	Reflections at medium quality
+Reflets en qualité haute	Reflections at high quality
+Textures en pleine taille	Full size textures
+Ta partie :	Your session:
+images calculées par seconde	rendered frames per second
+, jusqu'à	, up to
+affichées	displayed
+images/s avant,	FPS before,
+après	after
+» a aidé :	" helped:
+Nebula propose :	Nebula suggests:
+Compteur et panneau	Counter and panel
+Fluidité, cheveux, reflets	Smoothness, hair, reflections
+Moteurs	Engines
+En service :	In use:
+Ce que contient	What is in
+utilise	uses
+Téléchargement :	Downloading:
+Nebula redémarre ensuite tout seul.	Nebula then restarts by itself.
+Dernière partie,	Last session,
+FPS en moyenne sans Frame Generation,	FPS on average without Frame Generation,
+FPS en moyenne,	FPS on average,
+au plus bas,	at the lowest,
+au plus bas	at the lowest
+saccades.	stutters.
+• saccades :	• stutters:
+(préparation CPU ≈	(CPU preparation ≈
+CRASHS (7 DERNIERS JOURS) :	CRASHES (LAST 7 DAYS):
+SACCADES PAR CAUSE :	STUTTERS BY CAUSE:
+Valeurs refusées par Nebula Engine :	Values refused by Nebula Engine:
+RENDU	RENDERING
+FLUIDITÉ	SMOOTHNESS
+FLOUS	BLURS
+RÉGLAGES INTERNES	INTERNAL SETTINGS
+COMPATIBILITÉ	COMPATIBILITY
+PROFILS	PROFILES
+SAUVEGARDE	BACKUP
+FICHIERS	FILES
+MONITEUR	MONITOR
+× sélectionnée	× selected
+via MFG-Unlocker	through MFG-Unlocker
+VÉRIFIÉ SHA-256	SHA-256 CHECKED
+RTX 50 : 3×/4× NATIFS	RTX 50: NATIVE 3×/4×
+NON COMPATIBLE	NOT COMPATIBLE
+NON DISPONIBLE	NOT AVAILABLE
+DÉSACTIVÉE	OFF
+Désactivée	Off
+ACTIF AU PROCHAIN LANCEMENT  •	ACTIVE AT THE NEXT START  •
+1 vraie image +	1 real frame +
+générée	generated
+générées	generated
+: jusqu'à	: up to
+CHOISIR EN UN CLIC (règle générateur, Frame Generation et MFG-Unlocker ensemble)	CHOOSE IN ONE CLICK (sets the generator, Frame Generation and MFG-Unlocker together)
+SANS FG	NO FG
+Activer MFG-Unlocker au lancement	Turn on MFG-Unlocker at start
+, multiplicateur	, multiplier
+un quart	a quarter
+DLSS 5 visible sélectionné : modèle à 50 % (	Visible DLSS 5 selected: model at 50% (
+ACTIVÉ  •  MODÈLE	ON  •  MODEL
+MODÈLE	MODEL
+Attention : Frame Generation	Warning: Frame Generation
+ou MFG-Unlocker	or MFG-Unlocker
+SÉLECTION ACTUELLE	CURRENT SELECTION
+DISPONIBILITÉ	AVAILABILITY
+PRÊT (MODÈLE SIGNÉ NVIDIA)	READY (MODEL SIGNED BY NVIDIA)
+PRÊT (OPENNR, VÉRIFIÉ SHA-256)	READY (OPENNR, SHA-256 CHECKED)
+•  MIS EN PAUSE	•  PAUSED
+•  A TENU	•  HELD
+effet bien visible	clearly visible effect
+très lourd	very heavy
+Très visible (cinéma)	Very visible (cinema)
+Visible (valeur NVIDIA, par défaut)	Visible (NVIDIA's value, default)
+Discret (ancien rendu)	Subtle (old rendering)
+Via MFG-Unlocker uniquement (tiers, non officiel NVIDIA).	Through MFG-Unlocker only (third party, not official NVIDIA).
+MFG-Unlocker seulement. Beaucoup d'images générées : artefacts plus visibles.	MFG-Unlocker only. Many generated frames: artifacts more visible.
+Modèle signé NVIDIA. Expérimental.	Model signed by NVIDIA. Experimental.
+Compatible. Fichier	Compatible. File
+AMD FSR (upscaler et FG 2×)	AMD FSR (upscaler and FG 2×)
+•  écran	•  screen
+Choisir un profil	Choose a profile
+et un écran	and a screen
+DLSS Qualité, distance 90 %, foule 85 %, sans flous.	DLSS Quality, distance 90%, crowds 85%, no blurs.
+DLSS Quality, distance 90 %, foule 85 %, sans flous.	DLSS Quality, distance 90%, crowds 85%, no blurs.
+Reflets hauts, distance, foule et trafic à 100 %, textures filtrées en 16×.	High reflections, distance, crowds and traffic at 100%, textures filtered at 16×.
+NET + FLUIDE	SHARP + SMOOTH
+MODE RTX 4060	RTX 4060 MODE
+DLSS 5 VISIBLE (50 %)	VISIBLE DLSS 5 (50%)
+ESSAI DLSS 5 (25 %)	DLSS 5 TRIAL (25%)
+EFFET	EFFECT
+IMAGE NETTE	SHARP PICTURE
+IMAGE	PICTURE
+AUTOMATIQUE	AUTOMATIC
+NETTETÉ	SHARPNESS
+GARDE-FOU	SAFEGUARD
+Profil actuellement enregistré :	Profile saved now:
+Conseillé ici :	Advised here:
+Défaut	Default
+Auto / moteur	Auto / engine
+M — transformer récent	M — recent transformer
+K — transformer, plus léger	K — transformer, lighter
+Défaut (RCAS)	Default (RCAS)
+Défaut Nebula Engine	Nebula Engine default
+Auto — formule NVIDIA (plus net)	Auto — NVIDIA formula (sharper)
+Auto doux	Soft auto
+Désactivé (0)	Off (0)
+16× anisotrope (par défaut)	16× anisotropic (default)
+(désactivé)	(off)
+25 %  •  8 Go et moins	25%  •  8 GB and less
+Matériel	Hardware
+Complètes	Full
+1 niveau en moins	1 level lower
+2 niveaux en moins	2 levels lower
+Sans bordure	Borderless
+Fenêtré	Windowed
+Frame Generation, Reflex, plafond et densités.	Frame Generation, Reflex, cap and densities.
+FSR — runtime à installer	FSR — runtime to install
+MFG-Unlocker, non officiel NVIDIA	MFG-Unlocker, not official NVIDIA
+Aucune (défaut Nebula Engine)	None (Nebula Engine default)
+1,5 Go	1.5 GB
+Normale	Normal
+Haute	High
+Nette	Sharp
+Douce	Soft
+Défaut (nette)	Default (sharp)
+Désactivée (floue)	Off (blurry)
+Défaut (activé)	Default (on)
+Reflets en pleine finesse	Full detail reflections
+Reflets bruts DLSS	Raw DLSS reflections
+aucune	none
+coupé	off
+DLSS 5 : modèle	DLSS 5: model
+DLSS 5 : passes	DLSS 5: passes
+DLSS 5 : style	DLSS 5: style
+DLSS 5 : force	DLSS 5: strength
+DLSS 5 : détails	DLSS 5: detail
+DLSS 5 : éclairage	DLSS 5: lighting
+DLSS 5 : peau	DLSS 5: skin
+DLSS 5 : masque auto	DLSS 5: auto mask
+A — principal	A — main
+B — plus léger	B — lighter
+Naturel	Natural
+Cinéma	Cinematic
+En direct. Finesse ajoutée aux matières.	Live. Detail added to materials.
+Désactivées	Off
+Vibrations renforcées	Stronger vibration
+Accélérateur (R2)	Accelerator (R2)
+Frein (L2)	Brake (L2)
+Manette et enceintes	Controller and speakers
+Manette seule	Controller only
+Pavé tactile	Touchpad
+Carte et glissements	Map and swipes
+Carte	Map
+Glissements	Swipes
+Hors poursuite.	Outside chases.
+Connexion	Connection
+Fort	Strong
+Bleu	Blue
+Rouge	Red
+Vert	Green
+Blanc	White
+Vignette visée / vitesse	Aim / speed vignette
+Assombrissement en visée et à grande vitesse (build 1.0.2.1).	Darkening when aiming and at high speed (build 1.0.2.1).
+Coins assombris.	Darkened corners.
+Bords sombres	Dark edges
+Reflets	Reflections
+Volumétrie	Volumetrics
+Eau	Water
+Particules	Particles
+Fumée, étincelles, débris.	Smoke, sparks, debris.
+Illumination globale	Global illumination
+Éclairage	Lighting
+Profil auto :	Auto profile:
+Équilibré — conseillé	Balanced — advised
+Balanced — conseillé	Balanced — advised
+Complet — plus long	Full — longer
+Complet	Full
+Rapide — compilation en jeu	Fast — compiles in game
+Images régulières (moteur classique)	Even frames (classic engine)
+Simulation rapide (test)	Fast simulation (test)
+Calcul asynchrone	Asynchronous compute
+Pipelines différés	Deferred pipelines
+Décoché : Nebula Engine reçoit LARP_NO_TEARING=1.	Unticked: Nebula Engine receives LARP_NO_TEARING=1.
+HUD Nebula Engine au lancement	Nebula Engine HUD at start
+F9 bascule son affichage en jeu (FPS, temps par image, VRAM).	F9 switches it in game (FPS, time per frame, VRAM).
+Petit compteur FPS Nebula	Small Nebula FPS counter
+Réduire Nebula après lancement	Minimize Nebula after start
+Minimize Nebula après lancement	Minimize Nebula after start
+Ultrawide / taille d'écran	Ultrawide / screen size
+Ignorer l'introduction	Skip the intro
+Correctif météo	Weather fix
+Garde-fou mission parachute	Parachute mission safeguard
+Garde anti-crash : liste d'instances (Nebula Engine Beta)	Crash guard: instance list (Nebula Engine Beta)
+Reflets sans rayures (Nebula Engine Beta)	Reflections without stripes (Nebula Engine Beta)
+Textures rattrapées plus vite (test)	Textures catch up faster (test)
+Correctif pluie (Nebula Engine Beta)	Rain fix (Nebula Engine Beta)
+Envoi GPU direct (test)	Direct GPU upload (test)
+Barrières GPU ciblées (test)	Targeted GPU barriers (test)
+Toujours	Always
+F10 réglages Nebula Engine	F10 Nebula Engine settings
+F4 menu Zenix	F4 Zenix menu
+F4 / R1 + ←  menu Zenix	F4 / R1 + ←  Zenix menu
+Mon profil	My profile
+Enregistrer un profil	Save a profile
+Profil enregistré	Profile saved
+Réglage invalide	Invalid setting
+Garde-fou VRAM	VRAM safeguard
+OK : lancer quand même.	OK: start anyway.
+Mémoire vidéo	Video memory
+Ta carte graphique (	Your graphics card (
+a déjà	already has
+Oui : fermer	Yes: close
+Non : lancer sans rien fermer.	No: start without closing anything.
+Ancien launcher ouvert	Old launcher open
+Nebula Engine ou jeu non configuré; préparation ignorée.	Nebula Engine or the game is not set up; preparation skipped.
+Préparation Nebula Engine	Nebula Engine preparation
+terminée; cache spécifique au GPU et au pilote.	done; the cache is specific to the GPU and the driver.
+Préparation impossible	Preparation failed
+Pré-vérification	Check before start
+Runtime manquant	Missing runtime
+Runtime incomplet	Incomplete runtime
+Runtime DLSS manquant	DLSS runtime missing
+Streamline manquant	Streamline missing
+Mode graphique compatible	Compatible graphics mode
+Frame Generation limitée	Frame Generation limited
+est	is
+Non : lancer quand même (sans DLSS 5).	No: start anyway (without DLSS 5).
+DLSS 5 et Frame Generation	DLSS 5 and Frame Generation
+Priorité processeur :	Processor priority:
+Priorité processeur non appliquée :	Processor priority not applied:
+Journaux :	Logs:
+Journal :	Log:
+Lancement direct	Direct start
+Lancement échoué	Start failed
+Jeu encore ouvert	Game still open
+Sauvegarde échouée	Backup failed
+Restauration échouée	Restore failed
+Restauration	Restore
+Aucun module .dll ou .asi détecté.	No .dll or .asi module found.
+DOSSIER  •	FOLDER  •
+aucun dossier mods	no mods folder
+aucun mod	no mod
+chargeur de Zenix	Zenix loader
+fichier(s) de données	data file(s)
+Installé • Zenix	Installed • Zenix
+• Zenix.asi et ViceHook vérifiés (SHA-256).	• Zenix.asi and ViceHook checked (SHA-256).
+Zenix indisponible	Zenix unavailable
+Paquet Zenix absent	Zenix package missing
+Paquet Zenix invalide	Invalid Zenix package
+Mods désactivés	Mods off
+Vérification Zenix	Zenix check
+Menu en double	Duplicate menu
+Installation Zenix	Zenix installation
+Zenix installé	Zenix installed
+Chemin invalide	Invalid path
+aucune sauvegarde	no save
+Nebula utilise maintenant	Nebula now uses
+Nebula utilisera désormais :	Nebula will now use:
+Dossier actuel conservé tel quel :	Current folder kept as it is:
+PROFIL DISPONIBLE •	PROFILE AVAILABLE •
+Détecté automatiquement • jeu :	Detected automatically • game:
+module(s) dont Zenix	module(s) including Zenix
+Moteur Nebula	Nebula engine
+Jeu :	Game:
+Paramètres :	Settings:
+Sauvegardes :	Saves:
+Mode photo	Photo mode
+Launcher Nebula Engine officiel :	Official Nebula Engine launcher:
+REVENIR À	GO BACK TO
+Cœur Nebula Engine	Nebula Engine core
+PRÉSENT	PRESENT
+ABSENT	MISSING
+absent	missing
+inconnue	unknown
+•  Insert  panneau performances Zenix  •  Alt+Entrée  plein écran fenêtré	•  Insert  Zenix performance panel  •  Alt+Enter  windowed full screen
+F9  overlay performances Nebula Engine (FPS, VRAM)	F9  Nebula Engine performance overlay (FPS, VRAM)
+F10  panneau Nebula Engine	F10  Nebula Engine panel
+menu Zenix	Zenix menu
+inutile pour ta carte	not useful for your card
+aucun nvngx_dlss.dll trouvé	no nvngx_dlss.dll found
+DLSS : Nebula Engine charge	DLSS: Nebula Engine loads
+(présent ici)	(present here)
+Cache Nebula Engine existant détecté; réutilisation active.	Existing Nebula Engine cache found; being reused.
+Détails :	Details:
+estimés sur	estimated of
+utilisables	usable
+estimated sur	estimated of
+Programme du moteur :	Engine program:
+Ouvrir le dossier du moteur	Open the engine folder
+Copier le chemin	Copy the path
+Chemin copié	Path copied
+Le presse-papiers est occupé. Réessaie.	The clipboard is busy. Try again.
+'@
+$script:UiPieces = $null; $script:UiPieceRegex = $null; $script:UiTextCache = New-Object 'System.Collections.Generic.Dictionary[string,string]'
+function Initialize-UiPieces {
+    $pieces = New-Object 'System.Collections.Generic.Dictionary[string,string]'
+    foreach ($line in $script:UiEnglish.Split([char]10)) { $pair = $line.TrimEnd([char]13).Split([char]9); if ($pair.Count -eq 2) { $pieces[$pair[0]] = $pair[1] } }
+    foreach ($key in $script:UiTranslations.Keys) { if ($key.Length -ge 4 -and -not $pieces.ContainsKey($key)) { $pieces[$key.Trim()] = ([string]$script:UiTranslations[$key].en).Trim() } }
+    # The same words in capitals: some labels are put in capitals while running.
+    foreach ($key in @($pieces.Keys)) { if ($key.Length -ge 4 -and $key.Length -le 45) { $loud = $key.ToUpperInvariant(); if (-not $pieces.ContainsKey($loud)) { $pieces[$loud] = $pieces[$key].ToUpperInvariant() } } }
+    # The longest first; a whole word only, and never part of a path.
+    $word = New-Object 'System.Collections.Generic.List[string]'; $sign = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($key in ($pieces.Keys | Sort-Object Length -Descending)) {
+        $one = [regex]::Escape($key); if ([char]::IsLetter($key[$key.Length - 1])) { $one += '(?![\p{L}\\])' }
+        if ([char]::IsLetter($key[0])) { $word.Add($one) } else { $sign.Add($one) }
+    }
+    $script:UiPieces = $pieces
+    $script:UiPieceRegex = New-Object regex ('(?<![\p{L}\\])(?=\p{L})(?:' + ($word -join '|') + ')|(?=\P{L})(?:' + ($sign -join '|') + ')')
+}
+function ConvertTo-UiEnglish([string]$Text) {
+    if ($null -eq $script:UiPieces) { Initialize-UiPieces }
+    $known = ''; if ($script:UiTextCache.TryGetValue($Text,[ref]$known)) { return $known }
+    $out = ''; if (-not $script:UiPieces.TryGetValue($Text,[ref]$out)) { $out = $script:UiPieceRegex.Replace($Text,[System.Text.RegularExpressions.MatchEvaluator]{ param($m) $script:UiPieces[$m.Value] }) }
+    # Units and punctuation as written in English.
+    $out = [regex]::Replace($out,'(?<=\d\s?)([GMK])[oO]\b','$1B')
+    $out = [regex]::Replace($out,'(?<=\d),(?=\d{1,2}\s?GB)','.')
+    $out = [regex]::Replace($out,'(?<=[\p{L}\d)])\s(?=:(\s|$))|(?<=\d)\s(?=%)','')
+    $out = [regex]::Replace($out,'\u00AB\s*|\s*\u00BB','"')
+    if ($script:UiTextCache.Count -gt 3000) { $script:UiTextCache.Clear() }
+    $script:UiTextCache[$Text] = $out; return $out
+}
 function Get-UiTranslation([string]$Text) {
     if ($script:UiLanguage -eq 'fr' -or [string]::IsNullOrWhiteSpace($Text)) { return $Text }
     $key = $Text.Replace([char]0x2019,[char]0x27).Replace([char]0x02BC,[char]0x27)
     if ($script:UiTranslations.ContainsKey($key)) { return $script:UiTranslations[$key][$script:UiLanguage] }
-    return $Text
+    return (ConvertTo-UiEnglish $key)
 }
 function Set-UiLanguage([string]$Language) {
     if ($Language -notin @('fr','en','es','ru')) { return }
@@ -788,7 +1960,7 @@ function Read-VodkaConfig {
         $gameDir = Select-GameDirectory
         $dataDir = Join-Path $script:AppDataPath 'game-data'
         $script:Config = [pscustomobject]@{
-            paths = [pscustomobject]@{ gameDir=$gameDir; dataDir=$dataDir; cacheDir=(Join-Path $script:AppDataPath 'cache'); bindings=(Join-Path $dataDir 'bindings.ini'); larpExe=(Join-Path $script:RuntimeRoot 'vodka.exe') }
+            paths = [pscustomobject]@{ gameDir=$gameDir; dataDir=$dataDir; cacheDir=(Join-Path $script:AppDataPath 'cache'); bindings=(Join-Path $dataDir 'bindings.ini'); larpExe=(Get-EngineFile $script:RuntimeRoot) }
         launch = [pscustomobject]@{ console='series-s'; resolution='default'; subrenderWorkers=5; asyncCompute=$false; lazyPipelines=$false; shaderPrepMode='balanced'; vsync=$false; allowTearing=$true; perfOverlay=$true; perfOverlayMode='medium'; autoMinimize=$true; ultrawide=$false; weatherFix=$false; skipIntro=$false; useMfgUnlocker=$false; dlssPreset='default'; rt='hardware' }
         }
     }
@@ -808,7 +1980,7 @@ function Read-VodkaConfig {
     if ([string]$script:Config.launch.dlssPreset -match '^[a-z]$') { $script:Config.launch.dlssPreset = ([string]$script:Config.launch.dlssPreset).ToUpperInvariant() }
 
     $script:CorePath = [string]$script:Config.paths.larpExe
-    if ([string]::IsNullOrWhiteSpace($script:CorePath)) { $script:CorePath = Join-Path $script:RuntimeRoot 'vodka.exe' }
+    if ([string]::IsNullOrWhiteSpace($script:CorePath)) { $script:CorePath = Get-EngineFile $script:RuntimeRoot }
     if (-not (Test-Path -LiteralPath $script:CorePath -PathType Leaf)) {
         $kept = Install-NebulaRuntime
         # No engine on this PC: Nebula opens all the same, says so, and lets the player point to theirs.
@@ -893,15 +2065,22 @@ function Get-FileSha256([string]$Path) {
     finally { $stream.Dispose(); $algorithm.Dispose() }
 }
 
+# The engine's file in a folder. New installations have NebulaEngine.exe. An engine installed before 2.0.1 keeps the name
+# vodka.exe: NVIDIA's driver knows its settings by that name, and writing them again takes an administrator.
+function Get-EngineFile([string]$Folder) {
+    foreach ($name in 'NebulaEngine.exe','vodka.exe') { $file = Join-Path $Folder $name; if (Test-Path -LiteralPath $file -PathType Leaf) { return $file } }
+    return (Join-Path $Folder 'NebulaEngine.exe')
+}
+
 function Install-NebulaRuntime {
     # The engine is kept on this PC; it is downloaded only by its button (Start-EngineInstall). When the path in the
     # settings no longer leads to it, look for an engine Nebula already has, checked against its engine.json.
     foreach ($card in @(Get-ChildItem -Path (Join-Path $script:RuntimeRoot '*\engines\*\engine.json') -File -ErrorAction SilentlyContinue | Sort-Object @{Expression={ $_.Directory.Name -eq 'nebula-1.1' };Descending=$true},@{Expression='LastWriteTime';Descending=$true})) {
         try {
             $about = Get-Content -LiteralPath $card.FullName -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
-            $kept = Join-Path $card.DirectoryName 'vodka.exe'
+            $kept = Get-EngineFile $card.DirectoryName
             if (-not (Test-Path -LiteralPath $kept -PathType Leaf) -or (Get-FileSha256 $kept) -ine [string]$about.sha256) { continue }
-            $core = Join-Path (Split-Path -Parent (Split-Path -Parent $card.DirectoryName)) 'vodka.exe'
+            $core = Join-Path (Split-Path -Parent (Split-Path -Parent $card.DirectoryName)) (Split-Path -Leaf $kept)
             if (-not (Test-Path -LiteralPath $core -PathType Leaf)) { Copy-Item -LiteralPath $kept -Destination $core -ErrorAction Stop }
             return [string]$core
         } catch { continue }
@@ -919,22 +2098,22 @@ function Install-NebulaRuntime {
 
 $script:MainEngineName = 'Nebula Engine Beta'
 # The published files, newest first, then 1.6 as it was kept on the PC it was made on.
-$script:MainEngineSha256 = @('025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418','BC6A1EF4DF0B099673E4683B208D48AFC19A3EE66DABDEB30F84B590F5B8324F','E08295CBC80A6913F8FCCE16B29310F526BA649689117C47A632EB216ABC2FC2','FF16F5D776DB65216634837E4393EEFA12C3D86DF9FC68DD63CF70262306EE77','AC65C032B3CDCBACDEE3A2CC38632054971EA16501BEACB39AE9A61A7FF4D906','5D1829B78103368620951353CF8C721659E41FDB1BFCDC1EE57ED80F43D05336','7BF80FA8B26AED747DE53B834D39E600C574E2CC0083E78A8EE581520E033A9F','B5E183CCB8464AD5032122DAA4F764005FCBEED386E035A13481F93A88EE6839','81AF61EE80D43798DD71E540EB0EBEAF0E0C36CFEB88FEB4B1CFBC1E0FE854F2','B34C854436EF6C2704803A214B2587AB05BC8B6ED0FAC2EF4A004B9D8B4A3775')
+$script:MainEngineSha256 = @('88D1E0EF8E67CEF779DC60FD2FCBCEDB563CCEFD774C0E9F68DB661EA9446701','025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418','BC6A1EF4DF0B099673E4683B208D48AFC19A3EE66DABDEB30F84B590F5B8324F','E08295CBC80A6913F8FCCE16B29310F526BA649689117C47A632EB216ABC2FC2','FF16F5D776DB65216634837E4393EEFA12C3D86DF9FC68DD63CF70262306EE77','AC65C032B3CDCBACDEE3A2CC38632054971EA16501BEACB39AE9A61A7FF4D906','5D1829B78103368620951353CF8C721659E41FDB1BFCDC1EE57ED80F43D05336','7BF80FA8B26AED747DE53B834D39E600C574E2CC0083E78A8EE581520E033A9F','B5E183CCB8464AD5032122DAA4F764005FCBEED386E035A13481F93A88EE6839','81AF61EE80D43798DD71E540EB0EBEAF0E0C36CFEB88FEB4B1CFBC1E0FE854F2','B34C854436EF6C2704803A214B2587AB05BC8B6ED0FAC2EF4A004B9D8B4A3775')
 # What the « Installer le moteur » button gets: Nebula's own build with its licences and source changes, and the
 # shader files of Tequila 0.8.1 (the engine it is made from) at their author's. Both are pinned by SHA-256.
 $script:EnginePackage = [pscustomobject]@{
-    Version='2.0.0'; Folder='nebula-engine-2.0.0'
-    Url='https://github.com/nebulabeta/NebulaLauncher/releases/download/moteur-2.0.0/NebulaEngineBeta-2.0.0.zip'
-    Sha='3D41C4AF2C8E4E4AA644616F0FB058316C55868AAE2803FAA0862ECC097FD57B'
+    Version='2.0.1'; Folder='nebula-engine-2.0.1'
+    Url='https://github.com/nebulabeta/NebulaLauncher/releases/download/moteur-2.0.1/NebulaEngineBeta-2.0.1.zip'
+    Sha='A2B08E787E2DEA011DDB6AB9291C2A156A06E8AA477A1F20E64977BE48749B00'
     BaseUrl='https://github.com/recompdev/tequila/releases/download/v0.8.1/tequila-win64.zip'
     BaseSha='402421577603B721CE4E5A10E9F198088F7848BDD01B7F2A6C56E83843F5DB10'
-    Card='{"name":"Nebula Engine Beta","version":"2.0.0","private":true,"note":"Version Beta, installée par Nebula.","sha256":"025E45E32734FDF10F33288D5F99C38BB3EFEE92ED91041D52DA109968DDC418","env":[{"name":"LARP_RT_COMPACT_PREBUILT","value":"0","rtx":[20,30,40]},{"name":"LARP_PRELUDE_UPLOADS","value":"0"}]}'
+    Card='{"name":"Nebula Engine Beta","version":"2.0.1","private":true,"note":"Version Beta, installée par Nebula.","sha256":"88D1E0EF8E67CEF779DC60FD2FCBCEDB563CCEFD774C0E9F68DB661EA9446701","env":[{"name":"LARP_RT_COMPACT_PREBUILT","value":"0","rtx":[20,30,40]},{"name":"LARP_PRELUDE_UPLOADS","value":"0"}]}'
 }
 # 1.9.0 made every player's pipelines again at its first start: it was withdrawn, and its players are offered the version above.
 $script:WithdrawnEngine = '1.9.0'
 # Complete engine folders in the usual places (three levels deep, a few seconds at most).
 function Find-EngineOnPc {
-    $names = @('vodka.exe','tequila.exe','larp.exe'); $watch = [Diagnostics.Stopwatch]::StartNew()
+    $names = @('NebulaEngine.exe','vodka.exe','tequila.exe','larp.exe'); $watch = [Diagnostics.Stopwatch]::StartNew()
     $todo = New-Object 'System.Collections.Generic.Queue[object]'; $seen = @{}
     $roots = @([Environment]::GetFolderPath('Desktop'),(Join-Path $env:USERPROFILE 'Desktop'),(Join-Path $env:USERPROFILE 'Downloads'),[Environment]::GetFolderPath('MyDocuments'),$script:RuntimeRoot,(Join-Path $env:LOCALAPPDATA 'Programs'))
     if ($null -ne $script:Config -and $script:Config.paths.gameDir) { $roots += @([string]$script:Config.paths.gameDir,(Split-Path -Parent ([string]$script:Config.paths.gameDir))) }
@@ -964,8 +2143,8 @@ function Get-EngineFolderIssue([string]$Exe) {
 # The player points to an engine already on this PC. Nothing is copied or downloaded.
 function Select-EngineFile {
     $dialog = New-Object Microsoft.Win32.OpenFileDialog
-    $dialog.Title = 'Choisis le programme du moteur, dans son dossier complet'
-    $dialog.Filter = 'Programme du moteur|vodka.exe;tequila.exe;larp.exe'
+    $dialog.Title = (Get-UiTranslation $('Choisis le programme du moteur, dans son dossier complet'))
+    $dialog.Filter = 'Programme du moteur|NebulaEngine.exe;vodka.exe;tequila.exe;larp.exe'
     if (-not $dialog.ShowDialog($script:Window)) { return $false }
     return (Use-EngineFile $dialog.FileName)
 }
@@ -1025,10 +2204,10 @@ $script:EngineInstallWork = {
         if ($UpdateCore) {
             # The same engine, one version up: its shader files, components, mods and caches do not change. The file it
             # replaces is kept beside it, and comes back if anything goes wrong.
-            $fresh = Join-Path $own 'vodka.exe'; $about = [IO.File]::ReadAllText((Join-Path $UpdateOwn 'engine.json')) | ConvertFrom-Json; $new = $Package.Card | ConvertFrom-Json
+            $fresh = Join-Path $own 'NebulaEngine.exe'; $ownExe = Join-Path $UpdateOwn 'NebulaEngine.exe'; if (-not [IO.File]::Exists($ownExe)) { $ownExe = Join-Path $UpdateOwn 'vodka.exe' }; $exeName = [IO.Path]::GetFileName($ownExe); $about = [IO.File]::ReadAllText((Join-Path $UpdateOwn 'engine.json')) | ConvertFrom-Json; $new = $Package.Card | ConvertFrom-Json
             if ((Get-FileHash -LiteralPath $fresh -Algorithm SHA256).Hash -ne $new.sha256) { throw 'le nouveau moteur n''est pas celui attendu' }
             $keep = Join-Path $UpdateOwn ('precedent-' + ([string]$about.version -replace '[^0-9A-Za-z.]','')); [void][IO.Directory]::CreateDirectory($keep)
-            foreach ($f in 'vodka.exe','engine.json') { [IO.File]::Copy((Join-Path $UpdateOwn $f),(Join-Path $keep $f),$true) }
+            foreach ($f in $exeName,'engine.json') { [IO.File]::Copy((Join-Path $UpdateOwn $f),(Join-Path $keep $f),$true) }
             # Shader files that changed with this version (few: the package carries only those).
             $freshShaders = Join-Path $own 'shader-replace'; $ownShaders = Join-Path $UpdateOwn 'shader-replace'; $keepShaders = Join-Path $keep 'shader-replace'; $shaderNames = @()
             if ([IO.Directory]::Exists($freshShaders) -and [IO.Directory]::Exists($ownShaders)) { $shaderNames = @([IO.Directory]::GetFiles($freshShaders) | ForEach-Object { [IO.Path]::GetFileName($_) }) }
@@ -1039,15 +2218,15 @@ $script:EngineInstallWork = {
             $about | Add-Member -NotePropertyName env -NotePropertyValue @(@($new.env) + @($about.env | Where-Object { $null -ne $_ -and $names -notcontains $_.name })) -Force
             try {
                 foreach ($f in $shaderNames) { [IO.File]::Copy((Join-Path $freshShaders $f),(Join-Path $ownShaders $f),$true) }
-                foreach ($folder in $UpdateOwn,([IO.Path]::GetDirectoryName($UpdateCore))) {
-                    $exe = Join-Path $folder 'vodka.exe'; [IO.File]::Copy($fresh,($exe + '.next'),$true); [IO.File]::Replace(($exe + '.next'),$exe,[NullString]::Value)
-                    foreach ($f in 'LICENSE','ATTRIBUTION.md','CHANGELOG.md','SOURCE.md') { [IO.File]::Copy((Join-Path $own $f),(Join-Path $folder $f),$true) }
+                foreach ($exe in $ownExe,$UpdateCore) {
+                    $folder = [IO.Path]::GetDirectoryName($exe); [IO.File]::Copy($fresh,($exe + '.next'),$true); [IO.File]::Replace(($exe + '.next'),$exe,[NullString]::Value)
+                    foreach ($f in 'LICENSE','ATTRIBUTION.md','CHANGELOG.md','SOURCE.md','BUILD.txt') { [IO.File]::Copy((Join-Path $own $f),(Join-Path $folder $f),$true) }
                     $terms = Join-Path $own 'licenses\D3D12-LICENSE.txt'
                     if ([IO.File]::Exists($terms)) { [void][IO.Directory]::CreateDirectory((Join-Path $folder 'licenses')); [IO.File]::Copy($terms,(Join-Path $folder 'licenses\D3D12-LICENSE.txt'),$true) }
                 }
                 [IO.File]::WriteAllText((Join-Path $UpdateOwn 'engine.json'),($about | ConvertTo-Json -Depth 6),(New-Object Text.UTF8Encoding $false))
             } catch {
-                foreach ($exe in (Join-Path $UpdateOwn 'vodka.exe'),$UpdateCore) { try { [IO.File]::Copy((Join-Path $keep 'vodka.exe'),$exe,$true) } catch { } }
+                foreach ($exe in $ownExe,$UpdateCore) { try { [IO.File]::Copy((Join-Path $keep $exeName),$exe,$true) } catch { } }
                 foreach ($f in $shaderNames) { try { if ([IO.File]::Exists((Join-Path $keepShaders $f))) { [IO.File]::Copy((Join-Path $keepShaders $f),(Join-Path $ownShaders $f),$true) } } catch { } }
                 throw
             }
@@ -1057,7 +2236,7 @@ $script:EngineInstallWork = {
         Save-Checked $Package.BaseUrl $zip $Package.BaseSha
         Expand-Checked $zip $part '^(shader-replace|scripts|licenses)/'; Expand-Checked $zip $own '^shader-replace/' $true # what our package brought is newer
         [IO.File]::Delete($zip)
-        foreach ($f in 'vodka.exe','LICENSE','ATTRIBUTION.md','CHANGELOG.md','SOURCE.md') { [IO.File]::Copy((Join-Path $own $f),(Join-Path $part $f)) }
+        foreach ($f in 'NebulaEngine.exe','LICENSE','ATTRIBUTION.md','CHANGELOG.md','SOURCE.md','BUILD.txt') { [IO.File]::Copy((Join-Path $own $f),(Join-Path $part $f)) }
         [IO.File]::WriteAllText((Join-Path $own 'engine.json'),$Package.Card,(New-Object Text.UTF8Encoding $false))
         # NVIDIA, AMD, Intel, Microsoft and SDL files come from their publishers, through the engine's own script.
         $script = [scriptblock]::Create([IO.File]::ReadAllText((Join-Path $part 'scripts\get-runtimes.ps1'))); $missed = @(); $at = 2
@@ -1069,7 +2248,7 @@ $script:EngineInstallWork = {
         $target = Join-Path $Root $Package.Folder
         if ([IO.Directory]::Exists($target)) { $target += '-' + (Get-Date -Format 'yyyyMMdd-HHmmss') }
         [IO.Directory]::Move($part,$target)
-        $State.Missed = $missed; $State.Exe = Join-Path $target 'vodka.exe'
+        $State.Missed = $missed; $State.Exe = Join-Path $target 'NebulaEngine.exe'
     } catch {
         $State.Error = $_.Exception.GetBaseException().Message
         try { if ([IO.Directory]::Exists($part)) { [IO.Directory]::Delete($part,$true) } } catch { }
@@ -1096,7 +2275,7 @@ function Get-PreviousEngine {
         try {
             $about = [IO.File]::ReadAllText((Join-Path $dir.FullName 'engine.json')) | ConvertFrom-Json -ErrorAction Stop; $v = [version]$about.version
             if ($v -ge [version]$active.Version -or $about.version -eq $script:WithdrawnEngine) { continue }
-            if ((Get-FileHash -LiteralPath (Join-Path $dir.FullName 'vodka.exe') -Algorithm SHA256 -ErrorAction Stop).Hash -ine [string]$about.sha256) { continue }
+            if ((Get-FileHash -LiteralPath (Get-EngineFile $dir.FullName) -Algorithm SHA256 -ErrorAction Stop).Hash -ine [string]$about.sha256) { continue }
             [pscustomobject]@{ Version=[string]$about.version; Order=$v; Folder=$dir.FullName; Own=$active.Folder }
         } catch { Write-NebulaLog ('Version précédente illisible : ' + $dir.Name) }
     }
@@ -1105,26 +2284,28 @@ function Get-PreviousEngine {
 function Restore-PreviousEngine {
     if (@(Get-GameProcess).Count -gt 0) { Message 'Ferme le jeu avant de changer de moteur.' 'Moteur' 'Warning'; return $false }
     $old = Get-PreviousEngine; if ($null -eq $old) { Message 'Ce moteur est introuvable ou son fichier a changé.' 'Moteur' 'Error'; return $false }
-    $new = Join-Path $old.Own ('retour-' + [guid]::NewGuid().ToString('N').Substring(0,8)); $targets = @((Join-Path $old.Own 'vodka.exe'),$script:CorePath)
+    $new = Join-Path $old.Own ('retour-' + [guid]::NewGuid().ToString('N').Substring(0,8)); $ownExe = Get-EngineFile $old.Own; $exeName = Split-Path -Leaf $ownExe; $targets = @($ownExe,$script:CorePath)
     $shaders = Join-Path $old.Own 'shader-replace'; $oldShaders = Join-Path $old.Folder 'shader-replace'; $names = @()
     if (Test-Path -LiteralPath $oldShaders -PathType Container) { $names = @(Get-ChildItem -LiteralPath $oldShaders -File | ForEach-Object Name) }
     try {
         # What is in place now comes back if anything goes wrong.
         [void][IO.Directory]::CreateDirectory((Join-Path $new 'shader-replace'))
-        foreach ($f in 'vodka.exe','engine.json') { [IO.File]::Copy((Join-Path $old.Own $f),(Join-Path $new $f),$true) }
+        foreach ($f in $exeName,'engine.json') { [IO.File]::Copy((Join-Path $old.Own $f),(Join-Path $new $f),$true) }
         foreach ($f in $names) { if ([IO.File]::Exists((Join-Path $shaders $f))) { [IO.File]::Copy((Join-Path $shaders $f),(Join-Path $new ('shader-replace\' + $f)),$true) } }
         try {
             foreach ($f in $names) { [IO.File]::Copy((Join-Path $oldShaders $f),(Join-Path $shaders $f),$true) }
-            foreach ($exe in $targets) { [IO.File]::Copy((Join-Path $old.Folder 'vodka.exe'),($exe + '.next'),$true); [IO.File]::Replace(($exe + '.next'),$exe,[NullString]::Value) }
+            foreach ($exe in $targets) { [IO.File]::Copy((Get-EngineFile $old.Folder),($exe + '.next'),$true); [IO.File]::Replace(($exe + '.next'),$exe,[NullString]::Value) }
             [IO.File]::Copy((Join-Path $old.Folder 'engine.json'),(Join-Path $old.Own 'engine.json'),$true)
         } catch {
-            foreach ($exe in $targets) { try { [IO.File]::Copy((Join-Path $new 'vodka.exe'),$exe,$true) } catch { } }
+            foreach ($exe in $targets) { try { [IO.File]::Copy((Join-Path $new $exeName),$exe,$true) } catch { } }
             try { [IO.File]::Copy((Join-Path $new 'engine.json'),(Join-Path $old.Own 'engine.json'),$true) } catch { }
             foreach ($f in $names) { try { [IO.File]::Copy((Join-Path $new ('shader-replace\' + $f)),(Join-Path $shaders $f),$true) } catch { } }
             throw
         }
     } catch { Message ('Le moteur n''a pas été changé : ' + $_.Exception.Message) 'Moteur' 'Error'; return $false }
     finally { try { if ([IO.Directory]::Exists($new)) { [IO.Directory]::Delete($new,$true) } } catch { } }
+    # BUILD.txt names the file it was written for, which is no longer the one in place.
+    foreach ($folder in $old.Own,$script:CoreRoot) { try { [IO.File]::Delete((Join-Path $folder 'BUILD.txt')) } catch { } }
     Write-NebulaLog ('Retour au moteur ' + $old.Version)
     $script:EngineUpdateLater = $true; $script:RuntimeStatusCache = @{}; $script:EngineUpdateCache = $null; $script:EngineTextCache = $null
     if (Use-EngineFile $script:CorePath) { Message ('Nebula Engine Beta ' + $old.Version + ' est de retour. Tes mods, tes réglages et tes shaders sont gardés.') 'Moteur' 'Information' }
@@ -1173,14 +2354,14 @@ function Update-EngineInstall {
 function Show-EngineProgress {
     if ($null -eq $script:EngineJob -or $null -eq $script:EngineLine) { return }
     $p = [int]$script:EngineJob.State.Percent
-    $script:EngineLine.Text = [string]$script:EngineJob.State.Step + $(if ($p -ge 0) { ' (' + $p + ' %)' } else { '...' })
+    $script:EngineLine.Text = (Get-UiTranslation $([string]$script:EngineJob.State.Step + $(if ($p -ge 0) { ' (' + $p + ' %)' } else { '...' })))
     $script:EngineBar.IsIndeterminate = ($p -lt 0); if ($p -ge 0) { $script:EngineBar.Value = $p }
 }
 
 # « Jouer » or Zenix without an engine: one question, then the same installation.
 function Request-EngineInstall([string]$Why) {
     if ($null -ne $script:EngineJob) { Message 'Le moteur est en cours d''installation. Attends la fin, puis réessaie.' 'Moteur' 'Information'; return }
-    $answer = [System.Windows.MessageBox]::Show($script:Window,($Why + [Environment]::NewLine + 'Installer Nebula Engine Beta maintenant ?'),'Il manque le moteur',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
+    $answer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(($Why + [Environment]::NewLine + 'Installer Nebula Engine Beta maintenant ?'))),(Get-UiTranslation $('Il manque le moteur')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
     if ($answer -eq [System.Windows.MessageBoxResult]::Yes) { Start-EngineInstall }
 }
 
@@ -1233,11 +2414,11 @@ function Ensure-XeMfgRuntime {
     if ($ready) { $script:XeMfgStatus = 'XeMFG prêt — runtimes Intel vérifiés.'; return }
 
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = 'Nebula — préparation XeMFG'
+    $form.Text = (Get-UiTranslation $('Nebula — préparation XeMFG'))
     $form.Width = 560; $form.Height = 165; $form.StartPosition = 'CenterScreen'; $form.FormBorderStyle = 'FixedDialog'; $form.ControlBox = $false; $form.TopMost = $true
     $label = New-Object System.Windows.Forms.Label
     $label.Left = 22; $label.Top = 20; $label.Width = 500; $label.Height = 48
-    $label.Text = 'Récupération des runtimes XeSS officiels manquants pour XeMFG. Vérification SHA-256 avant installation.'
+    $label.Text = (Get-UiTranslation $('Récupération des runtimes XeSS officiels manquants pour XeMFG. Vérification SHA-256 avant installation.'))
     $bar = New-Object System.Windows.Forms.ProgressBar
     $bar.Left = 22; $bar.Top = 82; $bar.Width = 500; $bar.Height = 20; $bar.Style = 'Marquee'; $bar.MarqueeAnimationSpeed = 24
     [void]$form.Controls.Add($label); [void]$form.Controls.Add($bar)
@@ -1308,15 +2489,15 @@ function Ensure-XeMfgRuntime {
     $worker.Dispose(); $form.Dispose()
 }
 
-# Engines kept side by side: <engine folder>\engines\<id>\ holds engine.json {name, version, note}, vodka.exe and the
-# shader-replace files that go with it. The one in use is always <engine folder>\vodka.exe, told by its SHA-256, so
+# Engines kept side by side: <engine folder>\engines\<id>\ holds engine.json {name, version, note}, the engine's file and the
+# shader-replace files that go with it. The one in use is always the file in <engine folder>, told by its SHA-256, so
 # paths, mods, caches and the user's settings stay the same whichever engine runs.
 function Get-EngineChoices {
     $root = Join-Path $script:CoreRoot 'engines'
     if (-not (Test-Path -LiteralPath $root -PathType Container)) { return @() }
     $live = $null; try { $live = (Get-FileHash -LiteralPath $script:CorePath -Algorithm SHA256 -ErrorAction Stop).Hash } catch { }
     $found = foreach ($dir in Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue) {
-        $exe = Join-Path $dir.FullName 'vodka.exe'; $card = Join-Path $dir.FullName 'engine.json'
+        $exe = Get-EngineFile $dir.FullName; $card = Join-Path $dir.FullName 'engine.json'
         if (-not (Test-Path -LiteralPath $exe -PathType Leaf) -or -not (Test-Path -LiteralPath $card -PathType Leaf)) { continue }
         try {
             $about = Get-Content -LiteralPath $card -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
@@ -1338,7 +2519,7 @@ function Set-ActiveEngine([string]$Id) {
     if (@($choices | Where-Object Active).Count -eq 0) { Message 'Le moteur actuel n''a pas de copie dans le dossier « engines ». Rien n''a été changé.' 'Moteur' 'Error'; return $false }
     $next = $script:CorePath + '.next'
     try {
-        Copy-Item -LiteralPath (Join-Path $pick.Folder 'vodka.exe') -Destination $next -Force -ErrorAction Stop
+        Copy-Item -LiteralPath (Get-EngineFile $pick.Folder) -Destination $next -Force -ErrorAction Stop
         if ((Get-FileHash -LiteralPath $next -Algorithm SHA256 -ErrorAction Stop).Hash -ne $pick.Hash) { throw 'copie incomplète' }
         $shaders = Join-Path $pick.Folder 'shader-replace'; $target = Join-Path $script:CoreRoot 'shader-replace'
         # An engine with private folders reads its shaders where they are: they never mix with another engine's.
@@ -1415,7 +2596,7 @@ function Get-ShaderHeapState {
 }
 
 # Runs the engine's own « nvprofile » command as administrator (Windows asks). It writes one setting of the NVIDIA
-# profile of vodka.exe and starts no game. LARP_CACHE_DIR keeps the driver's own shader cache where it is.
+# profile of the engine's file and starts no game. LARP_CACHE_DIR keeps the driver's own shader cache where it is.
 function Repair-ShaderHeap {
     if ((Get-GameProcess).Count -gt 0) { Message 'Ferme le jeu avant cette réparation.' 'Réglage NVIDIA' 'Warning'; return $false }
     if (@(Get-EngineChoices | Where-Object Active).Count -ne 1) { Message 'Le moteur en place n''est pas reconnu : réparation annulée.' 'Réglage NVIDIA' 'Error'; return $false }
@@ -1427,7 +2608,7 @@ function Repair-ShaderHeap {
         if ($run.ExitCode -ne 0) { throw ('code ' + $run.ExitCode) }
         $note = Join-Path (Split-Path -Parent $script:LogPath) 'nvidia-shader-heap.json'
         [IO.File]::WriteAllText($note,([pscustomobject]@{ when=(Get-Date).ToString('o'); driver=[string]$script:HardwareProfile.DriverVersion } | ConvertTo-Json),$script:Utf8NoBom)
-        Write-NebulaLog 'Réglage NVIDIA de la mémoire des shaders remis pour vodka.exe.'
+        Write-NebulaLog ('Réglage NVIDIA de la mémoire des shaders remis pour ' + (Split-Path -Leaf $script:CorePath) + '.')
         return $true
     } catch {
         Write-NebulaLog ('Réglage NVIDIA non remis : ' + $_.Exception.Message)
@@ -1695,7 +2876,7 @@ function Install-VodkaRuntime([string]$Id,[string]$ReturnPage='graphics',[switch
     $pkg = $script:VodkaRuntimePackages[$Id]
     if ($null -eq $pkg) { return }
     if ($null -ne $script:RuntimeJob) { Message 'Un téléchargement est déjà en cours.' 'Runtimes' 'Information'; return }
-    $answer = if ($NoPrompt) { [System.Windows.MessageBoxResult]::Yes } else { [System.Windows.MessageBox]::Show($script:Window,("Télécharger " + $pkg.Title + " (~" + $pkg.SizeMb + " Mo) depuis la source utilisée par Nebula Engine ?" + [Environment]::NewLine + "Nebula vérifie l'empreinte SHA-256 fixée par Nebula Engine et n'écrit que dans " + $pkg.Folder + "\ ; aucun fichier existant n'est remplacé."),'Runtimes Nebula Engine',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question) }
+    $answer = if ($NoPrompt) { [System.Windows.MessageBoxResult]::Yes } else { [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(("Télécharger " + $pkg.Title + " (~" + $pkg.SizeMb + " Mo) depuis la source utilisée par Nebula Engine ?" + [Environment]::NewLine + "Nebula vérifie l'empreinte SHA-256 fixée par Nebula Engine et n'écrit que dans " + $pkg.Folder + "\ ; aucun fichier existant n'est remplacé."))),(Get-UiTranslation $('Runtimes Nebula Engine')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question) }
     if ($answer -ne [System.Windows.MessageBoxResult]::Yes) { return }
     $worker = {
         param($Url,$ArchiveSha,$File,$Sha,$TargetDir)
@@ -1825,7 +3006,7 @@ function Install-MissingRuntimes {
     if ($missing.Count -eq 0) { Message 'Tous les runtimes utiles à ta carte sont déjà là.' 'Runtimes' 'Information'; return }
     $scriptPath = Join-Path $script:CoreRoot 'scripts\get-runtimes.ps1'
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) { Message 'scripts\get-runtimes.ps1 manque dans le dossier Nebula Engine. Rien n''a été installé.' 'Runtimes' 'Warning'; return }
-    $answer = [System.Windows.MessageBox]::Show($script:Window,('Installer depuis leurs éditeurs (NVIDIA, AMD, Intel, Microsoft, SDL) : ' + ($missing -join ', ') + ' ?' + [Environment]::NewLine + 'Nebula utilise le script officiel de Nebula Engine, qui vérifie chaque fichier (SHA-256 et signature). Seuls les runtimes absents sont installés.'),'Runtimes Nebula Engine',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
+    $answer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(('Installer depuis leurs éditeurs (NVIDIA, AMD, Intel, Microsoft, SDL) : ' + ($missing -join ', ') + ' ?' + [Environment]::NewLine + 'Nebula utilise le script officiel de Nebula Engine, qui vérifie chaque fichier (SHA-256 et signature). Seuls les runtimes absents sont installés.'))),(Get-UiTranslation $('Runtimes Nebula Engine')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
     if ($answer -ne [System.Windows.MessageBoxResult]::Yes) { return }
     $ps = [PowerShell]::Create()
     [void]$ps.AddScript({
@@ -1846,20 +3027,20 @@ function Start-Dlss5Graphics {
     $hw = $script:HardwareProfile
     if (-not $hw.IsNvidiaRtx) { Message 'DLSS 5 demande une carte NVIDIA RTX. Sur ta carte, le profil Qualité donne la meilleure image possible.' 'Graphismes DLSS 5' 'Information'; return }
     if (-not (Test-Dlss5Viable)) {
-        $answer = [System.Windows.MessageBox]::Show($script:Window,('DLSS 5 Neural Rendering est trop lourd pour ' + $hw.GpuName + ' (' + $hw.VramGb + ' Go) : mesuré sur une RTX 4060, 6 à 9 vraies images par seconde en 1440p, puis Nebula Engine le coupe faute de mémoire vidéo. Les routes et les passants se chargent alors en retard.' + [Environment]::NewLine + [Environment]::NewLine + 'Nebula applique à la place le profil le plus beau qui reste fluide sur ta carte : DLSS Qualité, textures nettes, distance de vue et foule complètes, reflets hauts, DLSS 5 coupé' + ', Frame Generation 2× si ta carte la gère. Tes réglages actuels sont sauvegardés.' + [Environment]::NewLine + [Environment]::NewLine + 'Appliquer ?'),'Graphismes DLSS 5',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Information)
+        $answer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(('DLSS 5 Neural Rendering est trop lourd pour ' + $hw.GpuName + ' (' + $hw.VramGb + ' Go) : mesuré sur une RTX 4060, 6 à 9 vraies images par seconde en 1440p, puis Nebula Engine le coupe faute de mémoire vidéo. Les routes et les passants se chargent alors en retard.' + [Environment]::NewLine + [Environment]::NewLine + 'Nebula applique à la place le profil le plus beau qui reste fluide sur ta carte : DLSS Qualité, textures nettes, distance de vue et foule complètes, reflets hauts, DLSS 5 coupé' + ', Frame Generation 2× si ta carte la gère. Tes réglages actuels sont sauvegardés.' + [Environment]::NewLine + [Environment]::NewLine + 'Appliquer ?'))),(Get-UiTranslation $('Graphismes DLSS 5')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Information)
         if ($answer -eq [System.Windows.MessageBoxResult]::Yes) { Apply-Dlss5Profile }
         return
     }
     $nr = Get-NeuralRenderingState
     $last = $null; try { $last = Get-LastSessionReport } catch { }
     if ($null -ne $last -and $last.NrDropped) {
-        $go = [System.Windows.MessageBox]::Show($script:Window,('Attention : à ta dernière partie, Nebula Engine a coupé DLSS 5 au bout de quelques minutes, « mémoire vidéo insuffisante ». Sur ' + $hw.VramGb + ' Go, le modèle de DLSS 5 tient mal à côté du jeu.' + [Environment]::NewLine + [Environment]::NewLine + 'Nebula peut réessayer en libérant plus de mémoire (textures 2 niveaux en moins, réserve VRAM à 0, ray tracing coupé), sans garantie. Réessayer ?'),'Graphismes DLSS 5',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Warning)
+        $go = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(('Attention : à ta dernière partie, Nebula Engine a coupé DLSS 5 au bout de quelques minutes, « mémoire vidéo insuffisante ». Sur ' + $hw.VramGb + ' Go, le modèle de DLSS 5 tient mal à côté du jeu.' + [Environment]::NewLine + [Environment]::NewLine + 'Nebula peut réessayer en libérant plus de mémoire (textures 2 niveaux en moins, réserve VRAM à 0, ray tracing coupé), sans garantie. Réessayer ?'))),(Get-UiTranslation $('Graphismes DLSS 5')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Warning)
         if ($go -ne [System.Windows.MessageBoxResult]::Yes) { return }
     }
     $scale = if ([int]$hw.VramGb -eq 0 -or [int]$hw.VramGb -le 8) { '25 %' } elseif ([int]$hw.VramGb -le 12) { '50 %' } else { '75 %' }
     $plan = 'DLSS 5 Neural Rendering activé (intensité ' + $scale + ' pour ' + $hw.VramGb + ' Go), DLSS, Frame Generation 2× si ta carte la gère, Reflex, image sans flou' + $(if ([int]$hw.VramGb -le 8) { ', ray tracing gardé (le couper casse l''éclairage des intérieurs)' } else { '' }) + '. Tes réglages actuels sont sauvegardés : un bouton les remet.'
     if ($nr.Ready) {
-        $answer = [System.Windows.MessageBox]::Show($script:Window,('Appliquer les graphismes DLSS 5 ?' + [Environment]::NewLine + $plan + [Environment]::NewLine + [Environment]::NewLine + 'DLSS 5 est expérimental : il embellit l''image mais coûte des FPS et peut montrer des défauts (visages, reflets).'),'Graphismes DLSS 5',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
+        $answer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(('Appliquer les graphismes DLSS 5 ?' + [Environment]::NewLine + $plan + [Environment]::NewLine + [Environment]::NewLine + 'DLSS 5 est expérimental : il embellit l''image mais coûte des FPS et peut montrer des défauts (visages, reflets).'))),(Get-UiTranslation $('Graphismes DLSS 5')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
         if ($answer -eq [System.Windows.MessageBoxResult]::Yes) { Apply-Dlss5Profile }
         return
     }
@@ -1867,7 +3048,7 @@ function Start-Dlss5Graphics {
     $file = Join-Path (Join-Path $script:CoreRoot $script:VodkaRuntimePackages[$id].Folder) 'nvngx_dlssnr.dll'
     if (Test-Path -LiteralPath $file) { Message $nr.Hint 'Graphismes DLSS 5' 'Warning'; return }
     if ($nr.Hint -notmatch 'Il manque|il manque') { Message $nr.Hint 'Graphismes DLSS 5' 'Warning'; return }
-    $answer = [System.Windows.MessageBox]::Show($script:Window,('Nebula va tout faire seul :' + [Environment]::NewLine + '1. télécharger DLSS 5 Neural Rendering (~711 Mo, même source et même empreinte SHA-256 que Nebula Engine), en arrière-plan;' + [Environment]::NewLine + '2. puis appliquer : ' + $plan + [Environment]::NewLine + [Environment]::NewLine + 'DLSS 5 est expérimental : il embellit l''image mais coûte des FPS. Continuer ?'),'Graphismes DLSS 5',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
+    $answer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(('Nebula va tout faire seul :' + [Environment]::NewLine + '1. télécharger DLSS 5 Neural Rendering (~711 Mo, même source et même empreinte SHA-256 que Nebula Engine), en arrière-plan;' + [Environment]::NewLine + '2. puis appliquer : ' + $plan + [Environment]::NewLine + [Environment]::NewLine + 'DLSS 5 est expérimental : il embellit l''image mais coûte des FPS. Continuer ?'))),(Get-UiTranslation $('Graphismes DLSS 5')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
     if ($answer -ne [System.Windows.MessageBoxResult]::Yes) { return }
     Install-VodkaRuntime $id 'home' -NoPrompt -Then { Apply-Dlss5Profile }
 }
@@ -1915,7 +3096,7 @@ function Restore-BeforeDlss5 {
     $json = Get-LastDlss5Backup
     if ($null -eq $json) { Message 'Aucune sauvegarde d''avant DLSS 5.' 'Graphismes DLSS 5' 'Information'; return }
     $ini = [IO.Path]::ChangeExtension($json.FullName,'.ini')
-    $answer = [System.Windows.MessageBox]::Show($script:Window,('Remettre tes réglages du ' + $json.LastWriteTime.ToString('dd/MM HH:mm') + ' (avant DLSS 5) ? Les réglages actuels sont sauvegardés eux aussi.'),'Graphismes DLSS 5',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
+    $answer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(('Remettre tes réglages du ' + $json.LastWriteTime.ToString('dd/MM HH:mm') + ' (avant DLSS 5) ? Les réglages actuels sont sauvegardés eux aussi.'))),(Get-UiTranslation $('Graphismes DLSS 5')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Question)
     if ($answer -ne [System.Windows.MessageBoxResult]::Yes) { return }
     try {
         $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -2107,7 +3288,7 @@ function Show-CareCard {
         $t=Txt ($script:CareFixes[$id].Title + $(if ($item.state -eq 'kept') { ' : gardée, active à chaque partie.' } else { ' : à l''essai à la prochaine partie.' })) 13 '#C4B0FF' 'SemiBold'; $t.VerticalAlignment='Center'; $t.TextWrapping='Wrap'; [void]$line.Children.Add($t)
         [void]$s.Children.Add($line)
     }
-    $auto=New-Object System.Windows.Controls.CheckBox; $auto.Content='Corriger tout seul, sans me demander'; $auto.IsChecked=[bool]$note.auto; $auto.Margin=[System.Windows.Thickness]::new(0,14,0,0); $auto.FontSize=13
+    $auto=New-Object System.Windows.Controls.CheckBox; $auto.Content=(Get-UiTranslation $('Corriger tout seul, sans me demander')); $auto.IsChecked=[bool]$note.auto; $auto.Margin=[System.Windows.Thickness]::new(0,14,0,0); $auto.FontSize=13
     $auto.Foreground=[System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.Color]::FromRgb(216,224,233))
     $auto.Add_Click({ param($sender,$e) $n=Read-CareNote; $n.auto=[bool]$sender.IsChecked; if ($n.auto -and $null -ne $n.offer) { Add-CareItem $n.offer 'trial' } else { Save-CareNote }; Show-CareCard })
     [void]$s.Children.Add($auto)
@@ -2410,7 +3591,7 @@ function Get-CommitIssue {
         $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
         $free = [int]($os.FreeVirtualMemory / 1024); $limit = [int]($os.TotalVirtualMemorySize / 1024)
         if ($free -ge $script:GameCommitMb) { return '' }
-        $programs = @(Get-Process | Where-Object { $_.ProcessName -notin @('vodka','svchost','System','Memory Compression') } | Group-Object ProcessName | ForEach-Object { [pscustomobject]@{ Name=$_.Name; Mb=[int](($_.Group | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB) } })
+        $programs = @(Get-Process | Where-Object { $_.ProcessName -notin @('vodka','NebulaEngine','Nebula Engine','svchost','System','Memory Compression') } | Group-Object ProcessName | ForEach-Object { [pscustomobject]@{ Name=$_.Name; Mb=[int](($_.Group | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB) } })
         return (Get-CommitText $free $limit $programs)
     } catch { return '' }
 }
@@ -2477,7 +3658,7 @@ function Get-LaunchResolution($Launch) {
     return $res
 }
 
-# Starts vodka.exe with no console window and copies its two streams into the log files, as the old redirect did.
+# Starts the engine with no console window and copies its two streams into the log files, as the old redirect did.
 function Start-HiddenCore([string]$FilePath,[string]$Arguments,[string]$WorkingDirectory,[string]$OutLog,[string]$ErrLog) {
     if (-not ('NebulaHiddenProcess' -as [type])) {
         Add-Type -TypeDefinition @"
@@ -2539,7 +3720,7 @@ public static class NebulaClickThrough {
     $text.Text = '--'; $text.Margin = [System.Windows.Thickness]::new(1,1,0,-1); $text.FontFamily = [System.Windows.Media.FontFamily]::new('Bahnschrift, Segoe UI'); $text.FontSize = 30; $text.FontWeight = 'Bold'
     $text.Foreground = [System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.Color]::FromRgb(248,245,255)); [void]$stack.Children.Add($text)
     $detail = New-Object System.Windows.Controls.TextBlock
-    $detail.Text = 'FPS AFFICHÉS  ·  RENDU —'; $detail.FontFamily = [System.Windows.Media.FontFamily]::new('Segoe UI'); $detail.FontSize = 9; $detail.FontWeight = 'SemiBold'
+    $detail.Text = (Get-UiTranslation $('FPS AFFICHÉS  ·  RENDU —')); $detail.FontFamily = [System.Windows.Media.FontFamily]::new('Segoe UI'); $detail.FontSize = 9; $detail.FontWeight = 'SemiBold'
     $detail.Foreground = [System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.Color]::FromRgb(150,135,187)); [void]$stack.Children.Add($detail)
     $border.Child = $stack; $w.Content = $border
     $area = [System.Windows.SystemParameters]::WorkArea
@@ -2575,7 +3756,7 @@ public static class NebulaClickThrough {
             $each = if (((Get-Date) - $s.EachAt).TotalSeconds -le 25) { $s.Each } else { 1 }
             $shown = [int][Math]::Round($s.Real * $each)
             $s.Text.Text = [string]$shown
-            $s.Detail.Text = ('FPS AFFICHÉS  ·  RENDU {0:N0}' -f $s.Real)
+            $s.Detail.Text = (Get-UiTranslation $(('FPS AFFICHÉS  ·  RENDU {0:N0}' -f $s.Real)))
             $s.Text.Foreground = [System.Windows.Media.SolidColorBrush]::new($(if ($shown -ge 60) { [System.Windows.Media.Color]::FromRgb(82,230,208) } elseif ($shown -ge 30) { [System.Windows.Media.Color]::FromRgb(255,195,110) } else { [System.Windows.Media.Color]::FromRgb(255,110,145) }))
         } catch { }
     })
@@ -2592,8 +3773,8 @@ function Update-LauncherState {
     $running = @(Get-GameProcess | Where-Object { $_.ProcessName -ne 'vodka-launcher' }).Count -gt 0
     try { Set-NebulaCardUse $running } catch { }
     $state = if ($running) { 'jeu en cours' } elseif (-not (Test-EnginePresent)) { 'à installer avant de jouer' } else { 'prêt à jouer' }
-    $w.FindName('HeaderState').Text = '' + $script:EngineName + ' ' + $script:VodkaVersion + '  ·  ' + $state
-    $w.FindName('SideState').Text = $(if ($running) { 'Jeu en cours' } else { 'Jeu fermé' })
+    $w.FindName('HeaderState').Text = '' + $script:EngineName + ' ' + $script:VodkaVersion + '  ·  ' + (Get-UiTranslation $state)
+    $w.FindName('SideState').Text = (Get-UiTranslation $($(if ($running) { 'Jeu en cours' } else { 'Jeu fermé' })))
 }
 
 function Initialize-LauncherState {
@@ -2725,14 +3906,14 @@ function Start-HwMonitor($Label) {
         } catch {
             $m.Errors++
             Write-NebulaLog ('Moniteur : ' + $_.Exception.Message)
-            if ($m.Errors -ge 3) { $m.Label.Text = 'Moniteur arrêté après 3 erreurs (détails dans nebula.log).'; Stop-HwMonitor }
+            if ($m.Errors -ge 3) { $m.Label.Text = (Get-UiTranslation $('Moniteur arrêté après 3 erreurs (détails dans nebula.log).')); Stop-HwMonitor }
         }
     })
     $timer.Start()
 }
 
 function Get-GameProcess {
-    @(Get-Process -Name 'vodka','tequila','larp','larp-znver5','game_scarlett_master','gta6' -ErrorAction SilentlyContinue)
+    @(Get-Process -Name 'NebulaEngine','Nebula Engine','vodka','tequila','larp','larp-znver5','game_scarlett_master','gta6' -ErrorAction SilentlyContinue)
 }
 
 $script:UiThemePath = Join-Path $script:AppDataPath 'ui-theme.txt'
@@ -3053,7 +4234,7 @@ function Brush([string]$Color) {
 
 # Titles written in capitals in the page code are shown in normal case; acronyms and product names keep their form.
 $script:UiWords = @{ 'NEBULA'='Nebula'; 'ZENIX'='Zenix'; 'WINDOWS'='Windows'; 'DISCORD'='Discord'; 'TEQUILA'='Tequila'; 'ENGINE'='Engine'; 'XESS'='XeSS'; 'REFLEX'='Reflex'; 'STREAMLINE'='Streamline'; 'MENYOO'='Menyoo'; 'VICEHOOK'='ViceHook'; 'UNLOCKER'='Unlocker'; 'EMBER'='Ember'; 'VIOLET'='Violet'; 'GO'='Go'; 'MO'='Mo'; 'VICE'='Vice'; 'CITY'='City'; 'JASON'='Jason'; 'LUCIA'='Lucia' }
-foreach ($word in 'GTA','VI','GPU','CPU','RAM','VRAM','FPS','DLSS','DLAA','FSR','RTX','GTX','AMD','NVIDIA','HUD','MFG','ASI','RT','FG','NR','SHA','HDR','TAA','DLL','INI','LOD','LMB','RR','EXE','PC','JSON','URL','ZIP','UI','SSD','ID','VSYNC','SER','RDNA','SDK','CAS','RCAS','PNG','SDR','OK') { $script:UiWords[$word] = $word }
+foreach ($word in 'GB','MB','GTA','VI','GPU','CPU','RAM','VRAM','FPS','DLSS','DLAA','FSR','RTX','GTX','AMD','NVIDIA','HUD','MFG','ASI','RT','FG','NR','SHA','HDR','TAA','DLL','INI','LOD','LMB','RR','EXE','PC','JSON','URL','ZIP','UI','SSD','ID','VSYNC','SER','RDNA','SDK','CAS','RCAS','PNG','SDR','OK') { $script:UiWords[$word] = $word }
 $script:UiCaseCache = @{}
 function ConvertTo-UiCase([string]$Text) {
     if ([string]::IsNullOrWhiteSpace($Text)) { return $Text }
@@ -3370,7 +4551,7 @@ function ComboRow([string]$Key,[string]$Label,[string]$Hint,[array]$Options) {
     if (-not $listed -and $value -ne 'default') {
         $isVodkaKey = $script:VodkaPictureKeys.Contains($Key) -or $script:VodkaUntestedKeys.Contains($Key)
         if (-not $isVodkaKey -or (Test-VodkaValue $Key $value)) {
-            $item = New-Object System.Windows.Controls.ComboBoxItem; $item.Content = ($value + '  (valeur actuelle)'); $item.Tag = $value; $item = Style-ComboItem $item; [void]$combo.Items.Add($item)
+            $item = New-Object System.Windows.Controls.ComboBoxItem; $item.Content = (Get-UiTranslation $(($value + '  (valeur actuelle)'))); $item.Tag = $value; $item = Style-ComboItem $item; [void]$combo.Items.Add($item)
         }
     }
     Select-Combo $combo $value
@@ -3518,7 +4699,7 @@ function Apply-SharpImage {
     if ($script:Controls.ContainsKey('mipBias')) { Select-Combo $script:Controls.mipBias 'auto' }
     if ($script:Controls.ContainsKey('upscaler_mode') -and (Get-ComboValue $script:Controls.upscaler_mode) -in @('performance','ultra performance') -and [int]$script:HardwareProfile.VramGb -ge 8) { Select-Combo $script:Controls.upscaler_mode 'balanced' }
     Update-VramGuard
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'Image nette sélectionnée : flou de mouvement, profondeur de champ, mirage de chaleur, vignettes et bords sombres désactivés; netteté RCAS 0.3; textures au LOD NVIDIA (mip bias auto). Si des blocs carrés apparaissent sur les bords, réactive « Bords sombres » (option partielle dans Nebula Engine). Rien n''est écrit avant « Appliquer ».' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('Image nette sélectionnée : flou de mouvement, profondeur de champ, mirage de chaleur, vignettes et bords sombres désactivés; netteté RCAS 0.3; textures au LOD NVIDIA (mip bias auto). Si des blocs carrés apparaissent sur les bords, réactive « Bords sombres » (option partielle dans Nebula Engine). Rien n''est écrit avant « Appliquer ».')) }
 }
 
 # A transparent estimate, not a measurement: it lists what weighs on video memory and frame time on this
@@ -3609,7 +4790,7 @@ function Apply-Dlss5TrialProfile {
     foreach ($key in @('motion_blur','depth_of_field','heat_haze')) { & $set $key 'off' }
     $script:VramTrimUndo = @()
     Update-VramGuard
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'Essai DLSS 5 sélectionné : le vrai DLSS 5 de Nebula Engine avec son modèle à 25 %, ray tracing gardé (le couper casse l''éclairage des intérieurs) (au lieu de 100 % dans tes parties précédentes : moins de travail pour la carte, un peu moins de détails fins), DLSS Équilibré, Frame Generation et MFG-Unlocker coupés (avec eux, Nebula Engine met DLSS 5 en pause), textures 1 niveau en moins, Reflex. Ce n''est pas garanti : après la partie, l''accueil montre si DLSS 5 a tenu et tes vraies FPS. Rien n''est écrit avant « Appliquer ».' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('Essai DLSS 5 sélectionné : le vrai DLSS 5 de Nebula Engine avec son modèle à 25 %, ray tracing gardé (le couper casse l''éclairage des intérieurs) (au lieu de 100 % dans tes parties précédentes : moins de travail pour la carte, un peu moins de détails fins), DLSS Équilibré, Frame Generation et MFG-Unlocker coupés (avec eux, Nebula Engine met DLSS 5 en pause), textures 1 niveau en moins, Reflex. Ce n''est pas garanti : après la partie, l''accueil montre si DLSS 5 a tenu et tes vraies FPS. Rien n''est écrit avant « Appliquer ».')) }
 }
 
 function Apply-SharpFluidProfile {
@@ -3633,7 +4814,7 @@ function Apply-SharpFluidProfile {
     foreach ($key in @('motion_blur','depth_of_field','heat_haze')) { & $set $key 'off' }
     $script:VramTrimUndo = @()
     Update-VramGuard
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'Net + fluide sélectionné : ray tracing gardé en Matériel (le couper casse l''éclairage des intérieurs, d''après Nebula Engine), textures 1 niveau en moins au lieu de 2 (plus nettes), DLSS Quality gardé, netteté 0.3 au lieu de 1 (pas de halos ni de scintillement), Frame Generation 2× au lieu de 3× à 6× (moins de latence, MFG-Unlocker remis sur « Comme la Frame Generation »), DLSS 5 coupé, Reflex activé (Boost retenait l''image : 512 saccades sur 797 dans une partie d''une heure ici), foule 100 %, réserve 1 Go, flous coupés. Rien n''est écrit avant « Appliquer ».' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('Net + fluide sélectionné : ray tracing gardé en Matériel (le couper casse l''éclairage des intérieurs, d''après Nebula Engine), textures 1 niveau en moins au lieu de 2 (plus nettes), DLSS Quality gardé, netteté 0.3 au lieu de 1 (pas de halos ni de scintillement), Frame Generation 2× au lieu de 3× à 6× (moins de latence, MFG-Unlocker remis sur « Comme la Frame Generation »), DLSS 5 coupé, Reflex activé (Boost retenait l''image : 512 saccades sur 797 dans une partie d''une heure ici), foule 100 %, réserve 1 Go, flous coupés. Rien n''est écrit avant « Appliquer ».')) }
 }
 
 function Apply-SmallVramGuard {
@@ -3647,7 +4828,7 @@ function Apply-SmallVramGuard {
     if ($script:Controls.ContainsKey('vramReserveMb') -and (Get-ComboValue $script:Controls.vramReserveMb) -eq '0') { Select-Combo $script:Controls.vramReserveMb '1024' }
     if ($script:Controls.ContainsKey('mipBias')) { Select-Combo $script:Controls.mipBias 'auto' }
     Update-VramGuard
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'Garde-fou ' + [int]$hw.VramGb + ' Go sélectionné : textures 1 niveau en moins (≈ −75 % sur les textures proches selon Nebula Engine), sortie pas plus grande que l''écran, Quality au lieu de DLAA, Ray Reconstruction coupée, reflets ultra → élevés, budget VRAM du moteur abaissé de 1 Go (--card-budget), netteté des textures NVIDIA. Ray tracing et image nette gardés. Rien n''est écrit avant « Appliquer ».' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('Garde-fou ' + [int]$hw.VramGb + ' Go sélectionné : textures 1 niveau en moins (≈ −75 % sur les textures proches selon Nebula Engine), sortie pas plus grande que l''écran, Quality au lieu de DLAA, Ray Reconstruction coupée, reflets ultra → élevés, budget VRAM du moteur abaissé de 1 Go (--card-budget), netteté des textures NVIDIA. Ray tracing et image nette gardés. Rien n''est écrit avant « Appliquer ».')) }
 }
 
 function Get-VramFit([hashtable]$Override = @{}) {
@@ -3779,13 +4960,13 @@ function Invoke-VramTrim {
     foreach ($s in $plan.Steps) { $undo += ,@($s.Key,(Get-ComboValue $script:Controls[$s.Key])); Select-Combo $script:Controls[$s.Key] $s.To }
     $script:VramTrimUndo = $undo
     Update-VramGuard
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'Ajusté pour tenir en VRAM : ' + (($plan.Steps | ForEach-Object { $_.Label }) -join ', ') + '. « Annuler l''ajustement » remet les valeurs d''avant. Rien n''est écrit avant « Appliquer ».' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('Ajusté pour tenir en VRAM : ' + (($plan.Steps | ForEach-Object { $_.Label }) -join ', ') + '. « Annuler l''ajustement » remet les valeurs d''avant. Rien n''est écrit avant « Appliquer ».')) }
 }
 function Undo-VramTrim {
     foreach ($u in $script:VramTrimUndo) { if ($script:Controls.ContainsKey($u[0])) { Select-Combo $script:Controls[$u[0]] $u[1] } }
     $script:VramTrimUndo = @()
     Update-VramGuard
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'Ajustement annulé : les valeurs d''avant sont de retour dans Nebula.' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('Ajustement annulé : les valeurs d''avant sont de retour dans Nebula.')) }
 }
 function Update-VramFit {
     if (-not $script:Controls.ContainsKey('vramFitBar')) { return }
@@ -3793,7 +4974,7 @@ function Update-VramFit {
     $color = switch ($f.Verdict) { 'over' { '#F87171' } 'tight' { '#FBBF24' } default { '#4ADE80' } }
     $word = switch ($f.Verdict) { 'over' { 'DÉPASSE' } 'tight' { 'JUSTE' } default { 'TIENT' } }
     $inv = [Globalization.CultureInfo]::GetCultureInfo('fr-FR')
-    $script:Controls.vramFitText.Text = if ($f.Budget -gt 0) { [string]::Format($inv,'{0} • ≈ {1:0.00} Go estimés sur {2:0.00} Go utilisables • source : {3}',$word,$f.Estimate / 100.0,$f.Budget / 100.0,$f.Source) } else { 'Mémoire de la carte inconnue : pas d''estimation' }
+    $script:Controls.vramFitText.Text = (Get-UiTranslation $(if ($f.Budget -gt 0) { [string]::Format($inv,'{0} • ≈ {1:0.00} Go estimés sur {2:0.00} Go utilisables • source : {3}',$word,$f.Estimate / 100.0,$f.Budget / 100.0,$f.Source) } else { 'Mémoire de la carte inconnue : pas d''estimation' }))
     $script:Controls.vramFitText.Foreground = Brush $color
     $bar = $script:Controls.vramFitBar; $bar.Children.Clear(); $bar.ColumnDefinitions.Clear()
     $scale = [Math]::Max($f.Total,$f.Estimate); if ($scale -le 0) { $scale = 1 }
@@ -3802,12 +4983,12 @@ function Update-VramFit {
         $cd = New-Object System.Windows.Controls.ColumnDefinition; $cd.Width = [System.Windows.GridLength]::new([double]$s.Cost,[System.Windows.GridUnitType]::Star); [void]$bar.ColumnDefinitions.Add($cd)
         $cell = New-Object System.Windows.Controls.Border; $cell.CornerRadius = [System.Windows.CornerRadius]::new(2); $cell.Margin = [System.Windows.Thickness]::new(0,0,1,0)
         $shade = switch ($s.Kind) { 'base' { '73' } 'feature' { 'B3' } default { 'FF' } }
-        $cell.Background = Brush ('#' + $shade + $color.Substring(1)); $cell.ToolTip = [string]::Format($inv,'{0} : {1:0.00} Go',$s.Label,$s.Cost / 100.0)
+        $cell.Background = Brush ('#' + $shade + $color.Substring(1)); $cell.ToolTip = Get-UiTranslation ([string]::Format($inv,'{0} : {1:0.00} Go',$s.Label,$s.Cost / 100.0))
         [System.Windows.Controls.Grid]::SetColumn($cell,$col); [void]$bar.Children.Add($cell); $col++
     }
     if ($scale -gt $f.Estimate) {
         $cd = New-Object System.Windows.Controls.ColumnDefinition; $cd.Width = [System.Windows.GridLength]::new([double]($scale - $f.Estimate),[System.Windows.GridUnitType]::Star); [void]$bar.ColumnDefinitions.Add($cd)
-        $free = New-Object System.Windows.Controls.Border; $free.CornerRadius = [System.Windows.CornerRadius]::new(2); $free.Background = Brush '#2A2522'; $free.ToolTip = 'Libre'
+        $free = New-Object System.Windows.Controls.Border; $free.CornerRadius = [System.Windows.CornerRadius]::new(2); $free.Background = Brush '#2A2522'; $free.ToolTip = (Get-UiTranslation $('Libre'))
         [System.Windows.Controls.Grid]::SetColumn($free,$col); [void]$bar.Children.Add($free)
     }
     $mark = $script:Controls.vramFitMark; $mark.ColumnDefinitions.Clear(); $mark.Children.Clear()
@@ -3815,14 +4996,14 @@ function Update-VramFit {
         $m1 = New-Object System.Windows.Controls.ColumnDefinition; $m1.Width = [System.Windows.GridLength]::new([double]$f.Budget,[System.Windows.GridUnitType]::Star)
         $m2 = New-Object System.Windows.Controls.ColumnDefinition; $m2.Width = [System.Windows.GridLength]::new([double][Math]::Max(1,$scale - $f.Budget),[System.Windows.GridUnitType]::Star)
         [void]$mark.ColumnDefinitions.Add($m1); [void]$mark.ColumnDefinitions.Add($m2)
-        $line = New-Object System.Windows.Controls.Border; $line.BorderBrush = Brush '#F5F2EE'; $line.BorderThickness = [System.Windows.Thickness]::new(1,0,0,0); $line.ToolTip = 'Limite utilisable (88 %)'
+        $line = New-Object System.Windows.Controls.Border; $line.BorderBrush = Brush '#F5F2EE'; $line.BorderThickness = [System.Windows.Thickness]::new(1,0,0,0); $line.ToolTip = (Get-UiTranslation $('Limite utilisable (88 %)'))
         [System.Windows.Controls.Grid]::SetColumn($line,1); [void]$mark.Children.Add($line)
     }
-    $script:Controls.vramFitLegend.Text = (($f.Segments | ForEach-Object { [string]::Format($inv,'{0} {1:0.00} Go',$_.Label,$_.Cost / 100.0) }) -join '   •   ')
+    $script:Controls.vramFitLegend.Text = (($f.Segments | ForEach-Object { Get-UiTranslation ([string]::Format($inv,'{0} {1:0.00} Go',$_.Label,$_.Cost / 100.0)) }) -join '   •   ')
     $plan = Get-VramTrimPlan
     $script:Controls.vramFitTrim.IsEnabled = $plan.Steps.Count -gt 0
     $script:Controls.vramFitUndo.IsEnabled = @($script:VramTrimUndo).Count -gt 0
-    $script:Controls.vramFitHint.Text = if ($plan.Steps.Count -gt 0) { 'Ajuster couperait : ' + (($plan.Steps | ForEach-Object { $_.Label }) -join ', ') + [string]::Format($inv,' → ≈ {0:0.00} Go.',$plan.After.Estimate / 100.0) } elseif ($f.Verdict -eq 'tight') { 'Moins de 0,55 Go de marge : ça passe, mais un navigateur ou OBS ouvert peut faire déborder la carte.' } else { 'De la marge : rien à couper.' }
+    $script:Controls.vramFitHint.Text = (Get-UiTranslation $(if ($plan.Steps.Count -gt 0) { 'Ajuster couperait : ' + (($plan.Steps | ForEach-Object { $_.Label }) -join ', ') + [string]::Format($inv,' → ≈ {0:0.00} Go.',$plan.After.Estimate / 100.0) } elseif ($f.Verdict -eq 'tight') { 'Moins de 0,55 Go de marge : ça passe, mais un navigateur ou OBS ouvert peut faire déborder la carte.' } else { 'De la marge : rien à couper.' }))
 }
 
 function Update-VramGuard {
@@ -3830,9 +5011,9 @@ function Update-VramGuard {
     try { Update-VramFit } catch { }
     try {
         $g = Get-VramGuard
-        $script:Controls.vramGuardText.Text = $g.Summary
+        $script:Controls.vramGuardText.Text = (Get-UiTranslation $($g.Summary))
         $script:Controls.vramGuardText.Foreground = Brush $(switch($g.Level){'ÉLEVÉ'{'#FF9D8F'}'MOYEN'{'#FFD18D'}default{'#4ADE80'}})
-        $script:Controls.vramGuardNotes.Text = if ($g.Notes.Count -gt 0) { '• ' + ($g.Notes -join [Environment]::NewLine + '• ') } else { 'Aucun facteur lourd sélectionné.' }
+        $script:Controls.vramGuardNotes.Text = (Get-UiTranslation $(if ($g.Notes.Count -gt 0) { '• ' + ($g.Notes -join [Environment]::NewLine + '• ') } else { 'Aucun facteur lourd sélectionné.' }))
     } catch { }
     try { Update-MfgPanel } catch { }
     try { Update-Dlss5Card } catch { }
@@ -3956,7 +5137,7 @@ function Apply-ConsoleStyle([string]$Style) {
     Update-VramGuard
     if ($script:Controls.ContainsKey('presetStatus')) {
         $g = Get-VramGuard
-        $script:Controls.presetStatus.Text = 'Mode ' + $script:ConsoleStyleNames[$Style] + ' sélectionné, adapté à ' + [string][int]$script:HardwareProfile.VramGb + ' Go. Image calculée en ' + $g.RenderW + '×' + $g.RenderH + ', affichée en ' + ([string]$values.resolution).Replace('x','×') + $(if ($values.frame_generation -eq '2x') { ', images doublées par le DLSS' } else { '' }) + '. Rien n''est écrit avant « Appliquer ».'
+        $script:Controls.presetStatus.Text = (Get-UiTranslation $('Mode ' + $script:ConsoleStyleNames[$Style] + ' sélectionné, adapté à ' + [string][int]$script:HardwareProfile.VramGb + ' Go. Image calculée en ' + $g.RenderW + '×' + $g.RenderH + ', affichée en ' + ([string]$values.resolution).Replace('x','×') + $(if ($values.frame_generation -eq '2x') { ', images doublées par le DLSS' } else { '' }) + '. Rien n''est écrit avant « Appliquer ».'))
         if ($script:Controls.ContainsKey('consoleStatus')) { $script:Controls.consoleStatus.Text = $script:Controls.presetStatus.Text; Show-Pulse $script:Controls.consoleStatus }
     }
 }
@@ -3995,7 +5176,7 @@ function Apply-GraphicsPreset([string]$Preset) {
         $g = Get-VramGuard
         $rtText = if ($values.rt -eq 'off') { 'ray tracing coupé' } else { 'ray tracing matériel' }
         $fgText = if ($values.frame_generation -eq '2x') { 'Frame Generation DLSS 2× (images affichées doublées, latence un peu plus élevée)' } else { 'Frame Generation désactivée' }
-        $script:Controls.presetStatus.Text = "Profil $Preset sélectionné : $($values.resolution), $($values.upscaler) $($values.upscaler_mode), textures $($values.texture_detail), $rtText, $fgText, flou de mouvement / profondeur de champ / mirage coupés. Rendu interne ≈ $($g.RenderW)×$($g.RenderH). Rien n'est écrit avant « Appliquer »."
+        $script:Controls.presetStatus.Text = (Get-UiTranslation $("Profil $Preset sélectionné : $($values.resolution), $($values.upscaler) $($values.upscaler_mode), textures $($values.texture_detail), $rtText, $fgText, flou de mouvement / profondeur de champ / mirage coupés. Rendu interne ≈ $($g.RenderW)×$($g.RenderH). Rien n'est écrit avant « Appliquer »."))
     }
 }
 
@@ -4038,7 +5219,7 @@ function Reset-GraphicsControls {
             Select-Combo $script:Controls[$key] ([string]$defaults[$key])
         }
     }
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'Valeurs neutres sélectionnées dans Nebula; aucun fichier ne sera écrit avant « Appliquer au prochain lancement ».' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('Valeurs neutres sélectionnées dans Nebula; aucun fichier ne sera écrit avant « Appliquer au prochain lancement ».')) }
 }
 
 # ---- Settings page: tabs and search ----
@@ -4455,8 +5636,8 @@ function New-HomeSettings {
             $tone=switch ($fit.Verdict) { 'over' { '#F87171' } 'tight' { '#FBBF24' } default { '#4ADE80' } }
             $bar=New-Object System.Windows.Controls.ProgressBar; $bar.Height=5; $bar.Maximum=[double]$fit.Budget; $bar.Value=[Math]::Min([double]$fit.Budget,[double]$fit.Estimate); $bar.BorderThickness=[System.Windows.Thickness]::new(0); $bar.Margin=[System.Windows.Thickness]::new(0,10,0,5)
             $bar.Background=[System.Windows.Media.SolidColorBrush]::new((Get-Surface 56)); $bar.Foreground=[System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.ColorConverter]::ConvertFromString($tone)); [void]$side.Children.Add($bar)
-            $t=Txt '' 12 '#9A9A9A'; $t.Text=(Get-UiTranslation 'Mémoire vidéo estimée') + ' : ' + '≈ ' + ('{0:0.0} / {1:0.0}' -f ($fit.Estimate/100),($fit.Budget/100)) + $(if ($script:UiLanguage -eq 'fr') { ' Go' } else { ' GB' }); $t.HorizontalAlignment='Center'; [void]$side.Children.Add($t)
-            $t=Txt '' 11 '#9A9A9A'; $t.Text=$(if ($null -ne $fit.Measured) { (Get-UiTranslation 'D''après ta partie du') + ' ' + $fit.Measured.ToString('dd/MM') } else { Get-UiTranslation 'Plus précis après ta prochaine partie' }); $t.HorizontalAlignment='Center'; [void]$side.Children.Add($t)
+            $t=Txt '' 12 '#9A9A9A'; $t.Text=$(if ($script:UiLanguage -eq 'en') { [string]::Format([Globalization.CultureInfo]::InvariantCulture,'Video memory: ≈ {0:0.0} / {1:0.0} GB',($fit.Estimate/100),($fit.Budget/100)) } else { (Get-UiTranslation 'Mémoire vidéo estimée') + ' : ' + '≈ ' + ('{0:0.0} / {1:0.0}' -f ($fit.Estimate/100),($fit.Budget/100)) + $(if ($script:UiLanguage -eq 'fr') { ' Go' } else { ' GB' }) }); $t.HorizontalAlignment='Center'; [void]$side.Children.Add($t)
+            $t=Txt '' 11 '#9A9A9A'; $t.Text=(Get-UiTranslation $($(if ($null -ne $fit.Measured) { (Get-UiTranslation 'D''après ta partie du') + ' ' + $fit.Measured.ToString('dd/MM') } else { Get-UiTranslation 'Plus précis après ta prochaine partie' }))); $t.HorizontalAlignment='Center'; [void]$side.Children.Add($t)
         }
     } catch { Write-NebulaLog ('Accueil : ' + $_.Exception.Message) }
     $script:HomeLine=Txt $(if ($script:HomePending) { 'Enregistrement...' } elseif ($script:HomeSaid) { $script:HomeSaid } else { 'F10 en jeu pour tout régler' }) 12 '#9A9A9A'; $script:HomeLine.HorizontalAlignment='Center'; [void]$side.Children.Add($script:HomeLine)
@@ -4591,6 +5772,15 @@ function New-EngineOrbit {
     }
     $view=New-Object System.Windows.Controls.Viewbox; $view.StretchDirection='DownOnly'; $view.Child=$canvas; $view.Margin=[System.Windows.Thickness]::new(0,18,14,10); return $view
 }
+# Where the engine's own program is: what testers' tools ask for, in place of the launcher.
+function New-EngineFileRow {
+    $box=New-Object System.Windows.Controls.StackPanel; $box.Margin=[System.Windows.Thickness]::new(0,6,0,6)
+    $line=Txt ('Programme du moteur : ' + $script:CorePath) 12 '#BBC8D6'; $line.TextWrapping='Wrap'; [void]$box.Children.Add($line)
+    $row=New-Object System.Windows.Controls.WrapPanel
+    [void]$row.Children.Add((Button 'Ouvrir le dossier du moteur' { Start-Process explorer.exe ('/select,"' + $script:CorePath + '"') }))
+    [void]$row.Children.Add((Button 'Copier le chemin' { param($sender) try { [System.Windows.Clipboard]::SetText([string]$script:CorePath); $sender.Content = Get-UiTranslation 'Chemin copié' } catch { Message 'Le presse-papiers est occupé. Réessaie.' 'Moteur' 'Warning' } }))
+    [void]$box.Children.Add($row); return $box
+}
 function Page-Engines {
     $top=New-Object System.Windows.Controls.DockPanel; $top.Margin=[System.Windows.Thickness]::new(0,0,14,0)
     $acts=New-Object System.Windows.Controls.StackPanel; $acts.Orientation='Horizontal'; $acts.VerticalAlignment='Center'
@@ -4604,6 +5794,7 @@ function Page-Engines {
     $picker = New-EnginePicker; if ($null -ne $picker) { [void]$script:Stack.Children.Add($picker) }
     $inside = Txt ('Ce que contient ' + $script:EngineName) 15 '#E5EDF5' 'SemiBold'; $inside.Margin = [System.Windows.Thickness]::new(0,26,0,0); [void]$script:Stack.Children.Add($inside)
     [void]$script:Stack.Children.Add((New-EngineOrbit))
+    [void]$script:Stack.Children.Add((New-EngineFileRow))
 }
 
 # A thin headline (hero, page titles, large figures).
@@ -4717,8 +5908,8 @@ function Show-UpdateBanner {
 }
 
 function Start-NebulaUpdate {
-    if (@(Get-Process -Name 'vodka','game_scarlett_master' -ErrorAction SilentlyContinue).Count -gt 0) {
-        if ($null -ne $script:UpdateLine) { $script:UpdateLine.Text='Ferme d''abord le jeu, puis clique encore sur Oui.' }
+    if (@(Get-Process -Name 'NebulaEngine','Nebula Engine','vodka','game_scarlett_master' -ErrorAction SilentlyContinue).Count -gt 0) {
+        if ($null -ne $script:UpdateLine) { $script:UpdateLine.Text=(Get-UiTranslation $('Ferme d''abord le jeu, puis clique encore sur Oui.')) }
         return
     }
     try { [System.IO.File]::Delete((Join-Path $env:NEBULA_UPDATE_DIR 'status.txt')) } catch { }
@@ -4739,7 +5930,7 @@ function Update-NebulaBanner {
         [System.IO.File]::WriteAllText((Join-Path $env:NEBULA_UPDATE_DIR 'restart'),'restart')
         $script:Window.Close(); return
     }
-    if ($said -match '^\d+$' -and $null -ne $script:UpdateBar) { $script:UpdateBar.Value=[int]$said; $script:UpdateLine.Text='Téléchargement : ' + $said + ' %. Nebula redémarre ensuite tout seul.' }
+    if ($said -match '^\d+$' -and $null -ne $script:UpdateBar) { $script:UpdateBar.Value=[int]$said; $script:UpdateLine.Text=(Get-UiTranslation $('Téléchargement : ' + $said + ' %. Nebula redémarre ensuite tout seul.')) }
 }
 
 function Start-UpdateWatch {
@@ -4766,7 +5957,7 @@ function Set-EngineRender([string]$Choice) {
         if (-not $state.Made) {
             if ($state.FreeGb -ge 0 -and $state.FreeGb -lt $state.NeedGb) { Message ('Le natif demande 7,5 Go libres pour se préparer. Il reste ' + ([string]$state.FreeGb).Replace('.',',') + ' Go sur ce disque.') 'Natif' 'Warning'; return }
             $text = 'La première fois, Nebula Engine prépare ton jeu avant de le lancer :' + [Environment]::NewLine + '• environ 10 minutes pour les shaders, plus sur un petit processeur;' + [Environment]::NewLine + '• puis de quelques minutes à une demi-heure pour les pipelines. Le bouton « Jouer maintenant » les laisse pour plus tard.' + [Environment]::NewLine + [Environment]::NewLine + 'Il faut 7,5 Go libres pendant la préparation. Ensuite, environ 1,5 Go reste utilisé, et jusqu''à 3 Go dans le cache.' + [Environment]::NewLine + 'Le dossier du jeu n''est pas modifié. Tes sauvegardes et tes réglages sont les mêmes. Si le natif ne peut pas démarrer, le classique prend sa place.' + [Environment]::NewLine + [Environment]::NewLine + 'Choisir le natif ?'
-            if ([System.Windows.MessageBox]::Show($script:Window,$text,'Natif','YesNo','Question') -ne [System.Windows.MessageBoxResult]::Yes) { return }
+            if ([System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $($text)),(Get-UiTranslation $('Natif')),'YesNo','Question') -ne [System.Windows.MessageBoxResult]::Yes) { return }
         }
     }
     $script:Config.launch | Add-Member -NotePropertyName engineRender -NotePropertyValue $Choice -Force
@@ -5189,7 +6380,7 @@ function Set-MfgMode([int]$Factor) {
         if ($needsUnlocker -and $script:Controls.ContainsKey('useMfgUnlocker')) { $script:Controls.useMfgUnlocker.IsChecked = $true }
     }
     Update-VramGuard
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = $(if ($Factor -le 1) { 'Frame Generation coupée dans Nebula. Rien n''est écrit avant « Appliquer ».' } else { 'Frame Generation ' + $Factor + '× sélectionnée' + $(if ($Factor -gt 2 -and -not $hw.NativeMfg) { ' via MFG-Unlocker' } else { '' }) + '. Rien n''est écrit avant « Appliquer ».' }) }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $($(if ($Factor -le 1) { 'Frame Generation coupée dans Nebula. Rien n''est écrit avant « Appliquer ».' } else { 'Frame Generation ' + $Factor + '× sélectionnée' + $(if ($Factor -gt 2 -and -not $hw.NativeMfg) { ' via MFG-Unlocker' } else { '' }) + '. Rien n''est écrit avant « Appliquer ».' }))) }
     if ($null -ne $script:MfgUi) { Show-Pulse $script:MfgUi.Big }
 }
 
@@ -5208,8 +6399,8 @@ function Update-MfgPanel {
     elseif ($hw.MfgUnlockerAvailable -and $s.File -ne 'absent') { Set-Chip $ui.Pill 'PRÊT  •  PAS UTILISÉ AVEC CES RÉGLAGES' '#FBBF24' }
     else { Set-Chip $ui.Pill 'INDISPONIBLE SUR CE PC' '#F87171' }
     $ui.Big.Text = $s.Factor.ToString() + '×'
-    $ui.Explain.Text = $(if ($s.Factor -gt 1) { '1 vraie image + ' + ($s.Factor - 1) + ' générée' + $(if ($s.Factor -gt 2) { 's' } else { '' }) + ' : jusqu''à ' + $s.Factor + ' fois plus d''images affichées. La réactivité suit les vraies images : garde au moins 30 vraies images par seconde, sinon le mouvement se dégrade.' } else { 'Pas de Frame Generation : chaque image affichée est une vraie image (latence la plus basse).' })
-    $ui.Warn.Text = $(if ($s.Conflict) { 'DLSS 5 est activé avec la Frame Generation : sur RTX 20/30/40, Nebula Engine met DLSS 5 en pause au-dessus de 2× (sur RTX 40), car la carte peut planter. Mets 2× pour voir DLSS 5.' } else { '' })
+    $ui.Explain.Text = (Get-UiTranslation $($(if ($s.Factor -gt 1) { '1 vraie image + ' + ($s.Factor - 1) + ' générée' + $(if ($s.Factor -gt 2) { 's' } else { '' }) + ' : jusqu''à ' + $s.Factor + ' fois plus d''images affichées. La réactivité suit les vraies images : garde au moins 30 vraies images par seconde, sinon le mouvement se dégrade.' } else { 'Pas de Frame Generation : chaque image affichée est une vraie image (latence la plus basse).' })))
+    $ui.Warn.Text = (Get-UiTranslation $($(if ($s.Conflict) { 'DLSS 5 est activé avec la Frame Generation : sur RTX 20/30/40, Nebula Engine met DLSS 5 en pause au-dessus de 2× (sur RTX 40), car la carte peut planter. Mets 2× pour voir DLSS 5.' } else { '' })))
     $ui.Warn.Visibility = $(if ($s.Conflict) { 'Visible' } else { 'Collapsed' })
     foreach ($n in @($ui.Seg.Keys)) {
         $sel = ([int]$n -eq $s.Factor) -or ([int]$n -eq 1 -and $s.Factor -le 1)
@@ -5376,7 +6567,7 @@ function Set-Dlss5Scale([string]$Scale) {
     Select-Combo $script:Controls.neural_rendering 'on'
     Select-Combo $script:Controls.neural_rendering_scale $Scale
     Update-VramGuard
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'DLSS 5 activé avec le modèle à ' + $Scale.Replace('%',' %') + '. Rien n''est écrit avant « Appliquer ».' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('DLSS 5 activé avec le modèle à ' + $Scale.Replace('%',' %') + '. Rien n''est écrit avant « Appliquer ».')) }
     if ($null -ne $script:Dlss5Ui) { Show-Pulse $script:Dlss5Ui.State }
 }
 
@@ -5393,7 +6584,7 @@ function Apply-Dlss5VisibleProfile {
     $w = [int]$script:HardwareProfile.DisplayWidth; $h = [int]$script:HardwareProfile.DisplayHeight
     $model = if ($w -gt 0) { ([int]($w / 2)).ToString() + '×' + ([int]($h / 2)).ToString() } else { 'moitié de la sortie' }
     $small = if ($w -gt 0) { ([int]($w / 4)).ToString() + '×' + ([int]($h / 4)).ToString() } else { 'un quart' }
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'DLSS 5 visible sélectionné : modèle à 50 % (' + $model + ' au lieu de ' + $small + ' à 25 %), soit 4 fois plus de pixels pour le réseau, et rendu DLSS 5 « Visible » (ton local à la valeur NVIDIA) : l''effet sur l''éclairage, les matières et la peau se voit davantage. Frame Generation et MFG-Unlocker coupés (avec eux, Nebula Engine met DLSS 5 en pause sur RTX 40). Le coût à 50 % n''est pas encore mesuré sur ton PC : le rapport de session le donnera. Rien n''est écrit avant « Appliquer ».' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('DLSS 5 visible sélectionné : modèle à 50 % (' + $model + ' au lieu de ' + $small + ' à 25 %), soit 4 fois plus de pixels pour le réseau, et rendu DLSS 5 « Visible » (ton local à la valeur NVIDIA) : l''effet sur l''éclairage, les matières et la peau se voit davantage. Frame Generation et MFG-Unlocker coupés (avec eux, Nebula Engine met DLSS 5 en pause sur RTX 40). Le coût à 50 % n''est pas encore mesuré sur ton PC : le rapport de session le donnera. Rien n''est écrit avant « Appliquer ».')) }
     if ($null -ne $script:Dlss5Ui) { Show-Pulse $script:Dlss5Ui.State }
 }
 
@@ -5408,7 +6599,7 @@ function Apply-Rtx4060Profile {
     & $set 'nrLook' 'vivid'
     $fgText = 'Frame Generation coupée'
     Update-VramGuard
-    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = 'Mode RTX 4060 sélectionné : DLSS 5 à 50 % avec le rendu « Très visible », DLSS Performance, ' + $fgText + ', MFG-Unlocker coupé (avec 3× à 6×, le moteur met DLSS 5 en pause), textures 1 niveau en moins pour la mémoire vidéo, flous coupés. Rien n''est écrit avant « Appliquer ».' }
+    if ($script:Controls.ContainsKey('presetStatus')) { $script:Controls.presetStatus.Text = (Get-UiTranslation $('Mode RTX 4060 sélectionné : DLSS 5 à 50 % avec le rendu « Très visible », DLSS Performance, ' + $fgText + ', MFG-Unlocker coupé (avec 3× à 6×, le moteur met DLSS 5 en pause), textures 1 niveau en moins pour la mémoire vidéo, flous coupés. Rien n''est écrit avant « Appliquer ».')) }
     if ($null -ne $script:Dlss5Ui) { Show-Pulse $script:Dlss5Ui.State }
 }
 
@@ -5428,7 +6619,7 @@ function Update-Dlss5Card {
     $fg = Get-UiValue 'frame_generation' ([string]$script:Ini['frame_generation'])
     $mfgOn = $script:Controls.ContainsKey('useMfgUnlocker') -and [bool]$script:Controls.useMfgUnlocker.IsChecked
     $clash = $on -and -not (Test-Dlss5WithFrameGen $fg $mfgOn)
-    $ui.Warn.Text = $(if ($clash) { 'Attention : Frame Generation ' + $(if ($mfgOn) { 'ou MFG-Unlocker ' } else { '' }) + 'activé en même temps. Sur RTX 20/30/40, Nebula Engine met alors DLSS 5 en pause : l''effet ne se verra pas. Sur RTX 40, 2× marche avec DLSS 5.' } else { '' })
+    $ui.Warn.Text = (Get-UiTranslation $($(if ($clash) { 'Attention : Frame Generation ' + $(if ($mfgOn) { 'ou MFG-Unlocker ' } else { '' }) + 'activé en même temps. Sur RTX 20/30/40, Nebula Engine met alors DLSS 5 en pause : l''effet ne se verra pas. Sur RTX 40, 2× marche avec DLSS 5.' } else { '' })))
     $ui.Warn.Visibility = $(if ($clash) { 'Visible' } else { 'Collapsed' })
 }
 
@@ -5601,7 +6792,7 @@ function Page-Graphics {
     $profileCombo=New-Object System.Windows.Controls.ComboBox; $profileCombo.Width=250; $profileCombo.Height=34; $profileCombo.Margin=[System.Windows.Thickness]::new(14,0,8,0); $profileCombo.VerticalAlignment='Center'; $profileBar.Margin=[System.Windows.Thickness]::new(0,0,0,16)
     $profileCombo.Background=Brush '#0B1421'; $profileCombo.Foreground=Brush '#E8F0F7'; $profileCombo.BorderBrush=Brush '#34485C'
     $profileCombo = Set-DarkCombo $profileCombo
-    $none=New-Object System.Windows.Controls.ComboBoxItem; $none.Content='Choisir un profil'; $none.Tag=''; $none=Style-ComboItem $none; [void]$profileCombo.Items.Add($none)
+    $none=New-Object System.Windows.Controls.ComboBoxItem; $none.Content=(Get-UiTranslation $('Choisir un profil')); $none.Tag=''; $none=Style-ComboItem $none; [void]$profileCombo.Items.Add($none)
     if(Test-Path $script:ProfilePath) { try { foreach($p in @(Get-Content $script:ProfilePath -Raw | ConvertFrom-Json)) { $it=New-Object System.Windows.Controls.ComboBoxItem; $it.Content=$p.name; $it.Tag=$p; $it=Style-ComboItem $it; [void]$profileCombo.Items.Add($it) } } catch {} }
     $profileCombo.SelectedIndex=0
     $profileCombo.Add_SelectionChanged(({ if($null -ne $profileCombo.SelectedItem -and $profileCombo.SelectedItem.Tag -isnot [string]) { foreach($prop in $profileCombo.SelectedItem.Tag.values.PSObject.Properties) { $name=$prop.Name; if($name -eq 'ray_tracing'){continue}; if($script:Controls.ContainsKey($name)) { if($script:Controls[$name] -is [System.Windows.Controls.ComboBox]) { Select-Combo $script:Controls[$name] ([string]$prop.Value) } elseif($script:Controls[$name] -is [System.Windows.Controls.CheckBox]) { $script:Controls[$name].IsChecked=[bool]$prop.Value } } }; Update-VramGuard } }).GetNewClosure())
@@ -5965,7 +7156,7 @@ function Save-CurrentSettings {
     if ($guard.Level -eq 'ÉLEVÉ') {
         $why = if ($guard.Notes.Count -gt 0) { [Environment]::NewLine + '• ' + ($guard.Notes -join ([Environment]::NewLine + '• ')) } else { '' }
         $warning = $guard.Summary + $why + [Environment]::NewLine + [Environment]::NewLine + "Estimation Nebula (pas une mesure) : en ville, cette combinaison peut provoquer des saccades, des textures tardives ou une chute de FPS. Continuer quand même ?"
-        $answer = [System.Windows.MessageBox]::Show($script:Window,$warning,'Garde-fou VRAM',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Warning)
+        $answer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $($warning)),(Get-UiTranslation $('Garde-fou VRAM')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Warning)
         if ($answer -ne [System.Windows.MessageBoxResult]::Yes) { return $false }
     }
     $ini=@{}
@@ -6006,7 +7197,7 @@ function Save-CurrentSettings {
         $script:Config.launch.shaderPrepMode=(Get-ComboValue $script:Controls.shaderPrepMode)
         $script:Config.launch.perfOverlayMode=(Get-ComboValue $script:Controls.perfOverlayMode)
         if ((Get-ComboValue $script:Controls.rt) -eq 'off' -and [string]$script:Config.launch.rt -ne 'off') {
-            $rtAnswer = [System.Windows.MessageBox]::Show($script:Window,('Ray tracing « Désactivé » : Nebula Engine prévient que le jeu compte sur son ray tracing matériel pour l''éclairage et les reflets. Coupé, l''éclairage des intérieurs se casse (zones noires avec des points blancs, portes et meubles qui brillent) et le bloom brûle l''image (CHANGELOG de Nebula Engine, 0.4.5).' + [Environment]::NewLine + [Environment]::NewLine + 'Oui : le couper quand même.' + [Environment]::NewLine + 'Non : garder le ray tracing matériel.'),'Ray tracing',[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Warning)
+            $rtAnswer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(('Ray tracing « Désactivé » : Nebula Engine prévient que le jeu compte sur son ray tracing matériel pour l''éclairage et les reflets. Coupé, l''éclairage des intérieurs se casse (zones noires avec des points blancs, portes et meubles qui brillent) et le bloom brûle l''image (CHANGELOG de Nebula Engine, 0.4.5).' + [Environment]::NewLine + [Environment]::NewLine + 'Oui : le couper quand même.' + [Environment]::NewLine + 'Non : garder le ray tracing matériel.'))),(Get-UiTranslation $('Ray tracing')),[System.Windows.MessageBoxButton]::YesNo,[System.Windows.MessageBoxImage]::Warning)
             if ($rtAnswer -ne [System.Windows.MessageBoxResult]::Yes) { Select-Combo $script:Controls.rt 'hardware' }
         }
         $script:Config.launch.rt=(Get-ComboValue $script:Controls.rt)
@@ -6108,7 +7299,7 @@ function Get-GpuMemoryUsers([int]$MinMb = 300) {
         $id = [int]$m.Groups[1].Value; if ($id -eq $PID) { continue }
         $proc = Get-Process -Id $id -ErrorAction SilentlyContinue; if ($null -eq $proc) { continue }
         $name = [string]$proc.ProcessName
-        if ($name -in @('dwm','vodka','vodka-launcher','System','Idle','csrss')) { continue }
+        if ($name -in @('dwm','NebulaEngine','Nebula Engine','vodka','vodka-launcher','System','Idle','csrss')) { continue }
         if (-not $byName.ContainsKey($name)) { $byName[$name] = [pscustomobject]@{ Name=$name; Mb=0; Ids=(New-Object System.Collections.Generic.List[int]) } }
         $byName[$name].Mb += [math]::Round($s.CookedValue / 1MB)
         if (-not $byName[$name].Ids.Contains($id)) { $byName[$name].Ids.Add($id) }
@@ -6153,7 +7344,7 @@ function Get-HeavyVramText($Users) {
 function Confirm-Commit([string]$Commit) {
     if (-not $Commit) { return $true }
     $nl = [Environment]::NewLine
-    $go = [System.Windows.MessageBox]::Show($script:Window,$Commit + $nl + $nl + 'OK : lancer quand même.' + $nl + 'Annuler : revenir pour fermer un programme.','Mémoire de Windows',[System.Windows.MessageBoxButton]::OKCancel,[System.Windows.MessageBoxImage]::Warning)
+    $go = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $($Commit + $nl + $nl + 'OK : lancer quand même.' + $nl + 'Annuler : revenir pour fermer un programme.')),(Get-UiTranslation $('Mémoire de Windows')),[System.Windows.MessageBoxButton]::OKCancel,[System.Windows.MessageBoxImage]::Warning)
     return ($go -eq [System.Windows.MessageBoxResult]::OK)
 }
 
@@ -6176,7 +7367,7 @@ function Invoke-VramPreflight {
     $heavyText = Get-HeavyVramText $users
     if ($commit) { $heavyText = $(if ($heavyText) { $heavyText + $nl + $nl + $commit } else { $commit }) }
     if ($heavyText -and $closable.Count -eq 0) {
-        $go = [System.Windows.MessageBox]::Show($script:Window,$heavyText + $nl + $nl + 'OK : lancer quand même.' + $nl + 'Annuler : revenir pour le fermer.','Libérer la mémoire vidéo',[System.Windows.MessageBoxButton]::OKCancel,[System.Windows.MessageBoxImage]::Warning)
+        $go = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $($heavyText + $nl + $nl + 'OK : lancer quand même.' + $nl + 'Annuler : revenir pour le fermer.')),(Get-UiTranslation $('Libérer la mémoire vidéo')),[System.Windows.MessageBoxButton]::OKCancel,[System.Windows.MessageBoxImage]::Warning)
         return ($go -eq [System.Windows.MessageBoxResult]::OK)
     }
     if ($closable.Count -eq 0) {
@@ -6186,7 +7377,7 @@ function Invoke-VramPreflight {
     $text = 'Ta carte graphique (' + [int]$hw.VramGb + ' Go) a déjà ' + [Math]::Round($cardMb / 1024,1) + ' Go occupés avant le jeu. Programmes ouverts qui en utilisent :' + $nl + $lines + $nl + $nl + 'Oui : fermer ' + (($closable | ForEach-Object { $_.Name }) -join ' et ') + ' puis lancer (ils se rouvrent quand tu veux).' + $nl + 'Non : lancer sans rien fermer.' + $nl + 'Annuler : ne pas lancer.'
     if ($browsers.Count -gt 0) { $text += $nl + $nl + 'Ton navigateur n''est pas fermé (tu perdrais tes onglets) : ferme-le toi-même pour encore plus de mémoire.' }
     if ($heavyText) { $text += $nl + $nl + $heavyText }
-    $answer = [System.Windows.MessageBox]::Show($script:Window,$text,'Libérer la mémoire vidéo',[System.Windows.MessageBoxButton]::YesNoCancel,[System.Windows.MessageBoxImage]::Question)
+    $answer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $($text)),(Get-UiTranslation $('Libérer la mémoire vidéo')),[System.Windows.MessageBoxButton]::YesNoCancel,[System.Windows.MessageBoxImage]::Question)
     if ($answer -eq [System.Windows.MessageBoxResult]::Cancel) { return $false }
     if ($answer -eq [System.Windows.MessageBoxResult]::Yes) {
         foreach ($e in $closable) {
@@ -6311,11 +7502,11 @@ function Invoke-PipelinePrewarm {
     $outLog = Join-Path $script:LogPath ('pipeline-prewarm-' + $stamp + '.stdout.log')
     $errLog = Join-Path $script:LogPath ('pipeline-prewarm-' + $stamp + '.stderr.log')
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = 'Nebula - Préparation des pipelines'
+    $form.Text = (Get-UiTranslation $('Nebula - Préparation des pipelines'))
     $form.Width = 560; $form.Height = 170; $form.StartPosition = 'CenterScreen'; $form.FormBorderStyle = 'FixedDialog'
     $form.ControlBox = $false; $form.MaximizeBox = $false; $form.MinimizeBox = $false; $form.TopMost = $true
     $label = New-Object System.Windows.Forms.Label
-    $label.Text = 'Préparation Nebula Engine ' + $effectiveMode + ' du cache shaders/pipelines. Le premier passage peut être long; le cache sera réutilisé ensuite.'
+    $label.Text = (Get-UiTranslation $('Préparation Nebula Engine ' + $effectiveMode + ' du cache shaders/pipelines. Le premier passage peut être long; le cache sera réutilisé ensuite.'))
     $label.AutoSize = $false; $label.Left = 22; $label.Top = 20; $label.Width = 500; $label.Height = 54
     $bar = New-Object System.Windows.Forms.ProgressBar
     $bar.Style = 'Marquee'; $bar.MarqueeAnimationSpeed = 24; $bar.Left = 22; $bar.Top = 88; $bar.Width = 500; $bar.Height = 22
@@ -6405,7 +7596,7 @@ function Start-GameDirect {
         $mfgEnabled = $false
     }
     if ($script:Controls.ContainsKey('neural_rendering') -and (Get-ComboValue $script:Controls.neural_rendering) -eq 'on' -and -not $dlss5Guarded -and -not (Test-Dlss5WithFrameGen (Get-ComboValue $script:Controls.frame_generation) $mfgEnabled)) {
-        $fgAnswer = [System.Windows.MessageBox]::Show($script:Window,('DLSS 5 est activé, mais la Frame Generation (' + (Get-ComboValue $script:Controls.frame_generation) + ')' + $(if ($mfgEnabled) { ' et le MFG-Unlocker sont' } else { ' est' }) + ' aussi activés. Sur ta carte, Nebula Engine Beta met alors DLSS 5 en pause pour toute la partie (« paused for openNR with DLSS FG and MFG Unlocker ») : tu n''aurais pas DLSS 5.' + [Environment]::NewLine + [Environment]::NewLine + 'Oui : couper Frame Generation et MFG-Unlocker pour avoir DLSS 5.' + [Environment]::NewLine + 'Non : lancer quand même (sans DLSS 5).' + [Environment]::NewLine + 'Annuler : ne pas lancer.'),'DLSS 5 et Frame Generation',[System.Windows.MessageBoxButton]::YesNoCancel,[System.Windows.MessageBoxImage]::Warning)
+        $fgAnswer = [System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $(('DLSS 5 est activé, mais la Frame Generation (' + (Get-ComboValue $script:Controls.frame_generation) + ')' + $(if ($mfgEnabled) { ' et le MFG-Unlocker sont' } else { ' est' }) + ' aussi activés. Sur ta carte, Nebula Engine Beta met alors DLSS 5 en pause pour toute la partie (« paused for openNR with DLSS FG and MFG Unlocker ») : tu n''aurais pas DLSS 5.' + [Environment]::NewLine + [Environment]::NewLine + 'Oui : couper Frame Generation et MFG-Unlocker pour avoir DLSS 5.' + [Environment]::NewLine + 'Non : lancer quand même (sans DLSS 5).' + [Environment]::NewLine + 'Annuler : ne pas lancer.'))),(Get-UiTranslation $('DLSS 5 et Frame Generation')),[System.Windows.MessageBoxButton]::YesNoCancel,[System.Windows.MessageBoxImage]::Warning)
         if ($fgAnswer -eq [System.Windows.MessageBoxResult]::Cancel) { return }
         if ($fgAnswer -eq [System.Windows.MessageBoxResult]::Yes) {
             Select-Combo $script:Controls.frame_generation 'off'
@@ -6542,7 +7733,7 @@ function Start-GameDirect {
         $priorityNote=''
         $priority=[string]$launch.gamePriority
         if($priority -in @('abovenormal','high')) {
-            # Only the vodka.exe process Nebula just started is touched, and only for this session.
+            # Only the engine's process Nebula just started is touched, and only for this session.
             try {
                 $process.PriorityClass=$(if($priority -eq 'high'){[System.Diagnostics.ProcessPriorityClass]::High}else{[System.Diagnostics.ProcessPriorityClass]::AboveNormal})
                 $priorityNote=[Environment]::NewLine + 'Priorité processeur : ' + $(if($priority -eq 'high'){'haute'}else{'au-dessus de la normale'})
@@ -6573,7 +7764,7 @@ function Refresh-Saves {
     New-Item -ItemType Directory -Path $script:SaveBackupPath -Force | Out-Null
     foreach($file in (Get-ChildItem -LiteralPath $script:SaveBackupPath -Filter 'GTA6-save-*.zip' -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending)){
         $it=New-Object System.Windows.Controls.ListBoxItem
-        $it.Content=('{0:dd/MM/yyyy HH:mm}  •  {1:N1} Mo' -f $file.LastWriteTime,($file.Length/1MB)); $it.Tag=$file.FullName
+        $it.Content=(Get-UiTranslation $(('{0:dd/MM/yyyy HH:mm}  •  {1:N1} Mo' -f $file.LastWriteTime,($file.Length/1MB)))); $it.Tag=$file.FullName
         [void]$script:SaveList.Items.Add($it)
     }
 }
@@ -6596,7 +7787,7 @@ function Create-SaveBackup([switch]$Quiet) {
 function Restore-SaveBackup {
     if($null -eq $script:SaveList.SelectedItem){Message 'Choisis une archive à restaurer.' 'Restauration' 'Warning';return}
     if((Get-GameProcess).Count -gt 0){Message 'Ferme le jeu avant de restaurer une sauvegarde.' 'Jeu encore ouvert' 'Warning';return}
-    $answer=[System.Windows.MessageBox]::Show($script:Window,'La progression actuelle sera remplacée. Nebula va dʼabord créer une copie de sécurité. Continuer ?','Confirmer la restauration','YesNo','Warning')
+    $answer=[System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $('La progression actuelle sera remplacée. Nebula va dʼabord créer une copie de sécurité. Continuer ?')),(Get-UiTranslation $('Confirmer la restauration')),'YesNo','Warning')
     if($answer -ne 'Yes'){return}
     $sourceArchive=[string]$script:SaveList.SelectedItem.Tag
     $archive=Create-SaveBackup -Quiet
@@ -6635,20 +7826,20 @@ function Refresh-ModFiles {
     if($null -eq $script:ModsList){return}
     $script:ModsList.Items.Clear()
     if(-not (Test-Path -LiteralPath $script:ModsRoot)){
-        $script:ModsList.Items.Add('Aucun dossier mods trouvé; il sera créé à la demande.') | Out-Null
+        $script:ModsList.Items.Add((Get-UiTranslation 'Aucun dossier mods trouvé; il sera créé à la demande.')) | Out-Null
         return
     }
     $files=@(Get-ChildItem -LiteralPath $script:ModsRoot -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in @('.dll','.asi') })
-    if($files.Count -eq 0){$script:ModsList.Items.Add('Aucun module .dll ou .asi détecté.') | Out-Null;return}
+    if($files.Count -eq 0){$script:ModsList.Items.Add((Get-UiTranslation 'Aucun module .dll ou .asi détecté.')) | Out-Null;return}
     foreach($file in $files){
         $label = $file.Extension.ToUpperInvariant() + '  •  ' + $file.Name
         $known = switch -Regex ($file.Name) { '^Zenix\.asi$' { 'menu Zenix ' + (Get-ZenixAsiVersion $file.FullName) } '^ViceHook\.dll$' { 'chargeur de Zenix' } '(?i)menyoo' { 'Menyoo' } '(?i)truekeys' { 'TrueKeys' } default { $null } }
         if (-not $known) { $v = [string]$file.VersionInfo.ProductName; if ($v) { $known = $v.Trim() + ' ' + [string]$file.VersionInfo.ProductVersion } }
-        if ($known) { $label += '  —  ' + $known.Trim() }
+        if ($known) { $label += '  —  ' + (Get-UiTranslation $known.Trim()) }
         $label += '  •  ' + $file.LastWriteTime.ToString('dd/MM/yyyy')
         $script:ModsList.Items.Add($label) | Out-Null
     }
-    foreach($dir in @(Get-ChildItem -LiteralPath $script:ModsRoot -Directory -ErrorAction SilentlyContinue)){ $script:ModsList.Items.Add(('DOSSIER  •  ' + $dir.Name + '  —  ' + @(Get-ChildItem -LiteralPath $dir.FullName -Recurse -File -ErrorAction SilentlyContinue).Count + ' fichier(s) de données')) | Out-Null }
+    foreach($dir in @(Get-ChildItem -LiteralPath $script:ModsRoot -Directory -ErrorAction SilentlyContinue)){ $script:ModsList.Items.Add(((Get-UiTranslation 'DOSSIER  •') + '  ' + $dir.Name + '  —  ' + @(Get-ChildItem -LiteralPath $dir.FullName -Recurse -File -ErrorAction SilentlyContinue).Count + ' ' + (Get-UiTranslation 'fichier(s) de données'))) | Out-Null }
 }
 
 function Get-ModSummary {
@@ -6709,21 +7900,21 @@ function Update-ZenixStatus {
     $asiExpected=[string]$script:ZenixAsiSha256
     $hookExpected=[string]$script:ViceHookSha256
     if($asiExpected -notmatch '^[0-9a-fA-F]{64}$' -or $hookExpected -notmatch '^[0-9a-fA-F]{64}$') {
-        $script:ZenixStatusText.Text='Le paquet autonome n''est pas inclus dans cette version de Nebula.'
+        $script:ZenixStatusText.Text=(Get-UiTranslation $('Le paquet autonome n''est pas inclus dans cette version de Nebula.'))
         return
     }
     if((Test-Path -LiteralPath $asi -PathType Leaf) -and (Test-Path -LiteralPath $hook -PathType Leaf) -and (Test-Path -LiteralPath $data -PathType Container)) {
         try {
             if((Get-FileSha256 $asi) -ieq $asiExpected -and (Get-FileSha256 $hook) -ieq $hookExpected) {
-                $script:ZenixStatusText.Text='Installé • Zenix ' + $script:ZenixVersion + ' • Zenix.asi et ViceHook vérifiés (SHA-256).'
+                $script:ZenixStatusText.Text=(Get-UiTranslation $('Installé • Zenix ' + $script:ZenixVersion + ' • Zenix.asi et ViceHook vérifiés (SHA-256).'))
                 return
             }
             $installedVersion=Get-ZenixAsiVersion $asi
-            $script:ZenixStatusText.Text='Zenix ' + $(if($installedVersion){$installedVersion}else{'de version inconnue'}) + ' est installé; Nebula contient Zenix ' + $script:ZenixVersion + '. Le bouton ci-dessous le remplace après sauvegarde.'
+            $script:ZenixStatusText.Text=(Get-UiTranslation $('Zenix ' + $(if($installedVersion){$installedVersion}else{'de version inconnue'}) + ' est installé; Nebula contient Zenix ' + $script:ZenixVersion + '. Le bouton ci-dessous le remplace après sauvegarde.'))
             return
-        } catch { $script:ZenixStatusText.Text='Zenix est présent; la vérification SHA-256 a échoué.'; return }
+        } catch { $script:ZenixStatusText.Text=(Get-UiTranslation $('Zenix est présent; la vérification SHA-256 a échoué.')); return }
     }
-    $script:ZenixStatusText.Text='Pas encore installé dans le dossier mods de Nebula Engine.'
+    $script:ZenixStatusText.Text=(Get-UiTranslation $('Pas encore installé dans le dossier mods de Nebula Engine.'))
 }
 
 function Install-ZenixStandalone {
@@ -6917,7 +8108,7 @@ function Switch-NebulaDataDir([string]$Target) {
     if ((Get-GameProcess).Count -gt 0) { Message 'Ferme le jeu avant de changer de dossier de données.' 'Jeu en cours' 'Warning'; return }
     $current=[string]$script:Config.paths.dataDir
     $question = 'Nebula utilisera désormais :' + [Environment]::NewLine + $Target + [Environment]::NewLine + [Environment]::NewLine + 'Sauvegardes de ce dossier : ' + (Get-SaveSummary $Target) + [Environment]::NewLine + 'Dossier actuel conservé tel quel : ' + $current + [Environment]::NewLine + [Environment]::NewLine + 'Aucun fichier nʼest copié, déplacé ni supprimé. Continuer ?'
-    if ([System.Windows.MessageBox]::Show($script:Window,$question,'Changer de dossier de données','YesNo','Question') -ne 'Yes') { return }
+    if ([System.Windows.MessageBox]::Show($script:Window,(Get-UiTranslation $($question)),(Get-UiTranslation $('Changer de dossier de données')),'YesNo','Question') -ne 'Yes') { return }
     $backupDir=Join-Path $script:AppDataPath 'config-backups'
     New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
     if (Test-Path -LiteralPath $script:ConfigPath) { Copy-Item -LiteralPath $script:ConfigPath -Destination (Join-Path $backupDir ('runtime-config-before-datadir-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.json')) }
@@ -6956,6 +8147,7 @@ function Page-Tools {
     [void]$p.Children.Add((Txt ('Jeu : ' + [string]$script:Config.paths.gameDir) 10 '#BBC8D6'))
     [void]$p.Children.Add((Txt ('Paramètres : ' + $script:SettingsPath) 10 '#BBC8D6'))
     [void]$p.Children.Add((Txt ('Sauvegardes : ' + $script:SaveRoot) 10 '#BBC8D6'))
+    if (Test-EnginePresent) { [void]$p.Children.Add((New-EngineFileRow)) }
     [void]$p.Children.Add((Button 'CHOISIR LE MOTEUR' { Set-Page 'engines' } $true))
     $paths.Child=$p; [void]$script:Stack.Children.Add($paths)
     Add-HardwareProfile
@@ -7279,7 +8471,7 @@ try {
         [System.Windows.Media.RenderOptions]::SetBitmapScalingMode($heroImage,[System.Windows.Media.BitmapScalingMode]::HighQuality)
     }
     $navStack=$script:Window.FindName('NavStack')
-    $script:Window.FindName('DiscordText').Text = 'Discord'
+    $script:Window.FindName('DiscordText').Text = (Get-UiTranslation $('Discord'))
     if ($script:Liquid) {
         $chat=$script:Window.FindName('DiscordBtn'); $chat.Template=Get-LiquidButtonTemplate; $chat.Height=36; $chat.Padding=[System.Windows.Thickness]::new(16,0,18,0); $chat.BorderThickness=[System.Windows.Thickness]::new(1)
         $chat.Background=[System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.Color]::FromArgb(40,214,190,255)); $chat.BorderBrush=$(if ($script:Visuals) { [NebulaGlass]::Rim() } else { [System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.Color]::FromArgb(110,194,158,255)) })
@@ -7330,6 +8522,7 @@ try {
         [NebulaMotion]::Enabled = -not $script:LightUi -and -not $script:StillUi
         $rest={ [NebulaMotion]::Run($script:Window.IsActive -and [string]$script:Window.WindowState -ne 'Minimized') }
         $script:Window.Add_Activated($rest); $script:Window.Add_Deactivated($rest); $script:Window.Add_StateChanged($rest)
+        [NebulaCurtain]::Hold($script:Window)
         if ([NebulaIntro]::Active) {
             $script:Window.FindName('Shell').Opacity=0
             $script:Window.Add_ContentRendered({
@@ -7348,6 +8541,6 @@ try {
         $failure=(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + [Environment]::NewLine + $_.ToString() + [Environment]::NewLine + $_.ScriptStackTrace + [Environment]::NewLine
         [System.IO.File]::AppendAllText((Join-Path $script:AppDataPath 'startup-errors.log'),$failure,$script:Utf8NoBom)
     } catch { }
-    [void][System.Windows.MessageBox]::Show(("Nebula ne peut pas démarrer :" + [Environment]::NewLine + $_.Exception.Message + [Environment]::NewLine + 'Détails : ' + (Join-Path $script:AppDataPath 'startup-errors.log')),'Nebula Launcher','OK','Error')
+    [void][System.Windows.MessageBox]::Show((Get-UiTranslation $(("Nebula ne peut pas démarrer :" + [Environment]::NewLine + $_.Exception.Message + [Environment]::NewLine + 'Détails : ' + (Join-Path $script:AppDataPath 'startup-errors.log')))),'Nebula Launcher','OK','Error')
     exit 1
 }

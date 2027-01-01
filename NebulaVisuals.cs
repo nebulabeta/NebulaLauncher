@@ -333,6 +333,27 @@ public static class NebulaVisuals
 
 /// <summary>The opening: a drop falls, the jelly « N » springs out of it, the name rises, then the view flies through.
 /// It runs on a thread of its own, so it stays smooth while the launcher loads behind it.</summary>
+/// <summary>Windows shows a new window before its first picture is drawn: an empty one, for a moment. This one stays hidden until then.</summary>
+public static class NebulaCurtain
+{
+    [System.Runtime.InteropServices.DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
+    private static void Set(Window window, int value)
+    {
+        try { IntPtr h = new System.Windows.Interop.WindowInteropHelper(window).Handle; if (h != IntPtr.Zero) DwmSetWindowAttribute(h, 13, ref value, 4); } catch { }
+    }
+    public static void Hold(Window window)
+    {
+        window.SourceInitialized += delegate
+        {
+            Set(window, 1);
+            // Never left hidden, whatever happens to its first picture.
+            DispatcherTimer late = new DispatcherTimer(); late.Interval = TimeSpan.FromMilliseconds(1500);
+            late.Tick += delegate { late.Stop(); Set(window, 0); }; late.Start();
+        };
+        window.ContentRendered += delegate { Set(window, 0); };
+    }
+}
+
 public static class NebulaIntro
 {
     private static Thread thread;
@@ -359,6 +380,7 @@ public static class NebulaIntro
                 window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                 window.Width = Math.Min(1320.0, area.Width); window.Height = Math.Min(860.0, area.Height);
                 window.Background = NebulaVisuals.Backdrop(); window.Content = scene.Root; window.Tag = scene;
+                NebulaCurtain.Hold(window);
                 scene.Skip.Click += delegate { Skip(); };
                 window.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Escape || e.Key == Key.Space || e.Key == Key.Enter) { e.Handled = true; Skip(); } };
                 window.ContentRendered += delegate { shownAt = DateTime.UtcNow; scene.Play(); ready.Set(); };
@@ -407,7 +429,8 @@ public static class NebulaIntro
     {
         Thread mine = thread; thread = null;
         if (mine == null || !mine.IsAlive || window == null) return;
-        try { window.Dispatcher.BeginInvoke(new Action(delegate { window.Close(); })); } catch { }
+        // A moment later, so that the launcher's window is on the screen before this one goes.
+        try { window.Dispatcher.BeginInvoke(new Action(delegate { DispatcherTimer end = new DispatcherTimer(); end.Interval = TimeSpan.FromMilliseconds(120); end.Tick += delegate { end.Stop(); window.Close(); }; end.Start(); })); } catch { }
     }
 
     /// <summary>The picture itself; public so that it can be drawn without a window.</summary>

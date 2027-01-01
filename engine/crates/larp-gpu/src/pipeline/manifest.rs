@@ -43,6 +43,8 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, Once, OnceLock};
 
+use crate::earlier::Release;
+
 use larp_shader::emit::Strips;
 
 const FILE_PREFIX: &str = "warm-manifest-v2-";
@@ -62,17 +64,19 @@ const RECORD: usize = 32;
 /// again. A list is taken only with the translator [`crate::earlier`] knows,
 /// and of it only pipelines of programs both releases make alike; whoever
 /// changes how a host pipeline is described must empty this.
-const EARLIER: [(&str, bool); 5] = [
-    // Nebula Engine Beta 1.12.1 (`true`: [`crate::earlier`]'s recent ones)
-    ("411c160d6dff2009fdd4caaa6cc45844d0a81a2382a4cdce16b7bee0c36408e8", true),
+const EARLIER: [(&str, Option<Release>); 6] = [
+    // Nebula Engine Beta 2.0.0 (`None`: the same translator as this one)
+    ("4013ae61214ae44894f5e3a1f6776c52acf14e15dad56d762717c70b397ac818", None),
+    // Nebula Engine Beta 1.12.1
+    ("411c160d6dff2009fdd4caaa6cc45844d0a81a2382a4cdce16b7bee0c36408e8", Some(Release::Recent)),
     // Nebula Engine Beta 1.12.0
-    ("77e46205f340cd48b61d6a7328a99c4ec57f179d0f48287108653ece55033bbe", true),
+    ("77e46205f340cd48b61d6a7328a99c4ec57f179d0f48287108653ece55033bbe", Some(Release::Recent)),
     // Nebula Engine Beta 1.11.0
-    ("9da964f2307e81dba83182a8da1f72b712c7f0797d5710719c360b4852cf6fad", false),
+    ("9da964f2307e81dba83182a8da1f72b712c7f0797d5710719c360b4852cf6fad", Some(Release::Before)),
     // Nebula Engine Beta 1.10.0
-    ("9ee70a0a34235e2e619d487dd5c54ee4e1aea60aa3d381b0db95205d525fc68d", false),
+    ("9ee70a0a34235e2e619d487dd5c54ee4e1aea60aa3d381b0db95205d525fc68d", Some(Release::Before)),
     // Nebula Engine Beta 1.8.0
-    ("0e9f6cdd16b63e450491d815015f47f19ef810f7c66095b3d5b18e7037303fa8", false),
+    ("0e9f6cdd16b63e450491d815015f47f19ef810f7c66095b3d5b18e7037303fa8", Some(Release::Before)),
 ];
 
 /// Variables of these names change nothing a blob's name follows from:
@@ -1132,17 +1136,17 @@ fn load_from(dir: &Path, identity: [u8; IDENTITY], mode: Mode) -> (Loaded, &'sta
 /// `dir` for this same configuration, as far as `kept` has its pipelines;
 /// whether it had one. The earlier file
 /// stays as it is, for who goes back to that release.
-fn take_over(loaded: &Loaded, dir: &Path, parts: &Parts, kept: impl Fn(bool) -> std::collections::HashSet<[u8; 16]>) -> bool {
+fn take_over(loaded: &Loaded, dir: &Path, parts: &Parts, kept: impl Fn(Option<Release>) -> std::collections::HashSet<[u8; 16]>) -> bool {
     let packs = crate::earlier::REPLACEMENTS.iter().filter_map(|r| blake3::Hash::from_hex(r).ok()).map(|r| *r.as_bytes());
     let packs: Vec<[u8; 32]> = packs.chain([parts.replacements]).collect();
-    let releases = EARLIER.iter().filter_map(|&(exe, recent)| Some((blake3::Hash::from_hex(exe).ok()?, recent)));
-    for ((exe, recent), replacements) in releases.flat_map(|exe| packs.iter().map(move |&r| (exe, r))) {
+    let releases = EARLIER.iter().filter_map(|&(exe, than)| Some((blake3::Hash::from_hex(exe).ok()?, than)));
+    for ((exe, than), replacements) in releases.flat_map(|exe| packs.iter().map(move |&r| (exe, r))) {
         let identity = Parts { exe: *exe.as_bytes(), replacements, ..parts.clone() }.identity();
         let Some(mut entries) = std::fs::read(manifest_path(dir, &identity)).ok().and_then(|b| decode(&b, &identity)) else {
             continue;
         };
         let all = entries.len();
-        let kept = kept(recent);
+        let kept = kept(than);
         entries.retain(|key, _| kept.contains(key));
         if entries.is_empty() {
             continue;
@@ -1915,7 +1919,7 @@ mod tests {
         assert!(!take_over(&loaded, &dir, &other, |_| alike.clone()));
         assert!(state(&loaded).entries.is_empty());
 
-        assert!(take_over(&loaded, &dir, &parts(), |recent| if recent { alike.clone() } else { Default::default() }));
+        assert!(take_over(&loaded, &dir, &parts(), |than| if than.is_none() { alike.clone() } else { Default::default() }));
         assert_eq!(flush_loaded(&loaded).unwrap()?, 1);
         let (again, found) = load_from(&dir, parts().identity(), Mode::On);
         assert_eq!((state(&again).entries.get(&name(1)).copied(), found), (Some(name(2)), "current"));

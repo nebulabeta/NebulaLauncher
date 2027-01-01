@@ -2354,12 +2354,12 @@ fn quad_key(key: &str) -> String {
     blake3::hash(format!("{key} quad mask").as_bytes()).to_hex()[..32].to_owned()
 }
 
-/// The listed pipelines all of whose programs are made as by 1.12 (`recent`) or by the releases before it
+/// The listed pipelines all of whose programs are made as by `than`
 /// ([`crate::earlier`]), with their quad mask variants, by key.
-pub(super) fn kept_keys(recent: bool) -> HashSet<[u8; 16]> {
+pub(super) fn kept_keys(than: Option<crate::earlier::Release>) -> HashSet<[u8; 16]> {
     let mut kept = HashSet::new();
     for listed in super::created::list() {
-        if listed.shaders.iter().any(|(_, hash)| crate::earlier::changed(hash, recent)) {
+        if listed.shaders.iter().any(|(_, hash)| crate::earlier::changed(hash, than)) {
             continue;
         }
         let key = listed.key();

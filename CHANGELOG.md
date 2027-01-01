@@ -1,5 +1,13 @@
 # Notes de version
 
+## 1.52.1 — Anglais complet, moteur à son nom
+
+- **Anglais complet :** en anglais, toutes les pages, les bulles d'aide, les menus et les messages sont maintenant traduits. En espagnol et en russe, ce qui n'était pas encore traduit s'affiche en anglais au lieu du français.
+- **Le moteur porte son nom :** une installation neuve contient `NebulaEngine.exe`, avec l'icône de Nebula, au lieu de `vodka.exe`. Si tu avais déjà le moteur, le fichier garde son ancien nom, car le réglage du pilote NVIDIA y est attaché. C'est le même programme, et ses propriétés affichent « Nebula Engine ».
+- **Le moteur est facile à trouver :** dans Outils et sur la page Moteurs, deux boutons ouvrent son dossier et copient son chemin. C'est ce fichier que demandent les outils de test, pas `NebulaLauncher.exe`. Un fichier `BUILD.txt` à côté donne la source, la version et l'empreinte.
+- **Ouverture :** chaque fenêtre reste cachée jusqu'à ce que sa première image soit prête. Un testeur a signalé un clignotement ; il ne s'est pas produit chez nous, donc dis-nous s'il revient.
+- **Nebula Engine 2.0.1 :** seuls le nom, l'icône et la version changent. Les shaders déjà préparés avec la 2.0 sont gardés. Aucun gain de FPS n'est annoncé.
+
 ## 1.52.0 — Nebula Engine 2.0
 
 - **Processeur :** une partie des calculs du jeu (courbes, animations, objets cachés ou visibles) est refaite en plus rapide, avec le même résultat au bit près. Mesuré fonction par fonction, pas en FPS.
